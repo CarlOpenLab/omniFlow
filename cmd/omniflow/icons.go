@@ -46,11 +46,14 @@ var (
 	iconStop    = svg(`<rect x="4" y="4" width="8" height="8" rx="1.2"/>`)
 	iconWarning = svg(`<path d="M8 2 14.5 13.5h-13z"/><path d="M8 6v3.5M8 11.7h.01"/>`)
 
-	// The window's controls on Windows and Linux.
+	// The window's controls on Windows and Linux: Lucide's minus, maximize-2,
+	// minimize-2 and x, the same set x-chat uses.
 	iconMinimize = svg24(`<path d="M5 12h14"/>`)
-	iconMaximize = svg24(`<rect width="14" height="14" x="5" y="5" rx="2"/>`)
-	iconRestore  = svg24(`<rect width="10" height="10" x="9" y="9" rx="1.5"/>` +
-		`<path d="M6 15H5.5A1.5 1.5 0 0 1 4 13.5v-8A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V6"/>`)
+	iconMaximize = svg24(`<path d="M15 3h6v6"/><path d="m21 3-7 7"/>` +
+		`<path d="m3 21 7-7"/><path d="M9 21H3v-6"/>`)
+	iconRestore = svg24(`<path d="m14 10 7-7"/><path d="M20 10h-6V4"/>` +
+		`<path d="m3 21 7-7"/><path d="M4 14h6v6"/>`)
+	iconWindowClose = svg24(`<path d="M18 6 6 18"/><path d="m6 6 12 12"/>`)
 )
 
 func svg(body string) *ui.SVG {
