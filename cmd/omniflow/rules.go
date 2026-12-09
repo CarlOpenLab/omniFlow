@@ -7,6 +7,8 @@ package main
 
 import (
 	"net/url"
+	"regexp"
+	"strconv"
 	"strings"
 	"time"
 
@@ -35,6 +37,10 @@ func (a *app) applyRules() {
 			Target:     r.Target,
 			Header:     r.Header,
 			Remove:     r.Remove,
+			Match:      r.Match,
+			Replace:    r.Replace,
+			Regex:      r.Regex,
+			Status:     r.Status,
 		})
 	}
 	a.prx.SetRules(rules)
@@ -71,6 +77,10 @@ func (a *app) openNewRule(kind string) {
 	a.ruleHeader = ""
 	a.ruleValue = ""
 	a.ruleRemove = false
+	a.ruleMatch = ""
+	a.ruleReplace = ""
+	a.ruleRegex = false
+	a.ruleStatus = 0
 	a.ruleErr = ""
 }
 
@@ -102,11 +112,15 @@ func (a *app) editRule(r model.ProxyRule) {
 		a.rulePath = "/"
 	}
 	a.ruleTarget, a.ruleHeader, a.ruleValue = "", r.Header, ""
-	if r.Kind == model.RuleMapRemote {
+	switch {
+	case r.Kind == model.RuleMapRemote || r.Kind == model.RuleRedirect:
 		a.ruleTarget = r.Target
-	} else {
+	case model.IsBody(r.Kind):
+		a.ruleMatch, a.ruleReplace, a.ruleRegex = r.Match, r.Replace, r.Regex
+	default:
 		a.ruleValue = r.Target
 	}
+	a.ruleStatus = r.Status
 	a.ruleRemove = r.Remove
 	a.ruleErr = ""
 }
@@ -133,13 +147,27 @@ func (a *app) saveRuleDialog() {
 	target := strings.TrimSpace(a.ruleTarget)
 	header := strings.TrimSpace(a.ruleHeader)
 	value := a.ruleValue
-	if kind == model.RuleMapRemote {
+	match, replace := a.ruleMatch, a.ruleReplace
+	switch {
+	case kind == model.RuleMapRemote || kind == model.RuleRedirect:
 		u, err := url.Parse(target)
 		if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
 			a.ruleErr = locales.RuleNeedsTarget()
 			return
 		}
-	} else {
+	case model.IsBody(kind):
+		if strings.TrimSpace(match) == "" {
+			a.ruleErr = locales.RuleNeedsMatch()
+			return
+		}
+		if a.ruleRegex {
+			if _, err := regexp.Compile(match); err != nil {
+				a.ruleErr = locales.RuleBadPattern(err.Error())
+				return
+			}
+		}
+	case kind == model.RuleBlock, kind == model.RuleBreakpointRequest, kind == model.RuleBreakpointResponse:
+	default:
 		if header == "" {
 			a.ruleErr = locales.RuleNeedsHeader()
 			return
@@ -168,9 +196,26 @@ func (a *app) saveRuleDialog() {
 		Target:     target,
 		Header:     header,
 		Remove:     a.ruleRemove,
+		Match:      match,
+		Replace:    replace,
+		Regex:      a.ruleRegex,
+		Status:     a.ruleStatus,
 	}
-	if kind != model.RuleMapRemote {
+	switch {
+	case model.IsBody(kind):
+		rule.Target, rule.Header, rule.Remove, rule.Status = "", "", false, 0
+	case kind == model.RuleBlock:
+		rule.Target, rule.Header, rule.Remove = "", "", false
+	case kind == model.RuleBreakpointRequest, kind == model.RuleBreakpointResponse:
+		rule.Target, rule.Header, rule.Remove = "", "", false
+		rule.Match, rule.Replace, rule.Regex, rule.Status = "", "", false, 0
+	case kind == model.RuleRedirect, kind == model.RuleMapRemote:
+		rule.Header, rule.Remove, rule.Match, rule.Replace, rule.Regex = "", false, "", "", false
+	default:
+		// The header kinds keep the value in Target; the body fields are
+		// not theirs.
 		rule.Target = value
+		rule.Match, rule.Replace, rule.Regex, rule.Status = "", "", false, 0
 	}
 
 	now := time.Now()
@@ -245,6 +290,18 @@ func defaultRuleName(kind, method, host, path, target, header string, remove boo
 	switch kind {
 	case model.RuleMapRemote:
 		return "Map " + scope + " → " + target
+	case model.RuleRedirect:
+		return "Redirect " + scope + " → " + target
+	case model.RuleBlock:
+		return "Block " + scope
+	case model.RuleBreakpointRequest:
+		return "Pause " + scope
+	case model.RuleBreakpointResponse:
+		return "Pause the answer to " + scope
+	case model.RuleRequestBody:
+		return "Rewrite request body of " + scope
+	case model.RuleResponseBody:
+		return "Rewrite response body of " + scope
 	case model.RuleRequestHeader:
 		if remove {
 			return "Remove request " + header + " on " + scope
@@ -258,28 +315,54 @@ func defaultRuleName(kind, method, host, path, target, header string, remove boo
 	}
 }
 
+// ruleKinds pairs each kind with its name in the language on screen, in
+// the order the dialog offers them.
+func ruleKinds() []struct{ Kind, Label string } {
+	return []struct{ Kind, Label string }{
+		{model.RuleMapRemote, locales.RuleMapRemote()},
+		{model.RuleRedirect, locales.RuleRedirect()},
+		{model.RuleBlock, locales.RuleBlock()},
+		{model.RuleRequestHeader, locales.RuleRequestHeader()},
+		{model.RuleResponseHeader, locales.RuleResponseHeader()},
+		{model.RuleRequestBody, locales.RuleRequestBody()},
+		{model.RuleResponseBody, locales.RuleResponseBody()},
+		{model.RuleBreakpointRequest, locales.RuleBreakpointRequest()},
+		{model.RuleBreakpointResponse, locales.RuleBreakpointResponse()},
+	}
+}
+
 func ruleKindLabel(kind string) string {
-	switch kind {
-	case model.RuleRequestHeader:
-		return locales.RuleRequestHeader()
-	case model.RuleResponseHeader:
-		return locales.RuleResponseHeader()
+	for _, k := range ruleKinds() {
+		if k.Kind == kind {
+			return k.Label
+		}
 	}
 	return locales.RuleMapRemote()
 }
 
 func ruleKindFromLabel(label string) string {
-	switch label {
-	case locales.RuleRequestHeader():
-		return model.RuleRequestHeader
-	case locales.RuleResponseHeader():
-		return model.RuleResponseHeader
+	for _, k := range ruleKinds() {
+		if k.Label == label {
+			return k.Kind
+		}
 	}
 	return model.RuleMapRemote
 }
 
 func ruleKindOptions() []string {
-	return []string{locales.RuleMapRemote(), locales.RuleRequestHeader(), locales.RuleResponseHeader()}
+	options := make([]string, 0, len(ruleKinds()))
+	for _, k := range ruleKinds() {
+		options = append(options, k.Label)
+	}
+	return options
+}
+
+// ruleStatusOptions are the answers a block or redirect may give.
+func ruleStatusOptions(kind string) []string {
+	if kind == model.RuleRedirect {
+		return []string{"302", "301", "303", "307", "308"}
+	}
+	return []string{"403", "404", "500", "502"}
 }
 
 func ruleMethodOptions() []string {
@@ -311,6 +394,19 @@ func ruleSubtitle(r model.ProxyRule) string {
 	switch r.Kind {
 	case model.RuleMapRemote:
 		return scope + " → " + r.Target
+	case model.RuleRedirect:
+		return scope + " → " + r.Target + " (" + strconv.Itoa(r.Status) + ")"
+	case model.RuleBlock:
+		if r.Status != 0 {
+			return scope + " · " + strconv.Itoa(r.Status)
+		}
+		return scope
+	case model.RuleRequestBody, model.RuleResponseBody:
+		arrow := " → "
+		if r.Regex {
+			arrow = " ~ "
+		}
+		return scope + " · " + shortText(r.Match, 24) + arrow + shortText(r.Replace, 24)
 	case model.RuleRequestHeader, model.RuleResponseHeader:
 		if r.Remove {
 			return scope + " · " + locales.RuleRemoveHeader(r.Header)
@@ -362,9 +458,24 @@ func (a *app) ruleDialog(c *ui.Context, pal *uitokens.Palette) {
 					ruleField(c, pal, locales.RuleHost(), &a.ruleHost, locales.RuleHostHint(), 0, false)
 					ruleField(c, pal, locales.RulePathPrefix(), &a.rulePath, "/", 170, false)
 				})
-				if a.ruleKind == model.RuleMapRemote {
-					ruleField(c, pal, locales.RuleTarget(), &a.ruleTarget, locales.RuleTargetHint(), 0, false)
-				} else {
+				switch {
+				case a.ruleKind == model.RuleMapRemote || a.ruleKind == model.RuleRedirect:
+					ruleRow(c, func() {
+						ruleField(c, pal, locales.RuleTarget(), &a.ruleTarget, locales.RuleTargetHint(), 0, false)
+						ruleStatusField(c, pal, &a.ruleStatus, a.ruleKind)
+					})
+				case model.IsBody(a.ruleKind):
+					ruleRow(c, func() {
+						ruleField(c, pal, locales.RuleMatch(), &a.ruleMatch, locales.RuleMatchHint(), 0, false)
+						ruleField(c, pal, locales.RuleReplace(), &a.ruleReplace, locales.RuleReplaceHint(), 0, false)
+					})
+					ui.Row(c).Height(26).Gap(8).Children(func() {
+						ui.Text(c, locales.RuleRegex()).FontSize(11.5).TextColor(pal.TextMuted).Grow(1)
+						ui.Switch(c.Key("rule-regex"), &a.ruleRegex).Label(locales.RuleRegex())
+					})
+				case a.ruleKind == model.RuleBlock:
+					ruleStatusField(c, pal, &a.ruleStatus, a.ruleKind)
+				default:
 					ruleRow(c, func() {
 						ruleField(c, pal, locales.RuleHeader(), &a.ruleHeader, locales.RuleHeaderHint(), 0, false)
 						ruleField(c, pal, locales.RuleValue(), &a.ruleValue, locales.RuleValueHint(), 0, a.ruleRemove)
@@ -416,6 +527,23 @@ func ruleField(c *ui.Context, pal *uitokens.Palette, label string, value *string
 		}
 	})
 	return in
+}
+
+// ruleStatusField chooses the answer a block or redirect gives. The value
+// is the number the rule holds; the select shows it as written.
+func ruleStatusField(c *ui.Context, pal *uitokens.Palette, status *int, kind string) {
+	options := ruleStatusOptions(kind)
+	current := strconv.Itoa(*status)
+	if *status == 0 {
+		current = options[0]
+	}
+	ui.Column(c).Gap(4).Shrink(0).Children(func() {
+		ui.Text(c, locales.RuleStatus()).FontSize(10.5).TextColor(pal.TextFaint)
+		ui.Select(c, &current, options).Width(110).Height(30).Label(locales.RuleStatus())
+	})
+	if n, err := strconv.Atoi(current); err == nil {
+		*status = n
+	}
 }
 
 // ruleSelectField is a label over a select. The label is the value shown and
@@ -495,10 +623,23 @@ func (a *app) settingsRulesPage(c *ui.Context, pal *uitokens.Palette) {
 
 func ruleKindBadge(c *ui.Context, pal *uitokens.Palette, kind string) {
 	label, col := "MAP", pal.Accent
-	if kind == model.RuleRequestHeader {
+	switch kind {
+	case model.RuleRequestHeader:
 		label, col = "REQ", pal.Info
-	} else if kind == model.RuleResponseHeader {
+	case model.RuleResponseHeader:
 		label, col = "RES", pal.Success
+	case model.RuleRequestBody:
+		label, col = "RQB", pal.Info
+	case model.RuleResponseBody:
+		label, col = "RSB", pal.Success
+	case model.RuleBlock:
+		label, col = "BLK", pal.Danger
+	case model.RuleRedirect:
+		label, col = "RDR", pal.Warning
+	case model.RuleBreakpointRequest:
+		label, col = "BRK", pal.Accent
+	case model.RuleBreakpointResponse:
+		label, col = "BRP", pal.Accent
 	}
 	ui.Row(c).Width(36).Height(18).Center().Radius(4).Background(col.Alpha(0.14)).Children(func() {
 		ui.Text(c, label).FontSize(8.5).FontWeight(750).LetterSpacing(0.3).TextColor(col)
@@ -517,5 +658,23 @@ func (a *app) ruleMenu(m *ui.Menu, f proxy.Flow) {
 	}
 	if m.Item(locales.RuleResponseHeader()).Chosen() {
 		a.openRuleFromFlow(model.RuleResponseHeader, f)
+	}
+	if m.Item(locales.RuleRequestBody()).Chosen() {
+		a.openRuleFromFlow(model.RuleRequestBody, f)
+	}
+	if m.Item(locales.RuleResponseBody()).Chosen() {
+		a.openRuleFromFlow(model.RuleResponseBody, f)
+	}
+	if m.Item(locales.RuleBlock()).Chosen() {
+		a.openRuleFromFlow(model.RuleBlock, f)
+	}
+	if m.Item(locales.RuleRedirect()).Chosen() {
+		a.openRuleFromFlow(model.RuleRedirect, f)
+	}
+	if m.Item(locales.RuleBreakpointRequest()).Chosen() {
+		a.openRuleFromFlow(model.RuleBreakpointRequest, f)
+	}
+	if m.Item(locales.RuleBreakpointResponse()).Chosen() {
+		a.openRuleFromFlow(model.RuleBreakpointResponse, f)
 	}
 }

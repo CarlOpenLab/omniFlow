@@ -5,6 +5,9 @@
   "main": "./cmd/omniflow",
   "icon": "resources/icon.png",
   "i18n": { "dir": "locales", "source": "en" },
+  "windows": {
+    "signCommand": "sh scripts/sign-windows.sh %1"
+  },
   "updates": {
     "publicKey": "M/Mt8p7LPxS152U3jePphgKQApn8fAk++31iCg9l7Wo=",
     "github": "CarlOpenLab/omniFlow"

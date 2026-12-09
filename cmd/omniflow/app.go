@@ -18,6 +18,7 @@ import (
 	"github.com/egoist/mygo/transfer"
 	"github.com/egoist/mygo/ui"
 
+	"github.com/CarlOpenLab/omniflow/internal/bridge"
 	"github.com/CarlOpenLab/omniflow/internal/httpx"
 	"github.com/CarlOpenLab/omniflow/internal/model"
 	"github.com/CarlOpenLab/omniflow/internal/proxy"
@@ -64,16 +65,27 @@ type app struct {
 	frameStub windowFrame
 	store     *store.Store
 
-	prefs    model.Prefs
-	requests []model.Request
-	history  []model.HistoryEntry
-	envs     []model.Environment
-	mocks    []model.MockRule
-	rules    []model.ProxyRule
+	prefs model.Prefs
+	// collections are the saved lists; requests is the one on screen, the
+	// active collection's, edited in place and written back by persist.
+	collections []model.Collection
+	colIdx      int
+	requests    []model.Request
+	// collapsed folds a folder shut, by id; a folder is open until it is.
+	collapsed  map[string]bool
+	history    []model.HistoryEntry
+	envs       []model.Environment
+	mocks      []model.MockRule
+	rules      []model.ProxyRule
+	filters    []model.SavedFilter
+	highlights []model.HighlightRule
 
 	client *httpx.Client
-	ca     *proxy.CA
-	prx    *proxy.Proxy
+	// jar holds the cookies the composer's answers and the capture set, for
+	// this session only.
+	jar *httpx.Jar
+	ca  *proxy.CA
+	prx *proxy.Proxy
 
 	mode viewMode
 
@@ -123,11 +135,13 @@ type app struct {
 	flows         []proxy.Flow
 	capturedBytes int64
 	flowSelID     uint64
-	flowFilter    string
-	searchBodies  bool
-	domainFilter  string
-	statusFilter  string
-	follow        bool
+	// compareID is the flow the selected one is compared with, 0 for none.
+	compareID    uint64
+	flowFilter   string
+	searchBodies bool
+	domainFilter string
+	statusFilter string
+	follow       bool
 	// flowRev changes whenever the capture does, so the filter's result can be
 	// reused within a frame and between frames that changed nothing.
 	flowRev      uint64
@@ -161,21 +175,53 @@ type app struct {
 	settingsPane int
 	// rule dialog: ruleID is empty for a new rule, and ruleErr is the reason
 	// Save did not go through.
-	ruleOpen   bool
-	ruleID     string
-	ruleKind   string
-	ruleName   string
-	ruleMethod string
-	ruleHost   string
-	rulePath   string
-	ruleTarget string
-	ruleHeader string
-	ruleValue  string
-	ruleRemove bool
-	ruleErr    string
-	caOpen     bool
-	caWasOpen  bool
-	caTrust    trustState
+	ruleOpen    bool
+	ruleID      string
+	ruleKind    string
+	ruleName    string
+	ruleMethod  string
+	ruleHost    string
+	rulePath    string
+	ruleTarget  string
+	ruleHeader  string
+	ruleValue   string
+	ruleRemove  bool
+	ruleMatch   string
+	ruleReplace string
+	ruleRegex   bool
+	ruleStatus  int
+	ruleErr     string
+
+	// oauth2: whether a token exchange is running, and its result or error
+	// shown on the Auth tab.
+	oauthBusy bool
+	oauthMsg  string
+	oauthFlow *httpx.Flow
+
+	// control is the local channel the CLI and MCP server read captures from.
+	control *bridge.Server
+
+	// testReport is the last single-request test run's text, shown on the
+	// Tests tab; testRunning guards against two runs at once.
+	testReport  string
+	testRunning bool
+
+	// breakpoints: the exchange paused on screen, the ones waiting behind
+	// it, and what the proxy's goroutine waits on.
+	bpOpen    bool
+	bpKind    string
+	bpFlow    proxy.Flow
+	bpMethod  string
+	bpURL     string
+	bpStatus  string
+	bpHeaders string
+	bpBody    string
+	bpErr     string
+	bpWait    chan proxy.Decision
+	bpQueue   []pendingBreakpoint
+	caOpen    bool
+	caWasOpen bool
+	caTrust   trustState
 
 	notice   string
 	noticeAt time.Time
@@ -186,6 +232,7 @@ type app struct {
 func newApp() *app {
 	a := &app{
 		client:        httpx.New(),
+		jar:           httpx.NewJar(),
 		pretty:        true,
 		composerSplit: 44,
 		inspectSplit:  46,
@@ -204,11 +251,21 @@ func newApp() *app {
 	a.store = st
 	data := st.Data()
 	a.prefs = data.Prefs
-	a.requests = data.Requests
+	a.collections = data.Collections
+	if len(a.collections) == 0 {
+		a.collections = model.SeedCollections()
+	}
+	if a.colIdx >= len(a.collections) {
+		a.colIdx = 0
+	}
+	a.requests = a.collections[a.colIdx].Requests
+	a.collapsed = map[string]bool{}
 	a.history = data.History
 	a.envs = data.Environments
 	a.mocks = data.Mocks
 	a.rules = data.Rules
+	a.filters = data.Filters
+	a.highlights = data.Highlights
 	a.throttle = normalizeThrottle(a.prefs.Throttle)
 	a.proxyPort = a.prefs.ProxyPort
 	a.mitm = a.prefs.DecryptHTTPS
@@ -245,6 +302,7 @@ func newApp() *app {
 			}
 			a.win.Update(func() { a.addFlow(f) })
 		})
+		a.prx.SetOnBreakpoint(a.holdBreakpoint)
 	}
 	return a
 }
@@ -552,9 +610,14 @@ func (a *app) duplicateRequest(id string) {
 	}
 }
 
+// persistRequests writes the collection on screen, and the folders and
+// collections beside it, to the store.
 func (a *app) persistRequests() {
+	if a.colIdx >= 0 && a.colIdx < len(a.collections) {
+		a.collections[a.colIdx].Requests = a.requests
+	}
 	if a.store != nil {
-		_ = a.store.SetRequests(a.requests)
+		_ = a.store.SetCollections(a.collections)
 	}
 }
 
@@ -764,6 +827,7 @@ func (a *app) send() {
 	}
 	sent, sentURL := a.req.Clone(), u.String()
 	spec := a.sendSpec(resolved)
+	spec.Cookies = a.jar.For(sentURL)
 	ctx, cancel := context.WithCancel(context.Background())
 	a.sendSeq++
 	seq := a.sendSeq
@@ -800,6 +864,17 @@ func (a *app) finishSend(seq uint64, sent model.Request, sentURL string, res htt
 	a.resp = &res
 	a.respErr = res.Err
 	a.respProblem, a.respMissing = respOK, nil
+	// What the answer set is kept for the requests that follow, as a
+	// browser keeps it.
+	if res.Err == "" {
+		from := res.URL
+		if from == "" {
+			from = sentURL
+		}
+		if setCookies := setCookieHeader(res.Headers); len(setCookies) > 0 {
+			a.jar.Add(from, setCookies)
+		}
+	}
 	a.addHistory(sent, sentURL, res)
 	if res.Err != "" {
 		a.setNotice(locales.NoticeRequestFailed(sentURL))
@@ -823,19 +898,35 @@ func (a *app) cancelSend() {
 }
 
 func specOf(r model.Request) httpx.Spec {
-	return httpx.Spec{
-		Method:   r.Method,
-		URL:      r.URL,
-		Params:   r.Params,
-		Headers:  r.Headers,
-		BodyKind: r.BodyKind,
-		Body:     r.Body,
-		Form:     r.Form,
-		AuthType: r.AuthType,
-		Token:    r.Token,
-		User:     r.User,
-		Pass:     r.Pass,
+	s := httpx.Spec{
+		Method:             r.Method,
+		URL:                r.URL,
+		Params:             r.Params,
+		Headers:            r.Headers,
+		BodyKind:           r.BodyKind,
+		Body:               r.Body,
+		Form:               r.Form,
+		AuthType:           r.AuthType,
+		Token:              r.Token,
+		User:               r.User,
+		Pass:               r.Pass,
+		KeyName:            r.KeyName,
+		KeyValue:           r.KeyValue,
+		KeyIn:              r.KeyIn,
+		OAuth2Grant:        r.OAuth2Grant,
+		OAuth2TokenURL:     r.OAuth2TokenURL,
+		OAuth2AuthURL:      r.OAuth2AuthURL,
+		OAuth2ClientID:     r.OAuth2ClientID,
+		OAuth2ClientSecret: r.OAuth2ClientSecret,
+		OAuth2Scope:        r.OAuth2Scope,
+		OAuth2AccessToken:  r.OAuth2AccessToken,
 	}
+	// For the copied curl command, show the token we already hold. A send
+	// replaces it with a freshly obtained one in Client.Do.
+	if s.AuthType == model.AuthOAuth2 {
+		s.Token = r.OAuth2AccessToken
+	}
+	return s
 }
 
 // sendSpec is a resolved request with the settings that steer how it goes:
@@ -979,6 +1070,18 @@ func (a *app) copyCurlPlain() {
 	}
 }
 
+// copySnippet copies the composer's request as code in a language, the
+// request as it would be sent: redirects and certificates as the settings
+// say, and variables filled in or left as written.
+func (a *app) copySnippet(lang httpx.SnippetLanguage) {
+	snippet, err := httpx.Snippet(a.sendSpec(a.req), lang.ID)
+	if err != nil {
+		a.setNotice(err.Error())
+		return
+	}
+	a.copyPlain(locales.ComposerSnippetCopied(lang.Name), snippet)
+}
+
 // flowCurl writes a captured request as the curl command that sends it
 // again.
 func flowCurl(f proxy.Flow) string {
@@ -1104,6 +1207,11 @@ const (
 func flowBytes(f proxy.Flow) int64 { return int64(len(f.ReqBody) + len(f.RespBody)) }
 
 func (a *app) addFlow(f proxy.Flow) {
+	// A response carries its cookies as Set-Cookie headers; a captured one
+	// is kept for the composer to send back.
+	if setCookies := flowSetCookies(f); len(setCookies) > 0 {
+		a.jar.Add(f.URL, setCookies)
+	}
 	a.flows = append(a.flows, f)
 	a.flowRev++
 	a.capturedBytes += flowBytes(f)
@@ -1481,6 +1589,13 @@ func (a *app) installMenu() {
 				a.update(func() { a.copyCurlPlain() })
 			}},
 			mygo.Separator(),
+			{Label: locales.SidebarImportCollection(), Accelerator: "CmdOrCtrl+Shift+I", Click: func(*mygo.MenuItem, *mygo.Window) {
+				a.update(a.importFromFile)
+			}},
+			{Label: locales.InspectorImportHAR(), Click: func(*mygo.MenuItem, *mygo.Window) {
+				a.update(a.importHARFile)
+			}},
+			mygo.Separator(),
 			{Label: locales.CommonSettingsMenu(), Accelerator: "CmdOrCtrl+,", Click: func(*mygo.MenuItem, *mygo.Window) {
 				a.update(func() { a.settingsOpen = true })
 			}},
@@ -1535,4 +1650,64 @@ func (a *app) windowOptions(content mygo.Content) mygo.WindowOptions {
 		StateKey:        "main",
 		Content:         content,
 	})
+}
+
+// setCookieHeader is the Set-Cookie values a response carried.
+func setCookieHeader(headers []httpx.Header) []string {
+	var out []string
+	for _, h := range headers {
+		if strings.EqualFold(h.Key, "Set-Cookie") {
+			out = append(out, h.Value)
+		}
+	}
+	return out
+}
+
+// flowSetCookies is the Set-Cookie values a captured response carried.
+func flowSetCookies(f proxy.Flow) []string {
+	var out []string
+	for _, h := range f.RespHeaders {
+		if strings.EqualFold(h.Key, "Set-Cookie") {
+			out = append(out, h.Value)
+		}
+	}
+	return out
+}
+
+// startControl opens the local channel the CLI and MCP server use to read
+// captures. A failure here is not fatal: the app works without it, and the
+// CLI simply reports that no app is reachable.
+func (a *app) startControl() {
+	dir, err := appDataDir()
+	if err != nil {
+		return
+	}
+	srv, err := bridge.New(dir, a.bridgeFlows)
+	if err != nil {
+		return
+	}
+	if err := srv.Start(); err != nil {
+		return
+	}
+	a.control = srv
+}
+
+// stopControl closes the channel and removes its control file.
+func (a *app) stopControl() {
+	if a.control != nil {
+		a.control.Close()
+		a.control = nil
+	}
+}
+
+// bridgeFlows is the capture snapshot the control channel serves.
+func (a *app) bridgeFlows() []bridge.Flow {
+	out := make([]bridge.Flow, 0, len(a.flows))
+	for _, f := range a.flows {
+		out = append(out, bridge.Flow{
+			ID: f.ID, Method: f.Method, URL: f.URL, Status: f.Status,
+			Duration: httpx.FormatDuration(f.Duration), WS: f.WS,
+		})
+	}
+	return out
 }

@@ -1,8 +1,10 @@
 name: release
 
 # Pushing a vX.Y.Z tag builds the macOS, Windows and Linux apps and attaches
-# them to the release the prepare job publishes. The assets are self-signed:
-# macOS builds are ad-hoc signed and not notarized.
+# them to the release the prepare job publishes. When the signing secrets are
+# present, macOS builds are signed with a Developer ID and notarized, and
+# Windows builds are signed with Azure Trusted Signing. Without them the
+# builds fall back to ad-hoc signing so a fork still releases.
 #
 # The desktop jobs build with -upload, so mygo also signs the update archives
 # with MYGO_UPDATER_PRIVATE_KEY (the repository secret) and attaches them and
@@ -88,12 +90,64 @@ jobs:
         with:
           go-version-file: go.mod
 
+      # With a Developer ID certificate in the secrets, sign with it and let
+      # mygo submit the disk image to Apple's notary service and staple it.
+      # Without one the build is ad-hoc signed, as before.
+      - name: Import the Developer ID certificate and notary credentials
+        if: ${{ secrets.MACOS_CERTIFICATE != '' }}
+        env:
+          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          password="$(openssl rand -base64 24)"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          echo "$MACOS_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" \
+            -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          rm "$RUNNER_TEMP/certificate.p12"
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain"
+          security list-keychains -d user -s "$keychain" login.keychain
+          xcrun notarytool store-credentials notary --keychain "$keychain" \
+            --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD"
+          identity="$(security find-identity -v -p codesigning "$keychain" | \
+            sed -n 's/.*"\(Developer ID Application: .*\)"/\1/p' | head -1)"
+          [ -n "$identity" ] || { echo "::error::no Developer ID Application identity in the certificate"; exit 1; }
+          echo "MACOS_SIGN_IDENTITY=$identity" >> "$GITHUB_ENV"
+          echo "NOTARY_KEYCHAIN=$keychain" >> "$GITHUB_ENV"
+
       # universal only: the DMG is named "<name> <version>.dmg" without the arch,
       # so building arm64 and amd64 side by side would produce colliding assets.
       - name: Build the app bundle and disk image
         env:
           MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
-        run: go tool mygo build -platform darwin/universal -upload
+          NOTARY_KEYCHAIN: ${{ env.NOTARY_KEYCHAIN }}
+        run: |
+          set -euo pipefail
+          if [ -n "${MACOS_SIGN_IDENTITY:-}" ]; then
+            # Enable notarization only when a real identity was imported.
+            python3 - <<'PY'
+          import json, os
+          p = 'mygo.json'
+          with open(p) as f:
+              cfg = json.load(f)
+          cfg['macos'] = {'notarize': {
+              'keychainProfile': 'notary',
+              'keychain': os.environ.get('NOTARY_KEYCHAIN', ''),
+          }}
+          with open(p, 'w') as f:
+              json.dump(cfg, f, indent=2)
+          PY
+            go tool mygo build -platform darwin/universal -upload -sign "$MACOS_SIGN_IDENTITY"
+          else
+            go tool mygo build -platform darwin/universal -upload
+          fi
 
       - name: Upload
         env:
@@ -158,9 +212,20 @@ jobs:
       - name: Install NSIS
         run: sudo apt-get update && sudo apt-get install -y nsis
 
+      # Azure Trusted Signing keeps the private key in the cloud. MyGo calls
+      # windows.signCommand for each executable it builds, including the ones
+      # inside the update archive, so the command signs them at build time.
+      # Without the secrets the script in mygo.json exits without signing.
+      - name: Install the Azure Trusted Signing tool
+        if: ${{ secrets.AZURE_CLIENT_ID != '' }}
+        run: |
+          dotnet tool install --global AzureSignTool
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+
       - name: Build the installer and the portable executable
         env:
           MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
+          AZURE_SIGN_COMMAND: ${{ secrets.AZURE_CLIENT_ID != '' && format('AzureSignTool sign -kvu {0} -kvi {1} -kvt {2} -kvs {3} -kvc {4} -fd sha256 -tr http://timestamp.acs.microsoft.com -td sha256 -v %1', secrets.AZURE_KEY_VAULT_URL, secrets.AZURE_CLIENT_ID, secrets.AZURE_TENANT_ID, secrets.AZURE_CLIENT_SECRET, secrets.AZURE_CERTIFICATE_NAME) || '' }}
         run: go tool mygo build -platform windows/amd64 -upload
 
       - name: Upload

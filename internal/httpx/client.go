@@ -84,7 +84,24 @@ type Spec struct {
 	Token    string
 	User     string
 	Pass     string
-	Timeout  time.Duration
+	// KeyName, KeyValue and KeyIn are the API key scheme: a named header or
+	// query parameter.
+	KeyName  string
+	KeyValue string
+	KeyIn    string
+	// OAuth2 fields drive the token request. AccessToken is the token a code
+	// flow obtained in the UI, sent as Bearer without another exchange.
+	OAuth2Grant        string
+	OAuth2TokenURL     string
+	OAuth2AuthURL      string
+	OAuth2ClientID     string
+	OAuth2ClientSecret string
+	OAuth2Scope        string
+	OAuth2AccessToken  string
+	// Cookies are sent as the Cookie header, unless the request writes one
+	// of its own.
+	Cookies []Cookie
+	Timeout time.Duration
 	// NoRedirects answers with a redirect itself rather than following it.
 	NoRedirects bool
 	// Insecure accepts any certificate, as a local server's self-signed one.
@@ -115,6 +132,18 @@ func prepare(spec Spec) (prepared, error) {
 	if err != nil {
 		return prepared{}, err
 	}
+	// A key that rides in the query is part of the URL, so it is added
+	// before the request is prepared and shows in the copied command.
+	if spec.AuthType == model.AuthAPIKey && spec.KeyIn == model.APIKeyQuery && spec.KeyName != "" {
+		// Written by hand rather than through url.Values, whose Encode would
+		// reorder and re-escape the query a signed URL needs as it was.
+		key := url.QueryEscape(spec.KeyName) + "=" + url.QueryEscape(spec.KeyValue)
+		if u.RawQuery != "" {
+			u.RawQuery += "&" + key
+		} else {
+			u.RawQuery = key
+		}
+	}
 	p := prepared{method: strings.ToUpper(strings.TrimSpace(spec.Method)), url: u}
 	if p.method == "" {
 		p.method = http.MethodGet
@@ -143,7 +172,25 @@ func prepare(spec Spec) (prepared, error) {
 	if auth != "" {
 		p.headers = append(p.headers, Header{Key: "Authorization", Value: auth})
 	}
+	// A Cookie header written by hand is the person's own: the jar's
+	// cookies are not added beside it.
+	if len(spec.Cookies) > 0 && !hasHeader(p.headers, "Cookie") {
+		p.headers = append(p.headers, Header{Key: "Cookie", Value: CookieHeader(spec.Cookies)})
+	}
+	if spec.AuthType == model.AuthAPIKey && spec.KeyIn != model.APIKeyQuery && spec.KeyName != "" {
+		p.headers = append(p.headers, Header{Key: spec.KeyName, Value: spec.KeyValue})
+	}
 	return p, nil
+}
+
+// hasHeader reports whether the headers already hold a name.
+func hasHeader(headers []Header, name string) bool {
+	for _, h := range headers {
+		if strings.EqualFold(h.Key, name) {
+			return true
+		}
+	}
+	return false
 }
 
 // encodeBody is what the spec's body kind sends, and the Content-Type that
@@ -187,6 +234,17 @@ func authorization(spec Spec) string {
 		}
 	case model.AuthBasic:
 		return "Basic " + base64.StdEncoding.EncodeToString([]byte(spec.User+":"+spec.Pass))
+	case model.AuthAPIKey:
+		if spec.KeyIn == model.APIKeyQuery || spec.KeyName == "" {
+			return ""
+		}
+		return "" // the key is a header of its own name, added below
+	case model.AuthOAuth2:
+		// Do fills Token with the access token before preparing. Curl uses
+		// the token already obtained in the UI when there is one.
+		if spec.Token != "" {
+			return "Bearer " + spec.Token
+		}
 	}
 	return ""
 }
@@ -272,6 +330,16 @@ func cleanQuery(raw string) string {
 // response with a 4xx or 5xx status is a result, not an error.
 func (c *Client) Do(ctx context.Context, spec Spec) Result {
 	start := time.Now()
+	// An OAuth2 request needs an access token before it goes on the wire.
+	// Client credentials obtains one silently; a code flow uses the token
+	// the composer already obtained and stored on the spec.
+	if spec.AuthType == model.AuthOAuth2 {
+		token, err := ensureToken(ctx, spec)
+		if err != nil {
+			return Result{Err: err.Error(), Duration: time.Since(start)}
+		}
+		spec.Token = token
+	}
 	p, err := prepare(spec)
 	if err != nil {
 		return Result{Err: err.Error(), Duration: time.Since(start)}

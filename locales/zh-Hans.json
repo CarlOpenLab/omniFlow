@@ -1,6 +1,5 @@
 {
   "@@locale": "zh-Hans",
-
   "commonSave": "保存",
   "commonCancel": "取消",
   "commonUndo": "撤销",
@@ -25,15 +24,12 @@
   "commonHeaderPlaceholder": "头部名",
   "commonFieldPlaceholder": "字段名",
   "caTitle": "根证书",
-
   "themeSystem": "跟随系统",
   "themeLight": "浅色",
   "themeDark": "深色",
-
   "composerMode": "请求编辑器",
   "inspectorMode": "抓包",
   "inspectorTitle": "代理抓包",
-
   "composerNewRequest": "新建请求",
   "composerRequestName": "请求名称",
   "composerRenameHint": "双击重命名",
@@ -43,22 +39,18 @@
   "composerNoURL": "尚无 URL",
   "composerCurlCopied": "已复制 cURL 命令",
   "composerURLCopied": "已复制 URL",
-
   "inspectorRecording": "正在录制 {addr} · {count, plural, other {# 条流量}}",
   "inspectorStopped": "已停止 · {error}",
   "inspectorPausedCount": "已暂停 · 已捕获 {count, plural, other {# 条流量}}",
   "inspectorPausedEmpty": "已暂停 · 尚未捕获流量",
-
   "saveTooltipNew": "保存到集合（⌘S）",
   "saveTooltipChanges": "保存更改（⌘S）",
-
   "footerProxyPaused": "代理已暂停",
   "footerProxyRunning": "代理 {port} · 已捕获 {count}",
   "noticeExported": "已导出 {count, plural, other {# 条流量}}到 {dest}",
   "footerMove": "移动",
   "footerFilter": "筛选",
   "footerFind": "查找",
-
   "sidebarEnvironment": "环境",
   "sidebarManageEnvs": "管理环境",
   "sidebarCollections": "集合",
@@ -87,7 +79,6 @@
   "sidebarProxyHint": "HTTP 代理 {addr}。HTTPS 需安装并信任根证书。",
   "historySent": "发送于 {at, date, ::MMMd} {at, time, ::Hms}",
   "historyDuration": "{ms} 毫秒",
-
   "composerMethodLabel": "方法 {method}",
   "composerMethodTooltip": "选择 HTTP 方法",
   "composerRequestURL": "请求 URL",
@@ -160,12 +151,10 @@
   "composerRequestCanceled": "请求已取消",
   "composerCanceledHint": "不会再读取响应。准备好后可以重新发送。",
   "composerSendAgain": "再次发送",
-
   "commonCopy": "复制",
   "commonClearFilter": "清除筛选",
   "commonEmptyBody": "（空正文）",
   "commonShowingFirst": "仅显示前 {cut}（共 {total}）；复制会取完整内容。",
-
   "inspectorToggleCapture": "开始或停止抓包",
   "inspectorToggleCaptureHint": "开始或停止抓包代理",
   "inspectorStartCapture": "开始抓包",
@@ -219,7 +208,6 @@
   "inspectorHeadersCopied": "已复制头部",
   "inspectorTruncated": "正文超过抓包保留上限，这里只显示开头。",
   "inspectorNoHeaders": "此消息没有头部。",
-
   "bodyImageLabel": "图片正文",
   "bodyImageMeta": "{type} · {width} × {height} px · {size}",
   "bodyBinaryData": "二进制数据",
@@ -229,7 +217,6 @@
   "bodySaveDialogTitle": "保存正文",
   "bodySaveFailed": "正文保存失败：{error}",
   "bodySaved": "正文已保存到 {dest}",
-
   "kvSendRow": "发送此行",
   "kvRemoveRow": "删除此行",
   "kvAddRow": "添加行",
@@ -240,80 +227,43 @@
   "timingReused": "复用",
   "timingNote": "每个阶段都从上一阶段结束处开始。复用连接会跳过 DNS、连接和 TLS。",
   "timingReusedNote": "此请求复用了已有连接，因此没有在 DNS、连接或 TLS 上耗时。",
-
   "settingsLanguage": "语言",
   "languageSystem": "跟随系统",
-
   "settingsTitle": "设置",
-
   "settingsSubtitle": "外观、抓包与证书",
-
   "settingsClose": "关闭设置",
-
   "settingsAppearance": "外观",
-
   "settingsTheme": "主题",
-
   "settingsCardOpacity": "卡片不透明度",
-
   "settingsMaterial": "材质",
-
   "settingsAcrylicTitle": "亚克力背景",
-
   "settingsAcrylicHint": "系统的磨砂材质透过窗口显现",
-
   "settingsCapture": "抓包",
-
   "settingsProxyPort": "代理端口",
-
   "settingsTimeout": "超时",
-
   "settingsSeconds": "秒",
-
   "settingsTimeoutLabel": "超时秒数",
-
   "settingsStopRedirects": "在重定向处停止",
-
   "settingsSkipTLS": "跳过证书校验",
-
   "settingsAutostart": "打开 OmniFlow 时启动代理",
-
   "settingsDecrypt": "使用根证书解密 HTTPS",
-
   "settingsManage": "管理…",
-
   "settingsData": "数据",
-
   "settingsKeepHistory": "保留请求历史",
-
   "settingsDataHint": "集合、历史与证书",
-
   "settingsShowInFinder": "在访达中显示",
-
   "settingsUpdates": "更新",
-
   "updateVersion": "版本",
-
   "updateLastCheck": "上次检查",
-
   "updateNever": "从未",
-
   "updateAutoCheck": "自动检查更新",
-
   "updateAutoDownload": "自动安装更新",
-
   "updateCheckNow": "检查更新…",
-
   "updateUnavailable": "此版本不可用",
-
   "updateDailyNote": "OmniFlow 每天在后台检查一次更新。",
-
   "updateUnavailableNote": "此版本无法自动更新：开发版本与由包管理器安装的应用请用各自的方式更新。",
-
   "updateFoundNote": "新版本从 GitHub 下载，由你选择何时安装。",
-
   "settingsAbout": "关于",
-
   "settingsAboutLine": "OmniFlow {version} · 原生 GPU 绘制，无网页视图",
   "@settingsAboutLine": {
     "placeholders": {
@@ -323,31 +273,18 @@
       }
     }
   },
-
   "commonDone": "完成",
-
   "commonUnavailable": "不可用",
-
   "commonDevelopmentBuild": "（开发版本）",
-
   "composerUntitledRequest": "未命名请求",
-
   "caClose": "关闭证书对话框",
-
   "caSubtitle": "OmniFlow 读取 HTTPS 所需的唯一信任",
-
   "caIntro": "OmniFlow 会为每个 HTTPS 主机即时签发证书，根证书颁发机构在这台机器上创建。把该根证书安装到设备的信任存储中，抓包面板才能读取加密流量。请只在你能控制的设备上安装。",
-
   "caStep1Title": "保存证书",
-
   "caStep1Body": "将根证书写入设备可以访问的文件。",
-
   "caStep2Title": "安装证书",
-
   "caStep2Body": "macOS：在“钥匙串访问”中双击它，并设为“始终信任”。Windows：导入到“受信任的根证书颁发机构”。iOS：安装描述文件，然后在“设置”→“通用”→“关于本机”中启用完全信任。",
-
   "caStep3Title": "将设备指向代理",
-
   "caStep3Body": "在这台机器上将 HTTP 代理设为 127.0.0.1:{port}；从其他设备访问时，设为这台 Mac 的地址。",
   "@caStep3Body": {
     "placeholders": {
@@ -357,35 +294,20 @@
       }
     }
   },
-
   "caStep4Title": "抓包",
-
   "caStep4Body": "请求经过时会显示在抓包面板中。完成后请移除证书。",
-
   "caCopyPath": "复制证书路径",
-
   "caPathCopied": "已复制证书路径",
-
   "caTrustUnknown": "尚未检查这台 Mac 是否信任该证书",
-
   "caTrustChecking": "正在检查这台 Mac 是否信任该证书…",
-
   "caTrustYes": "这台 Mac 已信任",
-
   "caTrustNo": "这台 Mac 未信任 · 安装前 HTTPS 会发出警告",
-
   "caCheckAgain": "重新检查",
-
   "caReveal": "在访达中显示",
-
   "caSave": "保存证书…",
-
   "caSaveDialogTitle": "保存 OmniFlow 根证书",
-
   "caFilterName": "证书",
-
   "noticeCAUnavailable": "证书颁发机构不可用",
-
   "noticeCASaveFailed": "无法保存证书：{error}",
   "@noticeCASaveFailed": {
     "placeholders": {
@@ -395,7 +317,6 @@
       }
     }
   },
-
   "noticeCASaved": "证书已保存到 {path}",
   "@noticeCASaved": {
     "placeholders": {
@@ -405,7 +326,6 @@
       }
     }
   },
-
   "noticeCARevealFailed": "无法在访达中显示证书：{error}",
   "@noticeCARevealFailed": {
     "placeholders": {
@@ -415,7 +335,6 @@
       }
     }
   },
-
   "noticeCACreateFailed": "无法创建抓包证书：{error}",
   "@noticeCACreateFailed": {
     "placeholders": {
@@ -425,7 +344,6 @@
       }
     }
   },
-
   "envMissingActive": "{count, plural, other {{names} 未在“{name}”中设置。请在“环境”中添加，或改用其他环境。}}",
   "@envMissingActive": {
     "placeholders": {
@@ -443,7 +361,6 @@
       }
     }
   },
-
   "envMissingNone": "{count, plural, other {{names} 未设置：当前没有使用环境。可在侧边栏选择一个环境来填充。}}",
   "@envMissingNone": {
     "placeholders": {
@@ -457,7 +374,6 @@
       }
     }
   },
-
   "envUsing": "正在使用“{name}”",
   "@envUsing": {
     "placeholders": {
@@ -467,11 +383,8 @@
       }
     }
   },
-
   "envNoneInUse": "未使用环境",
-
   "envNew": "新建环境",
-
   "envCopyName": "{name} 副本",
   "@envCopyName": {
     "placeholders": {
@@ -481,7 +394,6 @@
       }
     }
   },
-
   "envDeleted": "已删除“{name}”",
   "@envDeleted": {
     "placeholders": {
@@ -491,29 +403,17 @@
       }
     }
   },
-
   "envNoEnvironment": "无环境",
-
   "envPickerTooltip": "环境变量 '{{variables}}' 从中取值",
-
   "envManage": "管理环境…",
-
   "envManagerTitle": "环境",
-
   "envUse": "使用",
-
   "envUseThis": "使用此环境",
-
   "envInUse": "使用中",
-
   "envEmptyTitle": "还没有环境",
-
   "envEmptyHint": "环境保存请求在不同地点会有差异的值，例如主机名或密钥。在 URL、请求头或请求体中写 '{{name}}'，当前使用的环境会为它填值。",
-
   "envNameLabel": "环境名称",
-
   "envUntitled": "未命名",
-
   "envPlaceholdersHint": "在请求的 URL、请求头、请求体或认证中写 '{{name}}'。内置变量：{builtins}。",
   "@envPlaceholdersHint": {
     "placeholders": {
@@ -523,11 +423,8 @@
       }
     }
   },
-
   "envVarHint": "变量",
-
   "envNoVariables": "还没有变量。",
-
   "envDynamicMade": "{name} 在请求过程中生成",
   "@envDynamicMade": {
     "placeholders": {
@@ -537,7 +434,6 @@
       }
     }
   },
-
   "envNotSet": "{name} 未设置",
   "@envNotSet": {
     "placeholders": {
@@ -547,7 +443,6 @@
       }
     }
   },
-
   "noticeSettingsReadFailed": "无法读取设置：{error}",
   "@noticeSettingsReadFailed": {
     "placeholders": {
@@ -557,7 +452,6 @@
       }
     }
   },
-
   "noticeRenamed": "已重命名为“{name}”",
   "@noticeRenamed": {
     "placeholders": {
@@ -567,7 +461,6 @@
       }
     }
   },
-
   "noticeDuplicated": "已创建副本“{name}”",
   "@noticeDuplicated": {
     "placeholders": {
@@ -577,9 +470,7 @@
       }
     }
   },
-
   "noticeNeedsURL": "请求需要先填写 URL 才能保存",
-
   "noticeSaved": "已将“{name}”保存到集合",
   "@noticeSaved": {
     "placeholders": {
@@ -589,7 +480,6 @@
       }
     }
   },
-
   "noticeDeletedRequest": "已删除“{name}”",
   "@noticeDeletedRequest": {
     "placeholders": {
@@ -599,7 +489,6 @@
       }
     }
   },
-
   "noticeRestored": "已恢复“{name}”",
   "@noticeRestored": {
     "placeholders": {
@@ -609,13 +498,9 @@
       }
     }
   },
-
   "noticeBodyTooLarge": "请求体过大，未保留在历史中；其余内容已恢复",
-
   "noticeRemovedHistory": "已从历史中移除",
-
   "noticeHistoryCleared": "已清空历史",
-
   "noticeSentMissing": "已发送，{names} 保持原样",
   "@noticeSentMissing": {
     "placeholders": {
@@ -625,7 +510,6 @@
       }
     }
   },
-
   "noticeRequestFailed": "请求 {url} 失败",
   "@noticeRequestFailed": {
     "placeholders": {
@@ -635,15 +519,10 @@
       }
     }
   },
-
   "noticeCapturedOpened": "抓到的请求已在编辑器中打开",
-
   "noticeChooseFlowCurl": "请选择一条流量以复制为 cURL",
-
   "noticeCurlCopied": "已复制 cURL 命令",
-
   "noticeProxyCAUnavailable": "证书颁发机构不可用。",
-
   "noticeProxyListening": "代理正在监听 {addr}",
   "@noticeProxyListening": {
     "placeholders": {
@@ -653,13 +532,9 @@
       }
     }
   },
-
   "noticeProxyStopped": "代理已停止",
-
   "noticeSessionCleared": "已清空抓包会话",
-
   "noticeNoTraffic": "没有可导出的流量",
-
   "noticeHARPrepareFailed": "无法准备抓包导出：{error}",
   "@noticeHARPrepareFailed": {
     "placeholders": {
@@ -669,7 +544,6 @@
       }
     }
   },
-
   "noticeHARExportFailed": "无法导出抓包：{error}",
   "@noticeHARExportFailed": {
     "placeholders": {
@@ -679,7 +553,6 @@
       }
     }
   },
-
   "noticeDataRevealFailed": "无法显示数据文件夹：{error}",
   "@noticeDataRevealFailed": {
     "placeholders": {
@@ -689,41 +562,23 @@
       }
     }
   },
-
   "exportHAR": "导出 HAR",
-
   "exportHARButton": "导出",
-
   "harFilterName": "HAR 文件",
-
   "errRequestCanceled": "请求已取消。",
-
   "errPort": "请使用 1 到 65535 之间的端口。",
-
   "errEnterURL": "请先填写要发送的 URL。",
-
   "menuFile": "文件",
-
   "menuSaveRequest": "保存请求",
-
   "menuSendRequest": "发送请求",
-
   "menuCancelRequest": "取消请求",
-
   "menuView": "视图",
-
   "menuProxyInspector": "抓包面板",
-
   "menuEnvironments": "环境…",
-
   "menuProxy": "代理",
-
   "menuStartStop": "启动或停止",
-
   "menuExportHAR": "导出 HAR…",
-
   "menuExportCA": "导出根证书…",
-
   "curlImportFailed": "无法导入 cURL 命令：{error}",
   "@curlImportFailed": {
     "placeholders": {
@@ -733,7 +588,6 @@
       }
     }
   },
-
   "curlImportedNotes": "已从 cURL 导入；忽略了：{notes}。",
   "@curlImportedNotes": {
     "placeholders": {
@@ -743,17 +597,11 @@
       }
     }
   },
-
   "curlImported": "已从 cURL 导入",
-
   "blurNone": "无",
-
   "blurSubtle": "轻",
-
   "blurMedium": "中",
-
   "blurDeep": "深",
-
   "composerCopyName": "{name} 副本",
   "@composerCopyName": {
     "placeholders": {
@@ -763,25 +611,21 @@
       }
     }
   },
-
   "windowMinimize": "最小化",
   "windowMaximize": "最大化",
   "windowRestore": "还原窗口",
   "windowClose": "关闭窗口",
-
   "inspectorSaveAsRequest": "保存为请求",
   "inspectorMockResponse": "Mock 此响应",
   "inspectorMocked": "MOCK",
   "inspectorSearchBodies": "正文",
   "inspectorSearchBodiesHint": "过滤时同时搜索请求与响应正文（每份最多 512 KB）",
-
   "settingsMocks": "Mock 规则",
   "settingsMocksEmpty": "还没有 Mock 规则",
   "settingsMocksHint": "在 Inspector 里右键一个已抓取的响应，选择“Mock 此响应”。",
   "settingsMockReveal": "显示 Mock 文件",
   "settingsMockDelete": "删除此 Mock",
   "settingsMocksFolder": "打开 Mock 文件夹",
-
   "noticeFlowSaved": "已将“{name}”保存到集合",
   "noticeMockCreated": "已用本地文件 Mock“{name}”",
   "noticeMockUpdated": "已更新“{name}”的 Mock",
@@ -790,11 +634,9 @@
   "noticeMockNeedsResponse": "该请求没有响应，无法生成 Mock",
   "noticeMockTruncated": "抓到的正文已被截断，Mock 只保留了开头部分",
   "noticeMockRevealFailed": "无法打开 Mock 文件：{error}",
-
   "inspectorRules": "规则",
   "inspectorMapped": "映射",
   "inspectorMappedHint": "已映射到 {url}",
-
   "settingsRules": "规则",
   "settingsRulesHint": "Map Remote 把匹配的请求转到另一个源；头部规则增加或删除一个请求头或响应头。",
   "settingsRulesEmpty": "还没有规则",
@@ -825,14 +667,12 @@
   "ruleDelete": "删除此规则",
   "noticeRuleSaved": "已保存规则“{name}”",
   "noticeRuleDeleted": "已删除规则“{name}”",
-
   "sidebarThrottle": "限速",
   "sidebarThrottleHint": "为抓包模拟较慢的网络",
   "throttleOff": "关闭",
   "throttleSlow3G": "慢速 3G",
   "throttleFast3G": "快速 3G",
   "throttle4G": "4G",
-
   "sidebarDeviceSetup": "设备设置…",
   "settingsLANAccess": "允许本网络上的设备使用代理",
   "settingsLANAccessNote": "仅在你信任的网络上使用：开启后，同一网络上的其他设备可以访问代理。在 Inspector 侧栏打开“设备设置”可查看地址、证书与步骤。",
@@ -853,7 +693,6 @@
   "deviceSetupStep2": "iPhone：在设置 → 通用 → 关于本机 → 证书信任设置中信任它。Android：在安全设置中以 CA 证书安装。",
   "deviceSetupStep3": "把 Wi-Fi 的 HTTP 代理设为 {addr}。",
   "deviceSetupWarning": "仅在你信任的网络上使用。局域网访问开启时，同一网络上的其他设备可以访问代理。",
-
   "caTrust": "信任证书",
   "caUntrust": "移除信任",
   "caTrustUnavailable": "请在系统信任存储中手动安装证书",
@@ -861,11 +700,373 @@
   "noticeCAUntrusted": "已移除根证书信任",
   "noticeCATrustFailed": "无法信任证书：{error}",
   "noticeCAUntrustFailed": "无法移除证书信任：{error}",
-
   "settingsSystemProxy": "系统代理",
   "settingsSystemProxyHint": "把本系统的 HTTP 代理指向 127.0.0.1:{port}。关闭开关或退出应用时，OmniFlow 会恢复原来的设置。",
   "settingsSystemProxyUnsupported": "系统代理开关目前支持 Windows。其他平台请在系统的网络设置中配置代理。",
   "noticeSystemProxyOn": "系统代理已开启 · 127.0.0.1:{port}",
   "noticeSystemProxyOff": "系统代理已恢复",
-  "noticeSystemProxyFailed": "无法修改系统代理：{error}"
+  "noticeSystemProxyFailed": "无法修改系统代理：{error}",
+  "sidebarMyCollection": "我的集合",
+  "sidebarNewCollection": "新建集合",
+  "sidebarNewFolder": "新建文件夹",
+  "sidebarNewFolderName": "新建文件夹",
+  "sidebarImportCollection": "导入集合…",
+  "sidebarMoveToFolder": "移动到文件夹",
+  "sidebarTopLevel": "顶层",
+  "noticeCollectionCreated": "集合已创建",
+  "noticeCollectionDeleted": "已删除集合“{name}”",
+  "@noticeCollectionDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeLastCollection": "最后一个集合不能删除",
+  "noticeFolderDeleted": "已删除文件夹“{name}”",
+  "@noticeFolderDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeImported": "已导入 {format}：{count} 个请求，{notes} 条提示",
+  "@noticeImported": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      },
+      "notes": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "noticeImportFailed": "导入失败：{error}",
+  "@noticeImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeImportedEnvName": "{name} 变量",
+  "@noticeImportedEnvName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importDialogTitle": "导入集合",
+  "importDialogCollections": "集合",
+  "importDialogAllFiles": "所有文件",
+  "noticeFolderCreated": "文件夹已创建：{name}",
+  "@noticeFolderCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sidebarRenameCollection": "重命名集合",
+  "sidebarRenameFolder": "重命名文件夹",
+  "sidebarToggleFolder": "展开或收起",
+  "composerCopyAs": "复制为…",
+  "composerSnippetCopied": "已复制 {language}",
+  "@composerSnippetCopied": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorImportHAR": "导入 HAR…",
+  "noticeHARImported": "已从归档导入 {count} 条流量",
+  "@noticeHARImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noticeHARImportFailed": "无法打开归档：{error}",
+  "@noticeHARImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorCompare": "与…对比",
+  "inspectorCompareHint": "先固定这条流量，再选择另一条查看差异",
+  "inspectorComparePinned": "已固定，选择另一条流量对比",
+  "inspectorDiffTab": "差异",
+  "inspectorDiffClear": "结束对比",
+  "inspectorDiffAgainst": "对比 #{id}",
+  "@inspectorDiffAgainst": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorDiffCounts": "+{added} −{removed}",
+  "@inspectorDiffCounts": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "removed": {
+        "type": "int"
+      }
+    }
+  },
+  "inspectorDiffHeaders": "响应头",
+  "inspectorDiffNoChanges": "没有差异",
+  "inspectorDiffTruncated": "另有 {count} 行",
+  "@inspectorDiffTruncated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleRedirect": "重定向",
+  "ruleBlock": "阻断",
+  "ruleRequestBody": "改写请求体",
+  "ruleResponseBody": "改写响应体",
+  "ruleMatch": "查找",
+  "ruleMatchHint": "要查找的文本或模式",
+  "ruleReplace": "替换为",
+  "ruleReplaceHint": "留空表示删除",
+  "ruleRegex": "正则表达式",
+  "ruleStatus": "状态码",
+  "ruleNeedsMatch": "请输入要查找的内容",
+  "ruleBadPattern": "该表达式无法使用：{error}",
+  "@ruleBadPattern": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorSavedFilters": "已保存筛选",
+  "inspectorSaveFilter": "保存当前筛选",
+  "inspectorRemoveFilter": "删除筛选",
+  "inspectorHighlightHost": "高亮 {host}",
+  "@inspectorHighlightHost": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorClearHighlights": "清除高亮",
+  "inspectorFilterEverything": "全部流量",
+  "noticeFilterSaved": "筛选已保存：{name}",
+  "@noticeFilterSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeFilterApplied": "筛选：{name}",
+  "@noticeFilterApplied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeFilterRemoved": "已删除筛选：{name}",
+  "@noticeFilterRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeFilterNeedsSomething": "请先缩小流量范围",
+  "noticeHighlightAdded": "正在高亮 {pattern}",
+  "@noticeHighlightAdded": {
+    "placeholders": {
+      "pattern": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeHighlightExists": "{pattern} 已经高亮",
+  "@noticeHighlightExists": {
+    "placeholders": {
+      "pattern": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeHighlightsCleared": "高亮已清除",
+  "composerAuthAPIKey": "API Key",
+  "composerAPIKeyHint": "密钥以它自己的名字发送：作为请求头或查询参数。",
+  "composerAPIKeyName": "名称",
+  "composerAPIKeyValue": "值",
+  "composerAPIKeyIn": "发送为",
+  "composerAPIKeyInHeader": "请求头",
+  "composerAPIKeyInQuery": "查询参数",
+  "composerTabCookies": "Cookie",
+  "composerCookiesHint": "host 与 path 匹配时随请求发送；来自 Composer 的响应与抓包。",
+  "composerCookiesEmpty": "还没有 Cookie。响应里的 Set-Cookie 会出现在这里，来自 Composer 或抓包。",
+  "composerCookiesClear": "全部清除",
+  "composerCookieSent": "发送",
+  "composerCookieRemove": "删除 {name}",
+  "@composerCookieRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "composerCookieWhere": "{domain}{path}",
+  "@composerCookieWhere": {
+    "placeholders": {
+      "domain": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "composerCookieExpires": "到期 {date}",
+  "@composerCookieExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeCookiesCleared": "Cookie 已清除",
+  "ruleBreakpointRequest": "暂停请求",
+  "ruleBreakpointResponse": "暂停响应",
+  "breakpointTitle": "断点",
+  "breakpointRequestSide": "请求",
+  "breakpointResponseSide": "响应",
+  "breakpointWaiting": "这次交换已暂停，客户端正在等你的决定。",
+  "breakpointQueued": "还有 {count} 个在等待",
+  "@breakpointQueued": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "breakpointMethod": "方法",
+  "breakpointStatus": "状态码",
+  "breakpointURL": "地址",
+  "breakpointHeaders": "请求头",
+  "breakpointBody": "正文",
+  "breakpointContinue": "继续",
+  "breakpointAbort": "中止",
+  "breakpointBadStatus": "状态码需在 100 到 599 之间",
+  "oauth2Grant": "授权类型",
+  "oauth2GrantClientCredentials": "客户端凭证",
+  "oauth2GrantAuthorizationCode": "授权码",
+  "oauth2TokenURL": "令牌地址",
+  "oauth2AuthURL": "授权地址",
+  "oauth2ClientID": "客户端 ID",
+  "oauth2ClientSecret": "客户端密钥",
+  "oauth2Scope": "作用域",
+  "oauth2GetToken": "获取令牌",
+  "oauth2Cancel": "取消",
+  "oauth2Working": "正在获取令牌…",
+  "oauth2NeedTokenURL": "请输入令牌地址以获取 OAuth2 令牌",
+  "oauth2GotToken": "令牌已获取，将作为 Bearer 令牌发送。",
+  "oauth2Failed": "获取令牌失败：{reason}",
+  "oauth2TokenReady": "令牌就绪，请求将作为 Bearer 发送。",
+  "oauth2Hint": "客户端凭证直接用客户端 ID 和密钥换取令牌。授权码会打开浏览器，等待提供方使用 PKCE 重定向返回。",
+  "noticeOAuth2Cleared": "已清除 OAuth2 令牌",
+  "@oauth2Failed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorTabEventsCount": "{count} 个事件",
+  "@inspectorTabEventsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inspectorNoEvents": "此流中没有事件",
+  "inspectorSSEID": "id：{id}",
+  "@inspectorSSEID": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorSSERetry": "重试：{ms}毫秒",
+  "@inspectorSSERetry": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorSSEComment": "注释：{text}",
+  "@inspectorSSEComment": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorWebSocketTab": "WebSocket",
+  "inspectorWSSent": "发送",
+  "inspectorWSReceived": "接收",
+  "inspectorWSText": "文本",
+  "inspectorWSBinary": "二进制",
+  "inspectorWSPing": "Ping",
+  "inspectorWSPong": "Pong",
+  "inspectorWSClose": "关闭",
+  "inspectorWSNoMessages": "此连接上未捕获到帧",
+  "inspectorWSMessagesCount": "{count} 帧",
+  "@inspectorWSMessagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inspectorTabMessagesCount": "{count} 条消息",
+  "@inspectorTabMessagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inspectorGRPCNoMessages": "此响应体中没有 gRPC 消息",
+  "inspectorGRPCField": "{number}：",
+  "@inspectorGRPCField": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "composerTabTests": "测试",
+  "testHint": "每行一条检查。空行和 # 注释会被忽略。目标：status、body、header <名称>。操作符：equals、not_equals、contains、not_contains、matches、exists、not_exists、empty、not_empty、between、less、greater。",
+  "testRun": "运行测试",
+  "testRunning": "运行中…",
+  "testEmpty": "还没有检查。添加一行，例如：status equals 200"
 }

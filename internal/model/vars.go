@@ -158,6 +158,12 @@ func (r Request) Resolved(res *Resolver) Request {
 		out.Token = res.Resolve(out.Token)
 	case AuthBasic:
 		out.User, out.Pass = res.Resolve(out.User), res.Resolve(out.Pass)
+	case AuthOAuth2:
+		out.OAuth2TokenURL = res.Resolve(out.OAuth2TokenURL)
+		out.OAuth2AuthURL = res.Resolve(out.OAuth2AuthURL)
+		out.OAuth2ClientID = res.Resolve(out.OAuth2ClientID)
+		out.OAuth2ClientSecret = res.Resolve(out.OAuth2ClientSecret)
+		out.OAuth2Scope = res.Resolve(out.OAuth2Scope)
 	}
 	return out
 }

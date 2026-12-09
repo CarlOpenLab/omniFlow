@@ -41,4 +41,20 @@ type Flow struct {
 	// Mapped says a Map Remote rule sent the exchange to another origin.
 	Mapped   bool   `json:"mapped,omitempty"`
 	MappedTo string `json:"mappedTo,omitempty"`
+
+	// WS says the exchange was upgraded to a WebSocket. WSMessages holds the
+	// frames seen on it, in the order they passed, with their direction.
+	WS         bool        `json:"ws,omitempty"`
+	WSMessages []WSMessage `json:"wsMessages,omitempty"`
+}
+
+// WSMessage is one message carried on a captured WebSocket. Direction is
+// "sent" for client to server and "received" for the other way. OpCode is
+// the frame's: 1 text, 2 binary, 8 close, 9 ping, 10 pong.
+type WSMessage struct {
+	Direction string    `json:"direction"`
+	OpCode    int       `json:"opCode"`
+	Text      string    `json:"text,omitempty"`
+	Data      []byte    `json:"data,omitempty"`
+	At        time.Time `json:"at"`
 }

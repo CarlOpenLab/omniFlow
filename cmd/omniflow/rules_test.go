@@ -147,3 +147,63 @@ func TestThrottlePersists(t *testing.T) {
 		t.Errorf("store kept throttle %q", got)
 	}
 }
+
+// The rules added with the body and answer kinds keep what the dialog
+// asked for, and a pattern that does not compile keeps the dialog open.
+func TestRuleDialogCreatesBodyAndAnswerRules(t *testing.T) {
+	a := newStoredTestApp(t)
+
+	a.openNewRule(model.RuleRequestBody)
+	a.ruleHost = "api.example"
+	a.rulePath = "/"
+	a.ruleMatch = "cat"
+	a.ruleReplace = "dog"
+	a.saveRuleDialog()
+	if a.ruleOpen || a.ruleErr != "" {
+		t.Fatalf("save left the dialog open=%v err=%q", a.ruleOpen, a.ruleErr)
+	}
+	if len(a.rules) != 1 || a.rules[0].Match != "cat" || a.rules[0].Replace != "dog" {
+		t.Fatalf("body rule is %+v", a.rules)
+	}
+
+	a.openNewRule(model.RuleBlock)
+	a.ruleHost = "api.example"
+	a.ruleStatus = 418
+	a.saveRuleDialog()
+	if len(a.rules) != 2 || a.rules[0].Kind != model.RuleBlock || a.rules[0].Status != 418 {
+		t.Fatalf("block rule is %+v", a.rules)
+	}
+
+	a.openNewRule(model.RuleRedirect)
+	a.ruleHost = "api.example"
+	a.ruleTarget = "https://new.example/home"
+	a.ruleStatus = 301
+	a.saveRuleDialog()
+	if len(a.rules) != 3 || a.rules[0].Target != "https://new.example/home" || a.rules[0].Status != 301 {
+		t.Fatalf("redirect rule is %+v", a.rules)
+	}
+
+	// A redirect needs a URL to send the client to.
+	a.openNewRule(model.RuleRedirect)
+	a.ruleHost = "api.example"
+	a.ruleTarget = "not a url"
+	a.saveRuleDialog()
+	if !a.ruleOpen || a.ruleErr == "" {
+		t.Error("a redirect without a URL was saved")
+	}
+
+	// A pattern that does not compile is refused, with the reason.
+	a.openNewRule(model.RuleResponseBody)
+	a.ruleHost = "api.example"
+	a.ruleMatch = "("
+	a.ruleRegex = true
+	a.saveRuleDialog()
+	if !a.ruleOpen || a.ruleErr == "" {
+		t.Error("an invalid pattern was saved")
+	}
+	a.ruleRegex = false
+	a.saveRuleDialog()
+	if a.ruleOpen {
+		t.Error("the same pattern as plain text was not saved")
+	}
+}

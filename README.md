@@ -22,9 +22,23 @@ Installers for every release are on the
 | Windows | `omniflow_<version>_windows_amd64_setup.exe` | Installer; `omniflow_<version>_windows_amd64_portable.zip` runs from any folder. |
 | Linux | `omniflow_<version>_linux_amd64.deb`, `omniflow_<version>_linux_arm64.deb` | Debian packages; the `.tar.gz` builds ship `install.sh` for `~/.local`. |
 
-Release assets are currently self-signed. On macOS, right-click OmniFlow and
-choose **Open** the first time. On Windows, click **More info → Run anyway**
-if SmartScreen appears. Each release also carries a `checksums.txt`.
+### Are these builds safe to install?
+
+Official releases are signed and notarized when the signing credentials are
+configured: macOS builds carry a **Developer ID Application** signature and
+are notarized by Apple (so Gatekeeper opens them without a right-click), and
+Windows builds are signed with **Azure Trusted Signing** (so SmartScreen
+trusts the installer). You can verify either with `codesign -dv` on macOS or
+the file's Digital Signatures tab on Windows. Every release also carries a
+`checksums.txt` with SHA-256 hashes — verify a download against it.
+
+If a release was built from a fork without those secrets, macOS builds are
+ad-hoc signed and Windows builds are unsigned instead: on macOS right-click
+OmniFlow and choose **Open** the first time, and on Windows click **More info
+→ Run anyway** if SmartScreen appears. The signature status of each build is
+stated in its release notes.
+The signing setup lives in `.github/workflows/release.yml` and `scripts/`;
+see `docs/signing.md` for the exact secrets and how to verify a build.
 
 ## What it does
 

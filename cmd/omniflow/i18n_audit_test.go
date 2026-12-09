@@ -43,7 +43,13 @@ var unlocalizedUIStrings = []string{
 	"OmniFlow",
 	"127.0.0.1",
 	"—",
+	"→",
+	"=",
 	"JSON",
+	"WS",
+	"gzip",
+	"{",
+	"}",
 }
 
 // TestNoUnlocalizedUIStrings fails while the interface still carries a

@@ -20,9 +20,18 @@ Proxyman 风格的抓包代理同处一个窗口。界面由
 | Windows | `omniflow_<version>_windows_amd64_setup.exe` | 安装程序；`omniflow_<version>_windows_amd64_portable.zip` 可在任意文件夹直接运行。 |
 | Linux | `omniflow_<version>_linux_amd64.deb`、`omniflow_<version>_linux_arm64.deb` | Debian 包；`.tar.gz` 版本带 `install.sh`，安装到 `~/.local`。 |
 
-发布资产目前为自签名。macOS 首次打开请右键 OmniFlow 并选择 **Open**；Windows
-如遇 SmartScreen 请点 **More info → Run anyway**。每个版本还附带
-`checksums.txt`。
+### 这些构建可以放心安装吗？
+
+在配置了签名凭据后，正式发布版均经过签名与公证：macOS 构建带有 **Developer
+ID Application** 签名并经 Apple 公证，Gatekeeper 可直接打开，无需右键；Windows
+构建使用 **Azure Trusted Signing** 签名，SmartScreen 会信任安装程序。macOS 可用
+`codesign -dv` 验证，Windows 可在文件的「数字签名」标签页查看。每个版本还附带
+包含 SHA-256 校验和的 `checksums.txt`，可用于核验下载文件。
+
+若某个版本由未配置这些密钥的分支构建，其资产为临时（ad-hoc）签名：macOS 首次
+打开请右键选择 **Open**，Windows 如遇 SmartScreen 请点 **More info → Run
+anyway**。每个构建的签名状态会写在发布说明中。签名配置位于
+`.github/workflows/release.yml` 与 `scripts/`；具体密钥与验证方法见 `docs/signing.md`。
 
 ## 功能
 

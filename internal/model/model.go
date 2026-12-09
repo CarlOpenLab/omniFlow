@@ -33,6 +33,24 @@ const (
 	AuthNone   = "none"
 	AuthBearer = "bearer"
 	AuthBasic  = "basic"
+	// AuthAPIKey sends a named key as a header or a query parameter.
+	AuthAPIKey = "apiKey"
+	// AuthOAuth2 obtains an access token and sends it as a Bearer token.
+	AuthOAuth2 = "oauth2"
+)
+
+// Where an API key goes.
+const (
+	APIKeyHeader = "header"
+	APIKeyQuery  = "query"
+)
+
+// OAuth2 grants the composer can run. Client credentials exchanges a client
+// id and secret for a token without a browser; authorization code opens a
+// loopback page and waits for the identity provider to redirect back.
+const (
+	OAuth2ClientCredentials = "clientCredentials"
+	OAuth2AuthorizationCode = "authorizationCode"
 )
 
 // Request is a draft in the composer or one saved in a collection.
@@ -51,6 +69,34 @@ type Request struct {
 	Token    string `json:"token"`
 	User     string `json:"user"`
 	Pass     string `json:"pass"`
+	// KeyName is the API key's header or parameter name, KeyValue its
+	// value, and KeyIn where it goes: APIKeyHeader or APIKeyQuery.
+	KeyName  string `json:"keyName,omitempty"`
+	KeyValue string `json:"keyValue,omitempty"`
+	KeyIn    string `json:"keyIn,omitempty"`
+
+	// OAuth2 fields drive the token request. Grant is OAuth2ClientCredentials
+	// or OAuth2AuthorizationCode; TokenURL is the token endpoint, AuthURL the
+	// authorization endpoint for the code grant, and Scope the requested
+	// scope. ClientID and ClientSecret identify the client. AccessToken is
+	// the last token obtained, kept so a request can be sent again without
+	// asking for a new one each time.
+	OAuth2Grant        string `json:"oauth2Grant,omitempty"`
+	OAuth2TokenURL     string `json:"oauth2TokenURL,omitempty"`
+	OAuth2AuthURL      string `json:"oauth2AuthURL,omitempty"`
+	OAuth2ClientID     string `json:"oauth2ClientID,omitempty"`
+	OAuth2ClientSecret string `json:"oauth2ClientSecret,omitempty"`
+	OAuth2Scope        string `json:"oauth2Scope,omitempty"`
+	OAuth2AccessToken  string `json:"oauth2AccessToken,omitempty"`
+
+	// Tests is a lightweight assertion script, one check per line, run by
+	// the collection runner. Lines look like "status equals 200",
+	// "body contains hello", "header X-Token exists", or "body matches ^ok$".
+	Tests string `json:"tests,omitempty"`
+
+	// FolderID is the folder of its collection the request sits in; "" for
+	// the collection's top level.
+	FolderID string `json:"folderId,omitempty"`
 
 	Saved     bool      `json:"saved"`
 	UpdatedAt time.Time `json:"updatedAt"`
@@ -80,6 +126,52 @@ func NewRequest() Request {
 	}
 }
 
+// Folder is a named group of requests inside a collection. ParentID nests
+// it under another folder of the same collection; "" puts it at the top.
+// Folders hold no requests themselves: a request names the folder it is in.
+type Folder struct {
+	ID       string `json:"id"`
+	Name     string `json:"name"`
+	ParentID string `json:"parentId,omitempty"`
+}
+
+// Collection is a named set of requests, with the folders that group them:
+// the sidebar's list, switched as a whole.
+type Collection struct {
+	ID       string    `json:"id"`
+	Name     string    `json:"name"`
+	Folders  []Folder  `json:"folders,omitempty"`
+	Requests []Request `json:"requests"`
+}
+
+// NewCollection is an empty collection with a name to show.
+func NewCollection(name string) Collection {
+	return Collection{ID: NewID("col"), Name: name, Requests: []Request{}}
+}
+
+// Clone returns a deep copy: the folders and the requests, their rows and
+// their bodies, so an edited copy shares nothing with the saved one.
+func (c Collection) Clone() Collection {
+	out := c
+	out.Folders = append([]Folder(nil), c.Folders...)
+	out.Requests = make([]Request, 0, len(c.Requests))
+	for _, r := range c.Requests {
+		out.Requests = append(out.Requests, r.Clone())
+	}
+	return out
+}
+
+// FolderName is the name of a folder in the collection, "" when there is
+// none with that id, which is how a request at the top level names it.
+func (c Collection) FolderName(id string) string {
+	for _, f := range c.Folders {
+		if f.ID == id {
+			return f.Name
+		}
+	}
+	return ""
+}
+
 // SameContent reports whether two requests would send the same thing under
 // the same name. Ids, timestamps and rows left blank do not count, so a row
 // added and not yet written in does not mark a saved request as edited.
@@ -88,6 +180,11 @@ func (r Request) SameContent(o Request) bool {
 		r.Method == o.Method && r.URL == o.URL &&
 		r.BodyKind == o.BodyKind && r.Body == o.Body &&
 		r.AuthType == o.AuthType && r.Token == o.Token && r.User == o.User && r.Pass == o.Pass &&
+		r.KeyName == o.KeyName && r.KeyValue == o.KeyValue && r.KeyIn == o.KeyIn &&
+		r.OAuth2Grant == o.OAuth2Grant && r.OAuth2TokenURL == o.OAuth2TokenURL &&
+		r.OAuth2AuthURL == o.OAuth2AuthURL && r.OAuth2ClientID == o.OAuth2ClientID &&
+		r.OAuth2ClientSecret == o.OAuth2ClientSecret && r.OAuth2Scope == o.OAuth2Scope &&
+		r.OAuth2AccessToken == o.OAuth2AccessToken && r.Tests == o.Tests &&
 		sameRows(r.Params, o.Params) && sameRows(r.Headers, o.Headers) && sameRows(r.Form, o.Form)
 }
 
@@ -190,28 +287,86 @@ type MockRule struct {
 }
 
 // Kinds of proxy rule. A Map Remote sends a matching request to another
-// origin; the header kinds add, set or remove one header.
+// origin, a Redirect answers it itself, a Block refuses it, the header kinds
+// add, set or remove one header, and the body kinds rewrite a body.
 const (
-	RuleMapRemote      = "mapRemote"
-	RuleRequestHeader  = "requestHeader"
-	RuleResponseHeader = "responseHeader"
+	RuleMapRemote          = "mapRemote"
+	RuleRequestHeader      = "requestHeader"
+	RuleResponseHeader     = "responseHeader"
+	RuleRequestBody        = "requestBody"
+	RuleResponseBody       = "responseBody"
+	RuleBlock              = "block"
+	RuleRedirect           = "redirect"
+	RuleBreakpointRequest  = "breakpointRequest"
+	RuleBreakpointResponse = "breakpointResponse"
 )
+
+// IsBody reports whether a rule kind rewrites a body, which reads Match,
+// Replace and Regex.
+func IsBody(kind string) bool {
+	return kind == RuleRequestBody || kind == RuleResponseBody
+}
+
+// IsAnswer reports whether a rule kind answers the request itself, without
+// the network, which reads Status.
+func IsAnswer(kind string) bool {
+	return kind == RuleBlock || kind == RuleRedirect
+}
+
+// IsBreakpoint reports whether a rule kind pauses the exchange for a person
+// to change it.
+func IsBreakpoint(kind string) bool {
+	return kind == RuleBreakpointRequest || kind == RuleBreakpointResponse
+}
 
 // ProxyRule changes matching traffic as it passes through the proxy. Method,
 // Host and PathPrefix narrow the match; an empty one matches everything.
 // Host accepts a leading "*." for a subdomain wildcard.
 type ProxyRule struct {
-	ID         string    `json:"id"`
-	Enabled    bool      `json:"enabled"`
-	Name       string    `json:"name"`
-	Kind       string    `json:"kind"`
-	Method     string    `json:"method,omitempty"`
-	Host       string    `json:"host,omitempty"`
-	PathPrefix string    `json:"pathPrefix,omitempty"`
-	Target     string    `json:"target,omitempty"`
-	Header     string    `json:"header,omitempty"`
-	Remove     bool      `json:"remove,omitempty"`
-	CreatedAt  time.Time `json:"createdAt"`
+	ID         string `json:"id"`
+	Enabled    bool   `json:"enabled"`
+	Name       string `json:"name"`
+	Kind       string `json:"kind"`
+	Method     string `json:"method,omitempty"`
+	Host       string `json:"host,omitempty"`
+	PathPrefix string `json:"pathPrefix,omitempty"`
+	Target     string `json:"target,omitempty"`
+	Header     string `json:"header,omitempty"`
+	Remove     bool   `json:"remove,omitempty"`
+	// Match and Replace rewrite a body: Match is the text to find, Replace
+	// what to put in its place, and Regex says Match is a pattern.
+	Match   string `json:"match,omitempty"`
+	Replace string `json:"replace,omitempty"`
+	Regex   bool   `json:"regex,omitempty"`
+	// Status is the answer a Block or a Redirect gives; 0 for the kind's
+	// own default.
+	Status    int       `json:"status,omitempty"`
+	CreatedAt time.Time `json:"createdAt"`
+}
+
+// SavedFilter is a capture filter kept by name: the text, whether bodies
+// were searched, and the host and status narrowings, so a combination that
+// took a while to write comes back in one click.
+type SavedFilter struct {
+	ID     string `json:"id"`
+	Name   string `json:"name"`
+	Text   string `json:"text,omitempty"`
+	Bodies bool   `json:"bodies,omitempty"`
+	Domain string `json:"domain,omitempty"`
+	Status string `json:"status,omitempty"`
+}
+
+// Empty reports whether the filter narrows nothing.
+func (f SavedFilter) Empty() bool {
+	return f.Text == "" && f.Domain == "" && f.Status == "" && !f.Bodies
+}
+
+// HighlightRule tints the rows of the capture whose host or path holds its
+// pattern, so the traffic being watched stands out of the rest.
+type HighlightRule struct {
+	ID      string `json:"id"`
+	Pattern string `json:"pattern"`
+	Enabled bool   `json:"enabled"`
 }
 
 // Prefs are the settings the window stores. A field added later reads as
@@ -280,12 +435,18 @@ func DefaultPrefs() Prefs {
 
 // Data is everything stored in the app's JSON file.
 type Data struct {
-	Prefs        Prefs          `json:"prefs"`
-	Requests     []Request      `json:"requests"`
-	History      []HistoryEntry `json:"history"`
-	Environments []Environment  `json:"environments"`
-	Mocks        []MockRule     `json:"mocks,omitempty"`
-	Rules        []ProxyRule    `json:"rules,omitempty"`
+	Prefs       Prefs        `json:"prefs"`
+	Collections []Collection `json:"collections"`
+	// Requests is the collection's list as it was written before there were
+	// collections; it is read once, to upgrade the file, and not written
+	// again.
+	Requests     []Request       `json:"requests,omitempty"`
+	History      []HistoryEntry  `json:"history"`
+	Environments []Environment   `json:"environments"`
+	Mocks        []MockRule      `json:"mocks,omitempty"`
+	Rules        []ProxyRule     `json:"rules,omitempty"`
+	Filters      []SavedFilter   `json:"filters,omitempty"`
+	Highlights   []HighlightRule `json:"highlights,omitempty"`
 }
 
 var idSeq atomic.Uint64
@@ -299,6 +460,27 @@ func NewID(prefix string) string {
 // NewKV returns an enabled empty row with a new id.
 func NewKV() KV {
 	return KV{ID: NewID("kv"), Enabled: true}
+}
+
+// SeedCollections is what a fresh install holds: one collection of three
+// requests that show the three things the composer can do.
+func SeedCollections() []Collection {
+	c := NewCollection("")
+	c.Requests = SeedRequests()
+	return []Collection{c}
+}
+
+// UpgradeCollections gives data written before collections existed the one
+// collection it was: its requests, at the top level.
+func UpgradeCollections(collections []Collection, legacy []Request) []Collection {
+	if len(collections) > 0 {
+		return collections
+	}
+	c := NewCollection("")
+	if len(legacy) > 0 {
+		c.Requests = append([]Request(nil), legacy...)
+	}
+	return []Collection{c}
 }
 
 // SeedRequests is what a fresh install's collection holds: three requests

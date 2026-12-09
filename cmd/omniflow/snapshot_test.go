@@ -25,10 +25,15 @@ func newTestApp(t *testing.T) *app {
 	if err != nil {
 		t.Fatalf("create CA: %v", err)
 	}
+	seed := model.NewCollection("")
+	seed.Requests = model.SeedRequests()
 	a := &app{
 		client:        httpx.New(),
+		jar:           httpx.NewJar(),
 		prefs:         model.DefaultPrefs(),
-		requests:      model.SeedRequests(),
+		collections:   []model.Collection{seed},
+		requests:      seed.Requests,
+		collapsed:     map[string]bool{},
 		pretty:        true,
 		composerSplit: 44,
 		inspectSplit:  46,

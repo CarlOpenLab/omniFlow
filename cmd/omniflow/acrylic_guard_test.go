@@ -39,12 +39,18 @@ var skinnedWidgets = map[string]string{
 // solid Popover, or a code canvas that must keep its contrast. The key is a
 // file, or a file and the one function in it.
 var acrylicOwners = map[string]string{
+	"breakpoints.go:breakpointDialog":    "the breakpoint editor is a dialog on its solid Popover",
+	"breakpoints.go:breakpointTextArea":  "breakpoint headers and body are read on the dialog's code canvas",
 	"body.go:imageView":                  "an image body is read on the code canvas",
 	"body.go:binaryView":                 "a binary body is read on the code canvas",
 	"body_editor.go:codeView":            "bodies are read on the code canvas",
 	"body_editor.go:bodyEditorTheme":     "the body editor's paper is the code canvas",
 	"composer.go:methodMenu":             "the verb list is a popover, drawn solid by design",
 	"composer.go:bodyTab":                "the JSON and text editor is a code canvas, so code keeps its contrast",
+	"composer.go:testsTab":               "the assertion script is read on the code canvas",
+	"inspector_sse.go:sseEventList":      "SSE event data is read on the code canvas",
+	"inspector_ws.go:wsMessagePane":      "WebSocket frame payloads are read on the code canvas",
+	"inspector_grpc.go:grpcMessageList":  "decoded gRPC fields are read on the code canvas",
 	"env.go:envDialog":                   "the environment manager is a dialog on its solid Popover",
 	"devicesetup.go:deviceSetupDialog":   "device setup is a dialog on its solid Popover",
 	"rules.go:ruleDialog":                "the rule editor is a dialog on its solid Popover",

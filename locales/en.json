@@ -1,6 +1,5 @@
 {
   "@@locale": "en",
-
   "commonSave": "Save",
   "commonCancel": "Cancel",
   "commonUndo": "Undo",
@@ -19,7 +18,11 @@
   "commonAppearance": "Appearance",
   "commonAppearanceTooltip": "Appearance: {name}",
   "@commonAppearanceTooltip": {
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "commonErrorShort": "ERR",
   "commonPort": "Port",
@@ -28,15 +31,12 @@
   "commonHeaderPlaceholder": "header",
   "commonFieldPlaceholder": "field",
   "caTitle": "Root CA Certificate",
-
   "themeSystem": "System",
   "themeLight": "Light",
   "themeDark": "Dark",
-
   "composerMode": "Composer",
   "inspectorMode": "Inspector",
   "inspectorTitle": "Proxy Inspector",
-
   "composerNewRequest": "New Request",
   "composerRequestName": "Request name",
   "composerRenameHint": "Double-click to rename",
@@ -46,47 +46,70 @@
   "composerNoURL": "no URL yet",
   "composerCurlCopied": "cURL command copied",
   "composerURLCopied": "URL copied",
-
   "inspectorRecording": "Recording on {addr} · {count, plural, one {# flow} other {# flows}}",
   "@inspectorRecording": {
     "description": "The inspector's title line while the proxy records.",
     "placeholders": {
-      "addr": { "type": "String", "example": "127.0.0.1:9090" },
-      "count": { "type": "int", "example": "3" }
+      "addr": {
+        "type": "String",
+        "example": "127.0.0.1:9090"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
     }
   },
   "inspectorStopped": "Stopped · {error}",
   "@inspectorStopped": {
-    "placeholders": { "error": { "type": "String" } }
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   },
   "inspectorPausedCount": "Paused · {count, plural, one {# captured flow} other {# captured flows}}",
   "@inspectorPausedCount": {
-    "placeholders": { "count": { "type": "int", "example": "3" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
   },
   "inspectorPausedEmpty": "Paused · no traffic captured",
-
   "saveTooltipNew": "Save to the collection (⌘S)",
   "saveTooltipChanges": "Save changes (⌘S)",
-
   "footerProxyPaused": "Proxy paused",
   "footerProxyRunning": "Proxy {port} · {count} captured",
   "@footerProxyRunning": {
     "placeholders": {
-      "port": { "type": "String", "example": "9090" },
-      "count": { "type": "int", "example": "3" }
+      "port": {
+        "type": "String",
+        "example": "9090"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
     }
   },
   "noticeExported": "Exported {count, plural, one {# flow} other {# flows}} to {dest}",
   "@noticeExported": {
     "placeholders": {
-      "count": { "type": "int", "example": "3" },
-      "dest": { "type": "String", "example": "/Users/me/capture.har" }
+      "count": {
+        "type": "int",
+        "example": "3"
+      },
+      "dest": {
+        "type": "String",
+        "example": "/Users/me/capture.har"
+      }
     }
   },
   "footerMove": "Move",
   "footerFilter": "Filter",
   "footerFind": "Find",
-
   "sidebarEnvironment": "Environment",
   "sidebarManageEnvs": "Manage Environments",
   "sidebarCollections": "Collections",
@@ -97,7 +120,11 @@
   "sidebarHistoryOff": "History is off in Settings",
   "sidebarDeleteRequest": "Delete {name}",
   "@sidebarDeleteRequest": {
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "sidebarEdited": "Edited",
   "sidebarEditedHint": "Edited, not saved",
@@ -117,21 +144,39 @@
   "sidebarPointDevice": "Point a device at this proxy",
   "sidebarProxyHint": "HTTP proxy {addr}. For HTTPS, install the Root CA and trust it.",
   "@sidebarProxyHint": {
-    "placeholders": { "addr": { "type": "String", "example": "127.0.0.1:9090" } }
+    "placeholders": {
+      "addr": {
+        "type": "String",
+        "example": "127.0.0.1:9090"
+      }
+    }
   },
   "historySent": "Sent {at, date, ::MMMd}, {at, time, ::Hms}",
   "@historySent": {
     "description": "A history row's tooltip, under the request line.",
-    "placeholders": { "at": { "type": "DateTime" } }
+    "placeholders": {
+      "at": {
+        "type": "DateTime"
+      }
+    }
   },
   "historyDuration": "{ms} ms",
   "@historyDuration": {
-    "placeholders": { "ms": { "type": "int", "example": "284" } }
+    "placeholders": {
+      "ms": {
+        "type": "int",
+        "example": "284"
+      }
+    }
   },
-
   "composerMethodLabel": "Method {method}",
   "@composerMethodLabel": {
-    "placeholders": { "method": { "type": "String", "example": "GET" } }
+    "placeholders": {
+      "method": {
+        "type": "String",
+        "example": "GET"
+      }
+    }
   },
   "composerMethodTooltip": "Choose the HTTP method",
   "composerRequestURL": "Request URL",
@@ -148,22 +193,35 @@
   "composerTabCount": "{name} · {count}",
   "@composerTabCount": {
     "placeholders": {
-      "name": { "type": "String" },
-      "count": { "type": "int", "example": "3" }
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
     }
   },
   "composerBodyKind": "{body} · {kind}",
   "@composerBodyKind": {
     "placeholders": {
-      "body": { "type": "String" },
-      "kind": { "type": "String" }
+      "body": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      }
     }
   },
   "composerAuthKind": "{auth} · {kind}",
   "@composerAuthKind": {
     "placeholders": {
-      "auth": { "type": "String" },
-      "kind": { "type": "String" }
+      "auth": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      }
     }
   },
   "composerKindJSON": "JSON",
@@ -185,11 +243,21 @@
   "composerBodyForm": "Form",
   "composerFieldCount": "{count, plural, one {# field} other {# fields}}",
   "@composerFieldCount": {
-    "placeholders": { "count": { "type": "int", "example": "3" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
   },
   "composerCharCount": "{count, plural, one {# character} other {# characters}}",
   "@composerCharCount": {
-    "placeholders": { "count": { "type": "int", "example": "120" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "120"
+      }
+    }
   },
   "composerNoBody": "No body",
   "composerNoBodyHint": "Choose JSON, Text or Form above. A GET request sends no body even when one is written.",
@@ -202,8 +270,14 @@
   "composerJSONInvalidAt": "Invalid JSON at {line}:{column}",
   "@composerJSONInvalidAt": {
     "placeholders": {
-      "line": { "type": "int", "example": "3" },
-      "column": { "type": "int", "example": "14" }
+      "line": {
+        "type": "int",
+        "example": "3"
+      },
+      "column": {
+        "type": "int",
+        "example": "14"
+      }
     }
   },
   "composerBearerHint": "The token is sent as Authorization: Bearer <token>.",
@@ -234,35 +308,55 @@
   "composerRequestCanceled": "Request canceled",
   "composerCanceledHint": "Nothing more will be read from it. Send it again when you are ready.",
   "composerSendAgain": "Send Again",
-
   "commonCopy": "Copy",
   "commonClearFilter": "Clear Filter",
   "commonEmptyBody": "(empty body)",
   "commonShowingFirst": "Showing the first {cut} of {total}; Copy takes all of it.",
   "@commonShowingFirst": {
     "placeholders": {
-      "cut": { "type": "String", "example": "1 MB" },
-      "total": { "type": "String", "example": "3 MB" }
+      "cut": {
+        "type": "String",
+        "example": "1 MB"
+      },
+      "total": {
+        "type": "String",
+        "example": "3 MB"
+      }
     }
   },
-
   "inspectorToggleCapture": "Start or stop capture",
   "inspectorToggleCaptureHint": "Start or stop the capture proxy",
   "inspectorStartCapture": "Start Capture",
   "inspectorCopyAddr": "Copy proxy address",
   "inspectorCopyAddrHint": "Copy {addr}",
   "@inspectorCopyAddrHint": {
-    "placeholders": { "addr": { "type": "String", "example": "127.0.0.1:9090" } }
+    "placeholders": {
+      "addr": {
+        "type": "String",
+        "example": "127.0.0.1:9090"
+      }
+    }
   },
   "inspectorAddrCopied": "Proxy address copied: {addr}",
   "@inspectorAddrCopied": {
-    "placeholders": { "addr": { "type": "String", "example": "127.0.0.1:9090" } }
+    "placeholders": {
+      "addr": {
+        "type": "String",
+        "example": "127.0.0.1:9090"
+      }
+    }
   },
   "inspectorFilterCount": "{shown} of {total}",
   "@inspectorFilterCount": {
     "placeholders": {
-      "shown": { "type": "int", "example": "4" },
-      "total": { "type": "int", "example": "12" }
+      "shown": {
+        "type": "int",
+        "example": "4"
+      },
+      "total": {
+        "type": "int",
+        "example": "12"
+      }
     }
   },
   "inspectorFilterTraffic": "Filter traffic",
@@ -290,17 +384,32 @@
   "inspectorSendToComposer": "Send to Composer",
   "inspectorShowOnly": "Show Only {host}",
   "@inspectorShowOnly": {
-    "placeholders": { "host": { "type": "String", "example": "api.github.com" } }
+    "placeholders": {
+      "host": {
+        "type": "String",
+        "example": "api.github.com"
+      }
+    }
   },
   "inspectorWaiting": "Waiting for traffic",
   "inspectorWaitingHint": "Point an app or device at {addr}, or press Start Capture. HTTPS needs the Root CA installed and trusted.",
   "@inspectorWaitingHint": {
-    "placeholders": { "addr": { "type": "String", "example": "127.0.0.1:9090" } }
+    "placeholders": {
+      "addr": {
+        "type": "String",
+        "example": "127.0.0.1:9090"
+      }
+    }
   },
   "inspectorProxyPausedTitle": "The proxy is paused",
   "inspectorPausedHint": "Start the capture, then set a client's HTTP proxy to {addr}. The flows appear here as they pass.",
   "@inspectorPausedHint": {
-    "placeholders": { "addr": { "type": "String", "example": "127.0.0.1:9090" } }
+    "placeholders": {
+      "addr": {
+        "type": "String",
+        "example": "127.0.0.1:9090"
+      }
+    }
   },
   "inspectorRootCA": "Root CA…",
   "inspectorSelectFlow": "Select a flow",
@@ -320,15 +429,26 @@
   "inspectorHeadersCopied": "Headers copied",
   "inspectorTruncated": "The body is larger than the inspector keeps; this is the beginning.",
   "inspectorNoHeaders": "This message carries no headers.",
-
   "bodyImageLabel": "Image body",
   "bodyImageMeta": "{type} · {width} × {height} px · {size}",
   "@bodyImageMeta": {
     "placeholders": {
-      "type": { "type": "String", "example": "image/png" },
-      "width": { "type": "int", "example": "800" },
-      "height": { "type": "int", "example": "600" },
-      "size": { "type": "String", "example": "12 KB" }
+      "type": {
+        "type": "String",
+        "example": "image/png"
+      },
+      "width": {
+        "type": "int",
+        "example": "800"
+      },
+      "height": {
+        "type": "int",
+        "example": "600"
+      },
+      "size": {
+        "type": "String",
+        "example": "12 KB"
+      }
     }
   },
   "bodyBinaryData": "Binary data",
@@ -336,21 +456,35 @@
   "bodyBinaryHint": "{type}, {size}. It is not text, so it is not shown; save it to open it with another app.",
   "@bodyBinaryHint": {
     "placeholders": {
-      "type": { "type": "String", "example": "application/pdf" },
-      "size": { "type": "String", "example": "12 KB" }
+      "type": {
+        "type": "String",
+        "example": "application/pdf"
+      },
+      "size": {
+        "type": "String",
+        "example": "12 KB"
+      }
     }
   },
   "bodySave": "Save Body…",
   "bodySaveDialogTitle": "Save Body",
   "bodySaveFailed": "The body could not be saved: {error}",
   "@bodySaveFailed": {
-    "placeholders": { "error": { "type": "String" } }
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   },
   "bodySaved": "Body saved to {dest}",
   "@bodySaved": {
-    "placeholders": { "dest": { "type": "String", "example": "/Users/me/photo.png" } }
+    "placeholders": {
+      "dest": {
+        "type": "String",
+        "example": "/Users/me/photo.png"
+      }
+    }
   },
-
   "kvSendRow": "Send this row",
   "kvRemoveRow": "Remove row",
   "kvAddRow": "Add row",
@@ -361,7 +495,6 @@
   "timingReused": "reused",
   "timingNote": "Each phase starts where the one before it ended. A connection that is reused skips DNS, connect and TLS.",
   "timingReusedNote": "This request reused an open connection, so it spent no time on DNS, connect or TLS.",
-
   "settingsLanguage": "Language",
   "@settingsLanguage": {
     "description": "The label of the language row in Settings."
@@ -370,77 +503,41 @@
   "@languageSystem": {
     "description": "The Language row's option that follows the system's preferred languages."
   },
-
   "settingsTitle": "Settings",
-
   "settingsSubtitle": "Appearance, capture and the certificate",
-
   "settingsClose": "Close Settings",
-
   "settingsAppearance": "Appearance",
-
   "settingsTheme": "Theme",
-
   "settingsCardOpacity": "Card opacity",
-
   "settingsMaterial": "Material",
-
   "settingsAcrylicTitle": "Acrylic background",
-
   "settingsAcrylicHint": "The system's frosted material shows through the window",
-
   "settingsCapture": "Capture",
-
   "settingsProxyPort": "Proxy port",
-
   "settingsTimeout": "Timeout",
-
   "settingsSeconds": "seconds",
-
   "settingsTimeoutLabel": "Timeout in seconds",
-
   "settingsStopRedirects": "Stop at redirects",
-
   "settingsSkipTLS": "Skip certificate verification",
-
   "settingsAutostart": "Start the proxy when OmniFlow opens",
-
   "settingsDecrypt": "Decrypt HTTPS with the Root CA",
-
   "settingsManage": "Manage…",
-
   "settingsData": "Data",
-
   "settingsKeepHistory": "Keep request history",
-
   "settingsDataHint": "Collection, history and certificate",
-
   "settingsShowInFinder": "Show in Finder",
-
   "settingsUpdates": "Updates",
-
   "updateVersion": "Version",
-
   "updateLastCheck": "Last checked",
-
   "updateNever": "Never",
-
   "updateAutoCheck": "Check for updates automatically",
-
   "updateAutoDownload": "Install updates automatically",
-
   "updateCheckNow": "Check for Updates…",
-
   "updateUnavailable": "Not available for this build",
-
   "updateDailyNote": "OmniFlow checks for updates once a day in the background.",
-
   "updateUnavailableNote": "This build cannot update itself: development builds and apps installed by a package manager are updated another way.",
-
   "updateFoundNote": "A new version is downloaded from GitHub and installed when you choose.",
-
   "settingsAbout": "About",
-
   "settingsAboutLine": "OmniFlow {version} · drawn natively on the GPU, with no web view",
   "@settingsAboutLine": {
     "placeholders": {
@@ -450,31 +547,18 @@
       }
     }
   },
-
   "commonDone": "Done",
-
   "commonUnavailable": "Unavailable",
-
   "commonDevelopmentBuild": "(development build)",
-
   "composerUntitledRequest": "Untitled Request",
-
   "caClose": "Close Certificate Dialog",
-
   "caSubtitle": "The one trust OmniFlow needs to read HTTPS",
-
   "caIntro": "OmniFlow signs a certificate for each HTTPS host on the fly, with a root authority created on this machine. Installing that root in a device's trust store is what lets the inspector read encrypted traffic. Only install it on devices you control.",
-
   "caStep1Title": "Save the certificate",
-
   "caStep1Body": "Write the root certificate to a file you can reach from the device.",
-
   "caStep2Title": "Install it",
-
   "caStep2Body": "macOS: double-click it in Keychain Access and set Always Trust. Windows: import it into Trusted Root Certification Authorities. iOS: install the profile, then enable full trust in Settings → General → About.",
-
   "caStep3Title": "Point the device at the proxy",
-
   "caStep3Body": "Set the HTTP proxy to 127.0.0.1:{port} on this machine, or to this Mac's address from another device.",
   "@caStep3Body": {
     "placeholders": {
@@ -484,35 +568,20 @@
       }
     }
   },
-
   "caStep4Title": "Capture",
-
   "caStep4Body": "Requests appear in the Inspector as they pass. Remove the certificate when you are done.",
-
   "caCopyPath": "Copy Certificate Path",
-
   "caPathCopied": "Certificate path copied",
-
   "caTrustUnknown": "Trust on this Mac has not been checked",
-
   "caTrustChecking": "Checking whether this Mac trusts the certificate…",
-
   "caTrustYes": "Trusted on this Mac",
-
   "caTrustNo": "Not trusted on this Mac · HTTPS will warn until it is installed",
-
   "caCheckAgain": "Check Again",
-
   "caReveal": "Reveal in Finder",
-
   "caSave": "Save Certificate…",
-
   "caSaveDialogTitle": "Save OmniFlow Root CA",
-
   "caFilterName": "Certificates",
-
   "noticeCAUnavailable": "The certificate authority is unavailable",
-
   "noticeCASaveFailed": "The certificate could not be saved: {error}",
   "@noticeCASaveFailed": {
     "placeholders": {
@@ -522,7 +591,6 @@
       }
     }
   },
-
   "noticeCASaved": "Certificate saved to {path}",
   "@noticeCASaved": {
     "placeholders": {
@@ -532,7 +600,6 @@
       }
     }
   },
-
   "noticeCARevealFailed": "Could not reveal the certificate: {error}",
   "@noticeCARevealFailed": {
     "placeholders": {
@@ -542,7 +609,6 @@
       }
     }
   },
-
   "noticeCACreateFailed": "The capture certificate could not be created: {error}",
   "@noticeCACreateFailed": {
     "placeholders": {
@@ -552,7 +618,6 @@
       }
     }
   },
-
   "envMissingActive": "{names} {count, plural, one {is} other {are}} not set in “{name}”. Add it under Environments, or choose another.",
   "@envMissingActive": {
     "placeholders": {
@@ -570,7 +635,6 @@
       }
     }
   },
-
   "envMissingNone": "{names} {count, plural, one {is} other {are}} not set: no environment is in use. Choose one in the sidebar to fill it in.",
   "@envMissingNone": {
     "placeholders": {
@@ -584,7 +648,6 @@
       }
     }
   },
-
   "envUsing": "Using “{name}”",
   "@envUsing": {
     "placeholders": {
@@ -594,11 +657,8 @@
       }
     }
   },
-
   "envNoneInUse": "No environment in use",
-
   "envNew": "New Environment",
-
   "envCopyName": "{name} Copy",
   "@envCopyName": {
     "placeholders": {
@@ -608,7 +668,6 @@
       }
     }
   },
-
   "envDeleted": "Deleted “{name}”",
   "@envDeleted": {
     "placeholders": {
@@ -618,29 +677,17 @@
       }
     }
   },
-
   "envNoEnvironment": "No Environment",
-
   "envPickerTooltip": "The environment '{{variables}}' are filled in from",
-
   "envManage": "Manage Environments…",
-
   "envManagerTitle": "Environments",
-
   "envUse": "Use",
-
   "envUseThis": "Use this environment",
-
   "envInUse": "In Use",
-
   "envEmptyTitle": "No environments yet",
-
   "envEmptyHint": "An environment holds values that differ between places a request goes, as a host or a key. Write '{{name}}' in a URL, a header or a body, and the environment in use fills it in.",
-
   "envNameLabel": "Environment name",
-
   "envUntitled": "Untitled",
-
   "envPlaceholdersHint": "Write '{{name}}' in a request's URL, headers, body or auth. Built in: {builtins}.",
   "@envPlaceholdersHint": {
     "placeholders": {
@@ -650,11 +697,8 @@
       }
     }
   },
-
   "envVarHint": "variable",
-
   "envNoVariables": "No variables yet.",
-
   "envDynamicMade": "{name} is made as the request goes",
   "@envDynamicMade": {
     "placeholders": {
@@ -664,7 +708,6 @@
       }
     }
   },
-
   "envNotSet": "{name} is not set",
   "@envNotSet": {
     "placeholders": {
@@ -674,7 +717,6 @@
       }
     }
   },
-
   "noticeSettingsReadFailed": "Settings could not be read: {error}",
   "@noticeSettingsReadFailed": {
     "placeholders": {
@@ -684,7 +726,6 @@
       }
     }
   },
-
   "noticeRenamed": "Renamed to “{name}”",
   "@noticeRenamed": {
     "placeholders": {
@@ -694,7 +735,6 @@
       }
     }
   },
-
   "noticeDuplicated": "Duplicated as “{name}”",
   "@noticeDuplicated": {
     "placeholders": {
@@ -704,9 +744,7 @@
       }
     }
   },
-
   "noticeNeedsURL": "A request needs a URL before it can be saved",
-
   "noticeSaved": "Saved “{name}” to the collection",
   "@noticeSaved": {
     "placeholders": {
@@ -716,7 +754,6 @@
       }
     }
   },
-
   "noticeDeletedRequest": "Deleted “{name}”",
   "@noticeDeletedRequest": {
     "placeholders": {
@@ -726,7 +763,6 @@
       }
     }
   },
-
   "noticeRestored": "Restored “{name}”",
   "@noticeRestored": {
     "placeholders": {
@@ -736,13 +772,9 @@
       }
     }
   },
-
   "noticeBodyTooLarge": "The body was too large to keep in history; the rest is restored",
-
   "noticeRemovedHistory": "Removed from history",
-
   "noticeHistoryCleared": "History cleared",
-
   "noticeSentMissing": "Sent with {names} left as written",
   "@noticeSentMissing": {
     "placeholders": {
@@ -752,7 +784,6 @@
       }
     }
   },
-
   "noticeRequestFailed": "Request to {url} failed",
   "@noticeRequestFailed": {
     "placeholders": {
@@ -762,15 +793,10 @@
       }
     }
   },
-
   "noticeCapturedOpened": "Captured request opened in Composer",
-
   "noticeChooseFlowCurl": "Choose a flow to copy it as cURL",
-
   "noticeCurlCopied": "cURL command copied",
-
   "noticeProxyCAUnavailable": "The certificate authority is unavailable.",
-
   "noticeProxyListening": "Proxy listening on {addr}",
   "@noticeProxyListening": {
     "placeholders": {
@@ -780,13 +806,9 @@
       }
     }
   },
-
   "noticeProxyStopped": "Proxy stopped",
-
   "noticeSessionCleared": "Session cleared",
-
   "noticeNoTraffic": "There is no traffic to export",
-
   "noticeHARPrepareFailed": "The capture could not be prepared: {error}",
   "@noticeHARPrepareFailed": {
     "placeholders": {
@@ -796,7 +818,6 @@
       }
     }
   },
-
   "noticeHARExportFailed": "The capture could not be exported: {error}",
   "@noticeHARExportFailed": {
     "placeholders": {
@@ -806,7 +827,6 @@
       }
     }
   },
-
   "noticeDataRevealFailed": "Could not show the data folder: {error}",
   "@noticeDataRevealFailed": {
     "placeholders": {
@@ -816,41 +836,23 @@
       }
     }
   },
-
   "exportHAR": "Export HAR",
-
   "exportHARButton": "Export",
-
   "harFilterName": "HAR files",
-
   "errRequestCanceled": "The request was canceled.",
-
   "errPort": "Use a port from 1 to 65535.",
-
   "errEnterURL": "Enter a URL to send.",
-
   "menuFile": "File",
-
   "menuSaveRequest": "Save Request",
-
   "menuSendRequest": "Send Request",
-
   "menuCancelRequest": "Cancel Request",
-
   "menuView": "View",
-
   "menuProxyInspector": "Proxy Inspector",
-
   "menuEnvironments": "Environments…",
-
   "menuProxy": "Proxy",
-
   "menuStartStop": "Start or Stop",
-
   "menuExportHAR": "Export HAR…",
-
   "menuExportCA": "Export Root CA…",
-
   "curlImportFailed": "Could not import the cURL command: {error}",
   "@curlImportFailed": {
     "placeholders": {
@@ -860,7 +862,6 @@
       }
     }
   },
-
   "curlImportedNotes": "Imported from cURL; left out: {notes}.",
   "@curlImportedNotes": {
     "placeholders": {
@@ -870,17 +871,11 @@
       }
     }
   },
-
   "curlImported": "Imported from cURL",
-
   "blurNone": "None",
-
   "blurSubtle": "Subtle",
-
   "blurMedium": "Medium",
-
   "blurDeep": "Deep",
-
   "composerCopyName": "{name} Copy",
   "@composerCopyName": {
     "placeholders": {
@@ -890,7 +885,6 @@
       }
     }
   },
-
   "windowMinimize": "Minimize",
   "@windowMinimize": {
     "description": "The app-drawn window controls (Windows and Linux)."
@@ -907,48 +901,55 @@
   "@windowClose": {
     "description": "The app-drawn window controls (Windows and Linux)."
   },
-
   "inspectorSaveAsRequest": "Save as Request",
   "inspectorMockResponse": "Mock This Response",
   "inspectorMocked": "MOCK",
   "inspectorSearchBodies": "Bodies",
   "inspectorSearchBodiesHint": "Include request and response bodies in the traffic filter (up to 512 KB each)",
-
   "settingsMocks": "Mocks",
   "settingsMocksEmpty": "No mocks yet",
   "settingsMocksHint": "Right-click a captured response in the Inspector and choose Mock This Response.",
   "settingsMockReveal": "Show the mock file",
   "settingsMockDelete": "Delete this mock",
   "settingsMocksFolder": "Show Mocks Folder",
-
   "noticeFlowSaved": "Saved “{name}” to the collection",
   "@noticeFlowSaved": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "noticeMockCreated": "Mocking “{name}” from a local file",
   "@noticeMockCreated": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "noticeMockUpdated": "Updated the mock for “{name}”",
   "@noticeMockUpdated": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "noticeMockDeleted": "Deleted the mock for “{name}”",
   "@noticeMockDeleted": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "noticeMockWriteFailed": "The mock file could not be written: {error}",
   "@noticeMockWriteFailed": {
     "placeholders": {
-      "error": { "type": "String" }
+      "error": {
+        "type": "String"
+      }
     }
   },
   "noticeMockNeedsResponse": "That flow has no response to mock",
@@ -956,19 +957,21 @@
   "noticeMockRevealFailed": "Could not show the mock file: {error}",
   "@noticeMockRevealFailed": {
     "placeholders": {
-      "error": { "type": "String" }
+      "error": {
+        "type": "String"
+      }
     }
   },
-
   "inspectorRules": "Rules",
   "inspectorMapped": "MAPPED",
   "inspectorMappedHint": "Mapped to {url}",
   "@inspectorMappedHint": {
     "placeholders": {
-      "url": { "type": "String" }
+      "url": {
+        "type": "String"
+      }
     }
   },
-
   "settingsRules": "Rules",
   "settingsRulesHint": "Map Remote moves matching traffic to another origin; a header rule adds or removes one request or response header.",
   "settingsRulesEmpty": "No rules yet",
@@ -994,7 +997,9 @@
   "ruleRemoveHeader": "Remove {name}",
   "@ruleRemoveHeader": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "ruleNeedsHost": "A rule needs a host",
@@ -1005,30 +1010,34 @@
   "noticeRuleSaved": "Saved rule “{name}”",
   "@noticeRuleSaved": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "noticeRuleDeleted": "Deleted rule “{name}”",
   "@noticeRuleDeleted": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
-
   "sidebarThrottle": "Throttle",
   "sidebarThrottleHint": "Simulate a slower network for the capture",
   "throttleOff": "Off",
   "throttleSlow3G": "Slow 3G",
   "throttleFast3G": "Fast 3G",
   "throttle4G": "4G",
-
   "sidebarDeviceSetup": "Device Setup…",
   "settingsLANAccess": "Let devices on this network use the proxy",
   "settingsLANAccessNote": "Only on a network you trust: while this is on, other devices on the network can reach the proxy. Open Device Setup in the Inspector's sidebar for the address, certificate and steps.",
   "noticeLANEnabled": "LAN access on · {addr}",
   "@noticeLANEnabled": {
     "placeholders": {
-      "addr": { "type": "String" }
+      "addr": {
+        "type": "String"
+      }
     }
   },
   "noticeLANDisabled": "LAN access off",
@@ -1036,7 +1045,9 @@
   "noticeLANSetupFailed": "The device setup page could not start: {error}",
   "@noticeLANSetupFailed": {
     "placeholders": {
-      "error": { "type": "String" }
+      "error": {
+        "type": "String"
+      }
     }
   },
   "deviceSetupTitle": "Device Setup",
@@ -1051,18 +1062,21 @@
   "deviceSetupStep1": "Open {url} on the device and install the OmniFlow Root CA.",
   "@deviceSetupStep1": {
     "placeholders": {
-      "url": { "type": "String" }
+      "url": {
+        "type": "String"
+      }
     }
   },
   "deviceSetupStep2": "iPhone: trust it in Settings → General → About → Certificate Trust Settings. Android: install it as a CA certificate in the Security settings.",
   "deviceSetupStep3": "Set the Wi-Fi HTTP proxy to {addr}.",
   "@deviceSetupStep3": {
     "placeholders": {
-      "addr": { "type": "String" }
+      "addr": {
+        "type": "String"
+      }
     }
   },
   "deviceSetupWarning": "Only use this on a network you trust. While LAN access is on, other devices on this network can reach the proxy.",
-
   "caTrust": "Trust Certificate",
   "caUntrust": "Remove Trust",
   "caTrustUnavailable": "Install the certificate in the system's trust store manually",
@@ -1071,35 +1085,407 @@
   "noticeCATrustFailed": "The certificate could not be trusted: {error}",
   "@noticeCATrustFailed": {
     "placeholders": {
-      "error": { "type": "String" }
+      "error": {
+        "type": "String"
+      }
     }
   },
   "noticeCAUntrustFailed": "The certificate's trust could not be removed: {error}",
   "@noticeCAUntrustFailed": {
     "placeholders": {
-      "error": { "type": "String" }
+      "error": {
+        "type": "String"
+      }
     }
   },
-
   "settingsSystemProxy": "System proxy",
   "settingsSystemProxyHint": "Points this system's HTTP proxy at 127.0.0.1:{port}. OmniFlow restores it when the switch is turned off or the app quits.",
   "@settingsSystemProxyHint": {
     "placeholders": {
-      "port": { "type": "String" }
+      "port": {
+        "type": "String"
+      }
     }
   },
   "settingsSystemProxyUnsupported": "The system proxy switch is available on Windows. Set the proxy in the system's network settings here.",
   "noticeSystemProxyOn": "System proxy on · 127.0.0.1:{port}",
   "@noticeSystemProxyOn": {
     "placeholders": {
-      "port": { "type": "String" }
+      "port": {
+        "type": "String"
+      }
     }
   },
   "noticeSystemProxyOff": "System proxy restored",
   "noticeSystemProxyFailed": "The system proxy could not be changed: {error}",
   "@noticeSystemProxyFailed": {
     "placeholders": {
-      "error": { "type": "String" }
+      "error": {
+        "type": "String"
+      }
     }
-  }
+  },
+  "sidebarMyCollection": "My Collection",
+  "sidebarNewCollection": "New Collection",
+  "sidebarNewFolder": "New Folder",
+  "sidebarNewFolderName": "New Folder",
+  "sidebarImportCollection": "Import Collection…",
+  "sidebarMoveToFolder": "Move to Folder",
+  "sidebarTopLevel": "Top Level",
+  "noticeCollectionCreated": "Collection created",
+  "noticeCollectionDeleted": "Collection “{name}” deleted",
+  "@noticeCollectionDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeLastCollection": "The last collection cannot be deleted",
+  "noticeFolderDeleted": "Folder “{name}” deleted",
+  "@noticeFolderDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeImported": "Imported {format}: {count} requests, {notes} notes",
+  "@noticeImported": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      },
+      "notes": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "noticeImportFailed": "The import failed: {error}",
+  "@noticeImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeImportedEnvName": "{name} variables",
+  "@noticeImportedEnvName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importDialogTitle": "Import Collection",
+  "importDialogCollections": "Collections",
+  "importDialogAllFiles": "All Files",
+  "noticeFolderCreated": "Folder created: {name}",
+  "@noticeFolderCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sidebarRenameCollection": "Rename Collection",
+  "sidebarRenameFolder": "Rename Folder",
+  "sidebarToggleFolder": "Open or Close",
+  "composerCopyAs": "Copy as…",
+  "composerSnippetCopied": "{language} copied",
+  "@composerSnippetCopied": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorImportHAR": "Import HAR…",
+  "noticeHARImported": "Imported {count} flows from the archive",
+  "@noticeHARImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noticeHARImportFailed": "The archive could not be opened: {error}",
+  "@noticeHARImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorCompare": "Compare with…",
+  "inspectorCompareHint": "Pin this flow, then pick another to see what differs",
+  "inspectorComparePinned": "Flow pinned: pick another to compare",
+  "inspectorDiffTab": "Diff",
+  "inspectorDiffClear": "Stop Comparing",
+  "inspectorDiffAgainst": "Against flow {id}",
+  "@inspectorDiffAgainst": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorDiffCounts": "+{added} −{removed}",
+  "@inspectorDiffCounts": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "removed": {
+        "type": "int"
+      }
+    }
+  },
+  "inspectorDiffHeaders": "Headers",
+  "inspectorDiffNoChanges": "No differences",
+  "inspectorDiffTruncated": "{count} more lines",
+  "@inspectorDiffTruncated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleRedirect": "Redirect",
+  "ruleBlock": "Block",
+  "ruleRequestBody": "Rewrite request body",
+  "ruleResponseBody": "Rewrite response body",
+  "ruleMatch": "Find",
+  "ruleMatchHint": "Text or pattern to find",
+  "ruleReplace": "Replace with",
+  "ruleReplaceHint": "Left empty to remove it",
+  "ruleRegex": "Regular expression",
+  "ruleStatus": "Status",
+  "ruleNeedsMatch": "Enter the text to find",
+  "ruleBadPattern": "That pattern cannot be used: {error}",
+  "@ruleBadPattern": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorSavedFilters": "Saved Filters",
+  "inspectorSaveFilter": "Save Current Filter",
+  "inspectorRemoveFilter": "Remove Filter",
+  "inspectorHighlightHost": "Highlight {host}",
+  "@inspectorHighlightHost": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorClearHighlights": "Clear Highlights",
+  "inspectorFilterEverything": "All traffic",
+  "noticeFilterSaved": "Filter saved: {name}",
+  "@noticeFilterSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeFilterApplied": "Filter: {name}",
+  "@noticeFilterApplied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeFilterRemoved": "Filter removed: {name}",
+  "@noticeFilterRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeFilterNeedsSomething": "Narrow the traffic first",
+  "noticeHighlightAdded": "Highlighting {pattern}",
+  "@noticeHighlightAdded": {
+    "placeholders": {
+      "pattern": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeHighlightExists": "{pattern} is already highlighted",
+  "@noticeHighlightExists": {
+    "placeholders": {
+      "pattern": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeHighlightsCleared": "Highlights cleared",
+  "composerAuthAPIKey": "API Key",
+  "composerAPIKeyHint": "The key is sent under its own name, as a header or a query parameter.",
+  "composerAPIKeyName": "Name",
+  "composerAPIKeyValue": "Value",
+  "composerAPIKeyIn": "Send as",
+  "composerAPIKeyInHeader": "Header",
+  "composerAPIKeyInQuery": "Query",
+  "composerTabCookies": "Cookies",
+  "composerCookiesHint": "Sent when the host and path match; set by your answers and by the capture.",
+  "composerCookiesEmpty": "No cookies yet. They arrive with a response's Set-Cookie header, from the composer or from captured traffic.",
+  "composerCookiesClear": "Clear All",
+  "composerCookieSent": "SENT",
+  "composerCookieRemove": "Remove {name}",
+  "@composerCookieRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "composerCookieWhere": "{domain}{path}",
+  "@composerCookieWhere": {
+    "placeholders": {
+      "domain": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "composerCookieExpires": "expires {date}",
+  "@composerCookieExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeCookiesCleared": "Cookies cleared",
+  "ruleBreakpointRequest": "Pause request",
+  "ruleBreakpointResponse": "Pause response",
+  "breakpointTitle": "Breakpoint",
+  "breakpointRequestSide": "REQUEST",
+  "breakpointResponseSide": "RESPONSE",
+  "breakpointWaiting": "The exchange is paused and the client is waiting for your answer.",
+  "breakpointQueued": "{count} more waiting",
+  "@breakpointQueued": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "breakpointMethod": "Method",
+  "breakpointStatus": "Status",
+  "breakpointURL": "URL",
+  "breakpointHeaders": "Headers",
+  "breakpointBody": "Body",
+  "breakpointContinue": "Continue",
+  "breakpointAbort": "Abort",
+  "breakpointBadStatus": "A status has to be between 100 and 599",
+  "oauth2Grant": "Grant type",
+  "oauth2GrantClientCredentials": "Client credentials",
+  "oauth2GrantAuthorizationCode": "Authorization code",
+  "oauth2TokenURL": "Token URL",
+  "oauth2AuthURL": "Auth URL",
+  "oauth2ClientID": "Client ID",
+  "oauth2ClientSecret": "Client secret",
+  "oauth2Scope": "Scope",
+  "oauth2GetToken": "Get token",
+  "oauth2Cancel": "Cancel",
+  "oauth2Working": "Getting a token…",
+  "oauth2NeedTokenURL": "Enter a token URL to get an OAuth2 token",
+  "oauth2GotToken": "Token obtained. It will be sent as a Bearer token.",
+  "oauth2Failed": "Could not get a token: {reason}",
+  "oauth2TokenReady": "Token ready. The request will send it as Bearer.",
+  "oauth2Hint": "Client credentials exchanges your client ID and secret directly. Authorization code opens your browser and waits for the provider to redirect back, using PKCE.",
+  "noticeOAuth2Cleared": "OAuth2 tokens cleared",
+  "@oauth2Failed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorTabEventsCount": "{count} events",
+  "@inspectorTabEventsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inspectorNoEvents": "No events in this stream",
+  "inspectorSSEID": "id: {id}",
+  "@inspectorSSEID": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorSSERetry": "retry: {ms}ms",
+  "@inspectorSSERetry": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorSSEComment": "comment: {text}",
+  "@inspectorSSEComment": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorWebSocketTab": "WebSocket",
+  "inspectorWSSent": "Sent",
+  "inspectorWSReceived": "Received",
+  "inspectorWSText": "Text",
+  "inspectorWSBinary": "Binary",
+  "inspectorWSPing": "Ping",
+  "inspectorWSPong": "Pong",
+  "inspectorWSClose": "Close",
+  "inspectorWSNoMessages": "No frames were seen on this connection",
+  "inspectorWSMessagesCount": "{count} frames",
+  "@inspectorWSMessagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inspectorTabMessagesCount": "{count} messages",
+  "@inspectorTabMessagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inspectorGRPCNoMessages": "No gRPC messages in this body",
+  "inspectorGRPCField": "{number}:",
+  "@inspectorGRPCField": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "composerTabTests": "Tests",
+  "testHint": "One check per line. Blank lines and # comments are ignored. Targets: status, body, header <name>. Operators: equals, not_equals, contains, not_contains, matches, exists, not_exists, empty, not_empty, between, less, greater.",
+  "testRun": "Run tests",
+  "testRunning": "Running…",
+  "testEmpty": "No checks yet. Add a line like: status equals 200"
 }

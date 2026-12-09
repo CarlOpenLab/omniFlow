@@ -7,8 +7,10 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
+	"github.com/CarlOpenLab/omniflow/internal/grpc"
 	"github.com/CarlOpenLab/omniflow/internal/httpx"
 	"github.com/CarlOpenLab/omniflow/internal/proxy"
+	"github.com/CarlOpenLab/omniflow/internal/sse"
 	"github.com/CarlOpenLab/omniflow/internal/uitokens"
 	"github.com/CarlOpenLab/omniflow/locales"
 )
@@ -129,6 +131,7 @@ func (a *app) captureToolbar(c *ui.Context, pal *uitokens.Palette) {
 			a.prefs.FollowFlows = a.follow
 			a.savePrefs()
 		}
+		a.filterMenu(c, pal)
 		if b := iconButton(c, pal, iconExport, locales.InspectorExportHAR(), 28); b.Clicked() {
 			a.exportHAR()
 		}
@@ -248,10 +251,15 @@ func (a *app) flowRow(c *ui.Context, pal *uitokens.Palette, f *proxy.Flow, index
 	selected := a.flowSelID == f.ID
 	row := ui.ButtonBase(c.Key(fmt.Sprintf("flow:%d", f.ID))).Height(29).Shrink(0).
 		Padding(0, 12).Gap(8).Label(f.Method + " " + f.Host + f.Path)
-	if selected {
+	switch {
+	case selected:
 		row.Background(pal.AccentSoft)
-	} else if row.Hovered() {
+	case row.Hovered():
 		row.Background(pal.RowHover)
+	case a.highlighted(*f):
+		// The traffic being watched stays visible while the rest of the
+		// capture scrolls past it.
+		row.Background(pal.Warning.Alpha(0.09))
 	}
 	row.BorderWidth(0, 0, 1, 0).BorderColor(pal.Divider.Alpha(0.5))
 	row.Children(func() {
@@ -273,6 +281,9 @@ func (a *app) flowRow(c *ui.Context, pal *uitokens.Palette, f *proxy.Flow, index
 		host.Children(func() {
 			if f.TLS {
 				ui.Icon(c, iconLock).Size(9, 9).TextColor(pal.TextFaint)
+			}
+			if f.WS {
+				ui.Text(c, "WS").FontSize(8.5).FontWeight(700).TextColor(pal.Accent)
 			}
 			ui.Text(c, f.Host).FontSize(10.5).TextColor(pal.TextMuted).SingleLine().
 				Ellipsis("…").Grow(1).MinWidth(0)
@@ -326,6 +337,14 @@ func (a *app) flowMenu(c *ui.Context, m *ui.Menu, f *proxy.Flow) {
 	}
 	if m.Item(locales.InspectorMockResponse()).Disabled(f.Status == 0).Chosen() {
 		a.mockFlow(*f)
+	}
+	if a.compareID == f.ID {
+		if m.Item(locales.InspectorDiffClear()).Chosen() {
+			a.compareID, a.detailTab = 0, 1
+		}
+	} else if m.Item(locales.InspectorCompare()).Chosen() {
+		a.compareID = f.ID
+		a.setNotice(locales.InspectorComparePinned())
 	}
 	m.Submenu(locales.InspectorRules(), func(m *ui.Menu) {
 		a.ruleMenu(m, *f)
@@ -382,10 +401,33 @@ func (a *app) flowDetailPane(c *ui.Context, pal *uitokens.Palette) {
 		})
 		return
 	}
+	tabs := []string{locales.InspectorTabRequest(), locales.InspectorTabResponse()}
+	// A WebSocket upgrade gets its own tab: the frames in both directions.
+	wsTab := -1
+	if f.WS {
+		wsTab = len(tabs)
+		tabs = append(tabs, locales.InspectorWebSocketTab())
+	}
+	diffTab := -1
+	if a.compareID != 0 && a.compareID != f.ID {
+		diffTab = len(tabs)
+		tabs = append(tabs, locales.InspectorDiffTab())
+	}
+	if a.detailTab >= len(tabs) {
+		a.detailTab = 1
+	}
 	col := ui.Column(c).Fill().MinHeight(0)
 	col.Children(func() {
 		a.flowDetailHeader(c, pal, f)
-		lineTabs(c, pal, &a.detailTab, []string{locales.InspectorTabRequest(), locales.InspectorTabResponse()})
+		lineTabs(c, pal, &a.detailTab, tabs)
+		if diffTab >= 0 && a.detailTab == diffTab {
+			a.diffPane(c, pal, f)
+			return
+		}
+		if wsTab >= 0 && a.detailTab == wsTab {
+			a.wsMessagePane(c, pal, f)
+			return
+		}
 		a.flowDetailBody(c, pal, f)
 	})
 }
@@ -473,6 +515,19 @@ func (a *app) flowDetailBody(c *ui.Context, pal *uitokens.Palette, f *proxy.Flow
 	shape := shapeOf(body, contentType)
 	bodyKey := fmt.Sprintf("flow:%d:%d", f.ID, a.detailTab)
 	text, isJSON := a.shownBody(bodyKey, body)
+	// A stream of server-sent events gets its own tab, so each event reads
+	// as a row rather than one long text body. gRPC bodies are likewise
+	// decoded into their protobuf fields instead of shown as raw bytes.
+	isSSE := a.detailTab == 1 && sse.IsEventStream(contentType)
+	events := []sse.Event{}
+	if isSSE {
+		events = sse.Parse(body)
+	}
+	isGRPC := a.detailTab == 1 && grpc.IsGRPC(contentType)
+	var grpcMsgs []grpc.Message
+	if isGRPC {
+		grpcMsgs = grpc.Decode(body)
+	}
 	column := ui.Column(c).Fill().MinHeight(0)
 	column.Children(func() {
 		sub := ui.Row(c).Height(34).Shrink(0).Padding(0, 12).Gap(8).
@@ -489,7 +544,16 @@ func (a *app) flowDetailBody(c *ui.Context, pal *uitokens.Palette, f *proxy.Flow
 			if len(body) > 0 {
 				bodyLabel += " · " + httpx.FormatBytes(int64(len(body)))
 			}
-			segmented(c, pal, &a.detailSub, []string{bodyLabel, countLabel(headersLabel, len(headers))})
+			subLabels := []string{bodyLabel, countLabel(headersLabel, len(headers))}
+			if isSSE {
+				subLabels = append(subLabels, locales.InspectorTabEventsCount(len(events)))
+			} else if isGRPC {
+				subLabels = append(subLabels, locales.InspectorTabMessagesCount(len(grpcMsgs)))
+			}
+			if a.detailSub >= len(subLabels) {
+				a.detailSub = 0
+			}
+			segmented(c, pal, &a.detailSub, subLabels)
 			ui.Spacer(c)
 			if contentType != "" {
 				ui.Row(c).Center().Height(20).Padding(0, 7).Radius(5).Background(pal.Chip).
@@ -527,6 +591,16 @@ func (a *app) flowDetailBody(c *ui.Context, pal *uitokens.Palette, f *proxy.Flow
 			}
 		})
 		ui.Column(c).Grow(1).MinHeight(0).Children(func() {
+			if a.detailSub == 2 {
+				if isSSE {
+					a.sseEventList(c, pal, events)
+					return
+				}
+				if isGRPC {
+					a.grpcMessageList(c, pal, grpcMsgs)
+					return
+				}
+			}
 			if a.detailSub == 0 {
 				if a.detailTab == 1 && f.Err != "" {
 					ui.Row(c).Height(28).Shrink(0).Padding(0, 12).Gap(6).Background(pal.Danger.Alpha(0.08)).

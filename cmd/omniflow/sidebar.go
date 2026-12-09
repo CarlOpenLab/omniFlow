@@ -52,22 +52,8 @@ func (a *app) composerSidebar(c *ui.Context, pal *uitokens.Palette) {
 	ui.Box(c).Height(10)
 
 	// Collections
-	header := ui.Row(c).Height(30).Padding(4, 0, 0, 0)
-	header.Children(func() {
-		sectionTitle(c, pal, locales.SidebarCollections(), len(a.requests))
-		if b := iconButton(c, pal, iconPlus, locales.ComposerNewRequest(), 24); b.Clicked() {
-			a.newRequest()
-		}
-	})
-	for _, r := range a.requests {
-		if f := a.requestRow(c, pal, r); f != nil {
-			act = f
-		}
-	}
-	if len(a.requests) == 0 {
-		ui.Row(c).Height(30).Padding(4, 10).Children(func() {
-			ui.Text(c, locales.SidebarNoRequests()).FontSize(11.5).TextColor(pal.TextFaint)
-		})
+	if f := a.collectionList(c, pal); f != nil {
+		act = f
 	}
 
 	ui.Box(c).Height(10)
@@ -103,9 +89,9 @@ func (a *app) composerSidebar(c *ui.Context, pal *uitokens.Palette) {
 // requestRow is a saved request: its verb and name, a dot while it has
 // edits not saved, and Delete under the pointer. It returns what its menu
 // chose, for after the list.
-func (a *app) requestRow(c *ui.Context, pal *uitokens.Palette, r model.Request) (act func()) {
+func (a *app) requestRow(c *ui.Context, pal *uitokens.Palette, r model.Request, depth int) (act func()) {
 	selected := a.savedSel == r.ID
-	row := ui.ButtonBase(c.Key("req:"+r.ID)).Height(30).Padding(0, 8).Radius(7).Gap(7).
+	row := ui.ButtonBase(c.Key("req:"+r.ID)).Height(30).Padding(0, 8, 0, float32(8+depth*12)).Radius(7).Gap(7).
 		Label(displayRequestName(r)).Tooltip(r.Method + " " + r.URL)
 	if selected {
 		row.Background(pal.AccentSoft)
@@ -146,6 +132,7 @@ func (a *app) requestRow(c *ui.Context, pal *uitokens.Palette, r model.Request) 
 		if m.Item(locales.CommonCopyCurl()).Chosen() {
 			act = func() { a.copySpecCurl(c, specOf(r)) }
 		}
+		a.folderMenu(m, r.ID)
 		m.Separator()
 		if m.Item(locales.CommonDelete()).Chosen() {
 			act = func() { a.deleteRequest(r.ID) }

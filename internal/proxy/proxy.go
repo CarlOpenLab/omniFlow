@@ -16,6 +16,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"regexp"
 	"sort"
 	"strconv"
 	"strings"
@@ -33,7 +34,47 @@ const (
 	RuleMapRemote      = "mapRemote"
 	RuleRequestHeader  = "requestHeader"
 	RuleResponseHeader = "responseHeader"
+	RuleRequestBody    = "requestBody"
+	RuleResponseBody   = "responseBody"
+	RuleBlock          = "block"
+	RuleRedirect       = "redirect"
+	RuleBreakpointReq  = "breakpointRequest"
+	RuleBreakpointResp = "breakpointResponse"
 )
+
+// Kinds of breakpoint: the side of the exchange that paused.
+const (
+	BreakpointRequest  = "request"
+	BreakpointResponse = "response"
+)
+
+// Breakpoint is an exchange paused for the person to look at. The proxy's
+// goroutine waits for the decision the callback returns.
+type Breakpoint struct {
+	Kind string
+	Flow Flow
+}
+
+// Decision is what the person did with a paused exchange: let it go as it
+// is, let it go changed, or stop it. A nil field means "as it was", so a
+// caller that only edits the body leaves the rest alone.
+type Decision struct {
+	Abort   bool
+	Method  string
+	URL     string
+	Status  int
+	Headers []HeaderPair
+	Body    []byte
+}
+
+// SetOnBreakpoint sets what happens when a breakpoint rule matches. It is
+// called on the proxy's own goroutine, which waits for the decision, so it
+// must block until the person answers. A nil callback disables pausing.
+func (p *Proxy) SetOnBreakpoint(fn func(Breakpoint) Decision) {
+	p.mu.Lock()
+	p.onBreakpoint = fn
+	p.mu.Unlock()
+}
 
 // Mock replaces a matching request's response with a file from disk. Path is
 // the URL's path only, so a mock keeps working while the query changes.
@@ -54,11 +95,21 @@ type Rule struct {
 	Method     string
 	Host       string
 	PathPrefix string
-	// Target is the new origin for a Map Remote, or the header value for a
-	// header rule.
+	// Target is the new origin for a Map Remote, the location of a Redirect,
+	// or the header value for a header rule.
 	Target string
 	Header string
 	Remove bool
+	// Match and Replace rewrite a body: Match is the text to find, Replace
+	// what to put in its place, and Regex says Match is a pattern.
+	Match   string
+	Replace string
+	Regex   bool
+	// Status is the answer a Block or a Redirect gives; 0 for the kind's
+	// own default.
+	Status int
+	// pattern is Match compiled once when the rule was set.
+	pattern *regexp.Regexp
 }
 
 // Throttle simulates a slower network: latency before the answer, then a cap
@@ -84,6 +135,8 @@ type Proxy struct {
 	mocks     []Mock
 	rules     []Rule
 	throttle  Throttle
+	// onBreakpoint answers a paused exchange; nil pauses nothing.
+	onBreakpoint func(Breakpoint) Decision
 }
 
 // New returns a proxy that signs with ca. Call Start before using it, and
@@ -136,10 +189,21 @@ func (p *Proxy) SetMocks(mocks []Mock) {
 	p.mu.Unlock()
 }
 
-// SetRules replaces the rules that map origins and rewrite headers.
+// SetRules replaces the rules that map origins, rewrite headers and bodies,
+// and answer or refuse a request. A body rule whose pattern does not compile
+// keeps the text and matches it as plain text instead.
 func (p *Proxy) SetRules(rules []Rule) {
+	copied := make([]Rule, len(rules))
+	for i, r := range rules {
+		if r.Regex && r.Match != "" {
+			if re, err := regexp.Compile(r.Match); err == nil {
+				r.pattern = re
+			}
+		}
+		copied[i] = r
+	}
 	p.mu.Lock()
-	p.rules = append([]Rule(nil), rules...)
+	p.rules = copied
 	p.mu.Unlock()
 }
 
@@ -237,6 +301,13 @@ func (p *Proxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 }
 
 func (p *Proxy) handleHTTP(w http.ResponseWriter, r *http.Request) {
+	// A WebSocket handshake is an HTTP request until the 101; from there
+	// the bytes are frames, so it needs a hijacked connection and its own
+	// parser instead of the ordinary request/response path.
+	if isWSUpgrade(r) {
+		p.handleWS(w, r)
+		return
+	}
 	scheme := r.URL.Scheme
 	if scheme == "" {
 		scheme = "http"
@@ -255,6 +326,25 @@ func (p *Proxy) handleHTTP(w http.ResponseWriter, r *http.Request) {
 		flow.Err = copyErr.Error()
 	}
 	p.finishFlow(flow, body, resp)
+}
+
+// handleWS hijacks the client connection for a WebSocket handshake and
+// tunnels it, parsing the frames that follow.
+func (p *Proxy) handleWS(w http.ResponseWriter, r *http.Request) {
+	hj, ok := w.(http.Hijacker)
+	if !ok {
+		http.Error(w, "OmniFlow proxy: this connection cannot be hijacked", http.StatusInternalServerError)
+		return
+	}
+	client, rw, err := hj.Hijack()
+	if err != nil {
+		return
+	}
+	untrack := p.track(client)
+	defer untrack()
+	defer client.Close()
+	target := hostPort(r.URL.Host, "80")
+	p.forwardWS(client, rw.Reader, rw.Writer, r, target, false)
 }
 
 func (p *Proxy) handleConnect(w http.ResponseWriter, r *http.Request) {
@@ -366,6 +456,12 @@ func (p *Proxy) mitmConnect(w http.ResponseWriter, r *http.Request, target strin
 		if req.Host == "" {
 			req.Host = target
 		}
+		// A wss handshake upgrades inside the decrypted stream. The bytes
+		// after it are frames, so hand them to the WebSocket tunnel.
+		if isWSUpgrade(req) {
+			p.forwardWS(tlsConn, br, bufio.NewWriter(tlsConn), req, hostPort(target, "443"), true)
+			return
+		}
 		resp, flow, body, ferr := p.forward(req, "https", target, true)
 		if ferr != nil {
 			writeProxyError(tlsConn, ferr)
@@ -461,17 +557,40 @@ func (p *Proxy) forward(in *http.Request, scheme, authority string, isTLS bool) 
 		time.Sleep(throttle.Latency)
 	}
 
+	if resp, why, ok := p.answerRule(in.Method, host, pathname, in); ok {
+		flow.Status = resp.StatusCode
+		flow.StatusText = http.StatusText(resp.StatusCode)
+		flow.RespHeaders = headerPairs(resp.Header)
+		flow.ContentType = resp.Header.Get("Content-Type")
+		flow.RespSize = resp.ContentLength
+		flow.Duration = time.Since(start)
+		flow.Err = why
+		body := &captureReader{r: resp.Body, limit: MaxBody}
+		return resp, flow, body, nil
+	}
+
 	mock, hasMock := p.mockFor(in.Method, host, flow.Path)
 	if !hasMock {
 		p.applyMapRemote(out, flow, in.Method, host, pathname)
 	}
 	p.applyRequestHeaders(out, in.Method, host, pathname)
+	p.rewriteRequestBody(out, flow, in.Method, host, pathname)
 	flow.ReqHeaders = headerPairs(out.Header)
+
+	if d, paused := p.pause(RuleBreakpointReq, in.Method, host, pathname, flow); paused {
+		if d.Abort {
+			resp := abortResponse(in, flow, start)
+			body := &captureReader{r: resp.Body, limit: MaxBody}
+			return resp, flow, body, nil
+		}
+		applyRequestDecision(out, d, flow)
+	}
 
 	if hasMock {
 		if resp, err := mock.response(out); err == nil {
 			flow.Mocked = true
 			p.applyResponseHeaders(resp.Header, in.Method, host, pathname)
+			p.rewriteResponseBody(resp, in.Method, host, pathname)
 			flow.Status = resp.StatusCode
 			flow.StatusText = http.StatusText(resp.StatusCode)
 			flow.RespHeaders = headerPairs(resp.Header)
@@ -488,6 +607,7 @@ func (p *Proxy) forward(in *http.Request, scheme, authority string, isTLS bool) 
 		return nil, flow, nil, err
 	}
 	p.applyResponseHeaders(resp.Header, in.Method, host, pathname)
+	p.rewriteResponseBody(resp, in.Method, host, pathname)
 	resp.Body = throttleBody(resp.Body, throttle.BytesPerSec)
 	flow.Status = resp.StatusCode
 	flow.StatusText = http.StatusText(resp.StatusCode)
@@ -495,6 +615,13 @@ func (p *Proxy) forward(in *http.Request, scheme, authority string, isTLS bool) 
 	flow.ContentType = resp.Header.Get("Content-Type")
 	flow.RespSize = resp.ContentLength
 	flow.Duration = time.Since(start)
+
+	if d, paused := p.pause(RuleBreakpointResp, in.Method, host, pathname, flow); paused {
+		if d.Abort {
+			return abortResponse(in, flow, start), flow, &captureReader{r: http.NoBody, limit: MaxBody}, nil
+		}
+		applyResponseDecision(resp, d, flow)
+	}
 
 	body := &captureReader{r: resp.Body, limit: MaxBody}
 	return resp, flow, body, nil
@@ -614,6 +741,257 @@ func (p *Proxy) applyResponseHeaders(h http.Header, method, host, path string) {
 		}
 		applyHeader(h, nil, r)
 	}
+}
+
+// pause holds the exchange when a breakpoint rule of the kind matches, and
+// returns what the person decided. It blocks on the proxy's goroutine by
+// design: the request it belongs to waits.
+func (p *Proxy) pause(kind, method, host, path string, flow *Flow) (Decision, bool) {
+	p.mu.Lock()
+	fn := p.onBreakpoint
+	rules := append([]Rule(nil), p.rules...)
+	p.mu.Unlock()
+	if fn == nil {
+		return Decision{}, false
+	}
+	matched := false
+	for _, r := range rules {
+		if r.Kind == kind && ruleMatches(r, method, host, path) {
+			matched = true
+			break
+		}
+	}
+	if !matched {
+		return Decision{}, false
+	}
+	side := BreakpointRequest
+	if kind == RuleBreakpointResp {
+		side = BreakpointResponse
+	}
+	return fn(Breakpoint{Kind: side, Flow: *flow}), true
+}
+
+// abortResponse is the answer an aborted exchange gives, kept in the capture
+// so the request is not simply missing from the list.
+func abortResponse(in *http.Request, flow *Flow, start time.Time) *http.Response {
+	const text = "Aborted by an OmniFlow breakpoint"
+	header := make(http.Header)
+	header.Set("Content-Type", "text/plain; charset=utf-8")
+	header.Set("Content-Length", strconv.Itoa(len(text)))
+	flow.Status = http.StatusBadGateway
+	flow.StatusText = http.StatusText(http.StatusBadGateway)
+	flow.RespHeaders = headerPairs(header)
+	flow.ContentType = "text/plain; charset=utf-8"
+	flow.RespSize = int64(len(text))
+	flow.Duration = time.Since(start)
+	flow.Err = "Aborted at a breakpoint"
+	return &http.Response{
+		StatusCode: http.StatusBadGateway,
+		Status:     "502 Bad Gateway",
+		Proto:      "HTTP/1.1", ProtoMajor: 1, ProtoMinor: 1,
+		Header: header, Body: io.NopCloser(strings.NewReader(text)),
+		ContentLength: int64(len(text)), Request: in,
+	}
+}
+
+// applyRequestDecision writes the person's edits back to the request that is
+// about to leave, and to the flow the inspector shows.
+func applyRequestDecision(out *http.Request, d Decision, flow *Flow) {
+	if d.Method != "" {
+		out.Method = strings.ToUpper(strings.TrimSpace(d.Method))
+		flow.Method = out.Method
+	}
+	if d.URL != "" {
+		if u, err := url.Parse(d.URL); err == nil && u.Host != "" {
+			out.URL = u
+			out.Host = u.Host
+			flow.URL = u.String()
+			flow.Scheme = u.Scheme
+			flow.Host = u.Hostname()
+			flow.Path = u.RequestURI()
+			flow.TLS = u.Scheme == "https"
+		}
+	}
+	if d.Headers != nil {
+		out.Header = headerFromPairs(d.Headers)
+		out.Header.Del("Content-Length")
+		flow.ReqHeaders = headerPairs(out.Header)
+	}
+	if d.Body != nil {
+		out.Body = io.NopCloser(bytes.NewReader(d.Body))
+		out.ContentLength = int64(len(d.Body))
+		out.Header.Set("Content-Length", strconv.Itoa(len(d.Body)))
+		flow.ReqBody, flow.ReqTruncated = capBody(d.Body)
+		flow.ReqSize = int64(len(d.Body))
+		flow.ReqHeaders = headerPairs(out.Header)
+	}
+}
+
+// applyResponseDecision writes the person's edits back to the answer, and to
+// the flow the inspector shows.
+func applyResponseDecision(resp *http.Response, d Decision, flow *Flow) {
+	if d.Status != 0 {
+		resp.StatusCode = d.Status
+		resp.Status = strconv.Itoa(d.Status) + " " + http.StatusText(d.Status)
+	}
+	if d.Headers != nil {
+		resp.Header = headerFromPairs(d.Headers)
+		resp.Header.Del("Content-Length")
+	}
+	if d.Body != nil {
+		resp.Body = io.NopCloser(bytes.NewReader(d.Body))
+		resp.ContentLength = int64(len(d.Body))
+		resp.Header.Set("Content-Length", strconv.Itoa(len(d.Body)))
+		resp.Header.Del("Content-Encoding")
+		resp.Uncompressed = false
+	}
+	flow.Status = resp.StatusCode
+	flow.StatusText = http.StatusText(resp.StatusCode)
+	flow.RespHeaders = headerPairs(resp.Header)
+	flow.ContentType = resp.Header.Get("Content-Type")
+	if d.Body != nil {
+		flow.RespSize = int64(len(d.Body))
+	} else {
+		flow.RespSize = resp.ContentLength
+	}
+}
+
+// headerFromPairs builds headers from the pairs a decision carries. Framing
+// headers stay the proxy's own.
+func headerFromPairs(pairs []HeaderPair) http.Header {
+	h := make(http.Header, len(pairs))
+	for _, pair := range pairs {
+		if strings.TrimSpace(pair.Key) == "" || protectedHeader(pair.Key) {
+			continue
+		}
+		h.Add(pair.Key, pair.Value)
+	}
+	return h
+}
+
+// answerRule is the block or redirect that answers a request when one
+// matches, and why the flow says it did.
+func (p *Proxy) answerRule(method, host, path string, in *http.Request) (*http.Response, string, bool) {
+	var rule Rule
+	var found bool
+	for _, r := range p.rulesSnapshot() {
+		if (r.Kind != RuleBlock && r.Kind != RuleRedirect) || !ruleMatches(r, method, host, path) {
+			continue
+		}
+		rule, found = r, true
+		break
+	}
+	if !found {
+		return nil, "", false
+	}
+	status := http.StatusForbidden
+	header := make(http.Header)
+	text, why := "Blocked by an OmniFlow rule", "Blocked by a rule"
+	if rule.Kind == RuleRedirect {
+		status, text = http.StatusFound, ""
+		why = "Redirected by a rule to " + strings.TrimSpace(rule.Target)
+		header.Set("Location", strings.TrimSpace(rule.Target))
+	}
+	if rule.Status != 0 {
+		status = rule.Status
+	}
+	header.Set("Content-Type", "text/plain; charset=utf-8")
+	header.Set("Content-Length", strconv.Itoa(len(text)))
+	return &http.Response{
+		StatusCode:    status,
+		Status:        strconv.Itoa(status) + " " + http.StatusText(status),
+		Proto:         "HTTP/1.1",
+		ProtoMajor:    1,
+		ProtoMinor:    1,
+		Header:        header,
+		Body:          io.NopCloser(strings.NewReader(text)),
+		ContentLength: int64(len(text)),
+		Request:       in,
+	}, why, true
+}
+
+// maxRewrite is the largest body a rewrite rule holds in memory. A larger
+// one passes through untouched rather than being cut.
+const maxRewrite = 32 << 20
+
+// rewriteRequestBody replaces a request body before it leaves the proxy.
+// Only the first matching rule applies, as with Map Remote.
+func (p *Proxy) rewriteRequestBody(out *http.Request, flow *Flow, method, host, path string) {
+	rule, ok := p.bodyRule(RuleRequestBody, method, host, path)
+	if !ok || out.Body == nil || out.ContentLength > maxRewrite {
+		return
+	}
+	body, err := io.ReadAll(io.LimitReader(out.Body, maxRewrite+1))
+	if err != nil {
+		return
+	}
+	if int64(len(body)) > maxRewrite {
+		// Too large to hold: the bytes read go back untouched, and the rest
+		// follows, so the request still arrives whole.
+		out.Body = io.NopCloser(io.MultiReader(bytes.NewReader(body), out.Body))
+		return
+	}
+	_ = out.Body.Close()
+	rewritten := rule.rewrite(body)
+	out.Body = io.NopCloser(bytes.NewReader(rewritten))
+	out.ContentLength = int64(len(rewritten))
+	out.Header.Set("Content-Length", strconv.Itoa(len(rewritten)))
+	flow.ReqBody, flow.ReqTruncated = capBody(rewritten)
+	flow.ReqSize = int64(len(rewritten))
+}
+
+// rewriteResponseBody replaces a response body before the client reads it.
+func (p *Proxy) rewriteResponseBody(resp *http.Response, method, host, path string) {
+	rule, ok := p.bodyRule(RuleResponseBody, method, host, path)
+	if !ok || resp.Body == nil || resp.ContentLength > maxRewrite {
+		return
+	}
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxRewrite+1))
+	if err != nil {
+		return
+	}
+	if int64(len(body)) > maxRewrite {
+		resp.Body = io.NopCloser(io.MultiReader(bytes.NewReader(body), resp.Body))
+		resp.ContentLength = -1
+		resp.Header.Del("Content-Length")
+		return
+	}
+	_ = resp.Body.Close()
+	rewritten := rule.rewrite(body)
+	resp.Body = io.NopCloser(bytes.NewReader(rewritten))
+	resp.ContentLength = int64(len(rewritten))
+	resp.Header.Set("Content-Length", strconv.Itoa(len(rewritten)))
+	// The bytes are no longer what the upstream encoded.
+	resp.Header.Del("Content-Encoding")
+	resp.Uncompressed = false
+}
+
+// bodyRule is the first body rule of a kind that matches the request.
+func (p *Proxy) bodyRule(kind, method, host, path string) (Rule, bool) {
+	for _, r := range p.rulesSnapshot() {
+		if r.Kind != kind || r.Match == "" || !ruleMatches(r, method, host, path) {
+			continue
+		}
+		return r, true
+	}
+	return Rule{}, false
+}
+
+// rewrite replaces what the rule matches with what it replaces it with, as a
+// pattern or as plain text.
+func (r Rule) rewrite(body []byte) []byte {
+	if r.pattern != nil {
+		return r.pattern.ReplaceAll(body, []byte(r.Replace))
+	}
+	return bytes.ReplaceAll(body, []byte(r.Match), []byte(r.Replace))
+}
+
+// capBody is the part of a body the inspector keeps, and whether it was cut.
+func capBody(body []byte) ([]byte, bool) {
+	if int64(len(body)) > MaxBody {
+		return body[:MaxBody], true
+	}
+	return body, false
 }
 
 func applyHeader(h http.Header, req *http.Request, r Rule) {

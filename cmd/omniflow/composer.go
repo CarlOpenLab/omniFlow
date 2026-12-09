@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -11,6 +12,7 @@ import (
 
 	"github.com/CarlOpenLab/omniflow/internal/httpx"
 	"github.com/CarlOpenLab/omniflow/internal/model"
+	"github.com/CarlOpenLab/omniflow/internal/runner"
 	"github.com/CarlOpenLab/omniflow/internal/uitokens"
 	"github.com/CarlOpenLab/omniflow/locales"
 )
@@ -140,6 +142,11 @@ func (a *app) requestEditor(c *ui.Context, pal *uitokens.Palette) {
 			countLabel(locales.ComposerTabHeaders(), enabledCount(a.req.Headers)),
 			locales.ComposerTabBody(),
 			locales.ComposerTabAuth(),
+			a.cookieCountLabel(),
+			locales.ComposerTabTests(),
+		}
+		if a.reqTab >= len(labels) {
+			a.reqTab = 0
 		}
 		if a.req.BodyKind != model.BodyNone {
 			labels[2] = locales.ComposerBodyKind(locales.ComposerTabBody(), bodyKindLabel(a.req.BodyKind))
@@ -156,8 +163,12 @@ func (a *app) requestEditor(c *ui.Context, pal *uitokens.Palette) {
 				a.headersTab(c, pal)
 			case 2:
 				a.bodyTab(c, pal)
-			default:
+			case 3:
 				a.authTab(c, pal)
+			case 4:
+				a.cookiesTab(c, pal)
+			default:
+				a.testsTab(c, pal)
 			}
 		})
 	})
@@ -182,8 +193,13 @@ func bodyKindLabel(kind string) string {
 }
 
 func authLabel(kind string) string {
-	if kind == model.AuthBasic {
+	switch kind {
+	case model.AuthBasic:
 		return "Basic"
+	case model.AuthAPIKey:
+		return locales.ComposerAuthAPIKey()
+	case model.AuthOAuth2:
+		return "OAuth 2.0"
 	}
 	return "Bearer"
 }
@@ -365,16 +381,19 @@ func lineCol(s string, offset int) (int, int) {
 }
 
 func (a *app) authTab(c *ui.Context, pal *uitokens.Palette) {
-	types := []string{model.AuthNone, model.AuthBearer, model.AuthBasic}
+	types := []string{model.AuthNone, model.AuthBearer, model.AuthBasic, model.AuthAPIKey, model.AuthOAuth2}
 	idx := indexOf(types, a.req.AuthType)
 	if idx < 0 {
 		idx = 0
 	}
 	col := ui.Column(c).Padding(14, 16).Gap(12)
 	col.Children(func() {
-		segmented(c, pal, &idx, []string{locales.ComposerAuthNone(), "Bearer", "Basic"})
+		segmented(c, pal, &idx, []string{
+			locales.ComposerAuthNone(), "Bearer", "Basic", locales.ComposerAuthAPIKey(), "OAuth 2.0",
+		})
 		if idx != indexOf(types, a.req.AuthType) {
 			a.req.AuthType = types[idx]
+			a.oauthMsg = ""
 		}
 		switch a.req.AuthType {
 		case model.AuthBearer:
@@ -386,9 +405,81 @@ func (a *app) authTab(c *ui.Context, pal *uitokens.Palette) {
 				FontSize(10.5).TextColor(pal.TextFaint)
 			a.labelInput(c, pal, locales.ComposerUsername(), &a.req.User, false)
 			a.labelInput(c, pal, locales.ComposerPassword(), &a.req.Pass, true)
+		case model.AuthAPIKey:
+			ui.Text(c, locales.ComposerAPIKeyHint()).
+				FontSize(10.5).TextColor(pal.TextFaint)
+			a.labelInput(c, pal, locales.ComposerAPIKeyName(), &a.req.KeyName, false)
+			a.labelInput(c, pal, locales.ComposerAPIKeyValue(), &a.req.KeyValue, true)
+			places := []string{model.APIKeyHeader, model.APIKeyQuery}
+			chosen := a.req.KeyIn
+			if chosen != model.APIKeyQuery {
+				chosen = model.APIKeyHeader
+			}
+			place := indexOf(places, chosen)
+			row := ui.Row(c).Gap(10)
+			row.Children(func() {
+				ui.Text(c, locales.ComposerAPIKeyIn()).Width(80).FontSize(11.5).TextColor(pal.TextMuted)
+				segmented(c, pal, &place, []string{
+					locales.ComposerAPIKeyInHeader(), locales.ComposerAPIKeyInQuery(),
+				})
+			})
+			if place != indexOf(places, chosen) {
+				a.req.KeyIn = places[place]
+			}
+		case model.AuthOAuth2:
+			a.oauth2Tab(c, pal)
 		default:
 			ui.Text(c, locales.ComposerNoAuth()).FontSize(11).TextColor(pal.TextFaint)
 		}
+	})
+}
+
+// oauth2Tab is the OAuth2 grant picker, its fields, and the token button.
+func (a *app) oauth2Tab(c *ui.Context, pal *uitokens.Palette) {
+	grants := []string{model.OAuth2ClientCredentials, model.OAuth2AuthorizationCode}
+	gidx := indexOf(grants, a.req.OAuth2Grant)
+	if gidx < 0 {
+		gidx = 0
+	}
+	col := ui.Column(c).Gap(10)
+	col.Children(func() {
+		ui.Row(c).Gap(10).Children(func() {
+			ui.Text(c, locales.Oauth2Grant()).Width(80).FontSize(11.5).TextColor(pal.TextMuted)
+			segmented(c, pal, &gidx, []string{
+				locales.Oauth2GrantClientCredentials(), locales.Oauth2GrantAuthorizationCode(),
+			})
+		})
+		if gidx != indexOf(grants, a.req.OAuth2Grant) {
+			a.req.OAuth2Grant = grants[gidx]
+			a.oauthMsg = ""
+		}
+		a.labelInput(c, pal, locales.Oauth2TokenURL(), &a.req.OAuth2TokenURL, false)
+		if gidx == 1 {
+			a.labelInput(c, pal, locales.Oauth2AuthURL(), &a.req.OAuth2AuthURL, false)
+		}
+		a.labelInput(c, pal, locales.Oauth2ClientID(), &a.req.OAuth2ClientID, false)
+		a.labelInput(c, pal, locales.Oauth2ClientSecret(), &a.req.OAuth2ClientSecret, true)
+		a.labelInput(c, pal, locales.Oauth2Scope(), &a.req.OAuth2Scope, false)
+
+		ui.Row(c).Gap(10).Children(func() {
+			if a.oauthBusy {
+				if ui.Button(c.Key("oauth-cancel"), locales.Oauth2Cancel()).Clicked() {
+					a.cancelOAuth2()
+				}
+				ui.Text(c, locales.Oauth2Working()).FontSize(11).TextColor(pal.TextMuted)
+			} else {
+				if ui.PrimaryButton(c.Key("oauth-token"), locales.Oauth2GetToken()).Clicked() {
+					a.getOAuth2Token()
+				}
+			}
+		})
+		if a.req.OAuth2AccessToken != "" {
+			ui.Text(c, locales.Oauth2TokenReady()).FontSize(10.5).TextColor(pal.Success)
+		}
+		if a.oauthMsg != "" {
+			ui.Text(c, a.oauthMsg).FontSize(10.5).TextColor(pal.TextMuted)
+		}
+		ui.Text(c, locales.Oauth2Hint()).FontSize(10.5).TextColor(pal.TextFaint)
 	})
 }
 
@@ -589,4 +680,51 @@ func (a *app) canceledState(c *ui.Context, pal *uitokens.Palette) {
 			a.send()
 		}
 	})
+}
+
+// testsTab edits the request's assertion script and runs it against a live
+// send. Checks are plain lines, so no scripting engine is embedded.
+func (a *app) testsTab(c *ui.Context, pal *uitokens.Palette) {
+	col := ui.Column(c).Padding(14, 16).Gap(10)
+	col.Children(func() {
+		ui.Text(c, locales.TestHint()).FontSize(10.5).TextColor(pal.TextFaint)
+		ui.TextArea(c.Key("req-tests"), &a.req.Tests).Height(150).FillWidth().Font("monospace").
+			FontSize(11).Padding(8, 10).Background(pal.CodeBg).Border(1, pal.Edge).Label(locales.ComposerTabTests())
+		ui.Row(c).Gap(10).Children(func() {
+			if a.testRunning {
+				ui.Text(c, locales.TestRunning()).FontSize(11).TextColor(pal.Accent)
+			} else if ui.PrimaryButton(c.Key("run-tests"), locales.TestRun()).Clicked() {
+				a.runCurrentTests()
+			}
+		})
+		if a.testReport != "" {
+			ui.Text(c, a.testReport).Font("monospace").FontSize(10.5).
+				TextColor(pal.TextMuted).Selectable()
+		} else if strings.TrimSpace(a.req.Tests) == "" {
+			ui.Text(c, locales.TestEmpty()).FontSize(10.5).TextColor(pal.TextFaint)
+		}
+	})
+}
+
+// runCurrentTests sends the request on screen once and evaluates its script.
+func (a *app) runCurrentTests() {
+	if a.testRunning {
+		return
+	}
+	a.testRunning = true
+	a.testReport = locales.TestRunning()
+	resolved, _ := a.resolve(a.req)
+	spec := a.sendSpec(resolved)
+	go func() {
+		rep := runner.Run([]model.Request{resolved}, func(model.Request) httpx.Result {
+			return a.client.Do(context.Background(), spec)
+		})
+		text := rep.Text()
+		if a.win != nil {
+			a.win.Update(func() {
+				a.testRunning = false
+				a.testReport = text
+			})
+		}
+	}()
 }

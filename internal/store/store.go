@@ -39,11 +39,22 @@ func Open(path string) (*Store, error) {
 	if s.data.Prefs.ProxyPort == "" {
 		s.data.Prefs = model.DefaultPrefs()
 	}
-	if s.data.Requests == nil {
-		s.data.Requests = []model.Request{}
+	// A file written before collections held one flat list; it becomes the
+	// one collection it was, and is not written back in the old shape.
+	if s.data.Requests != nil {
+		s.data.Collections = model.UpgradeCollections(s.data.Collections, s.data.Requests)
+		s.data.Requests = nil
 	}
-	for i := range s.data.Requests {
-		s.data.Requests[i].Normalize()
+	if s.data.Collections == nil {
+		s.data.Collections = model.SeedCollections()
+	}
+	for i := range s.data.Collections {
+		if s.data.Collections[i].Requests == nil {
+			s.data.Collections[i].Requests = []model.Request{}
+		}
+		for j := range s.data.Collections[i].Requests {
+			s.data.Collections[i].Requests[j].Normalize()
+		}
 	}
 	if s.data.History == nil {
 		s.data.History = []model.HistoryEntry{}
@@ -57,14 +68,20 @@ func Open(path string) (*Store, error) {
 	if s.data.Rules == nil {
 		s.data.Rules = []model.ProxyRule{}
 	}
+	if s.data.Filters == nil {
+		s.data.Filters = []model.SavedFilter{}
+	}
+	if s.data.Highlights == nil {
+		s.data.Highlights = []model.HighlightRule{}
+	}
 	return s, nil
 }
 
 func seed() model.Data {
 	return model.Data{
-		Prefs:    model.DefaultPrefs(),
-		Requests: model.SeedRequests(),
-		History:  []model.HistoryEntry{},
+		Prefs:       model.DefaultPrefs(),
+		Collections: model.SeedCollections(),
+		History:     []model.HistoryEntry{},
 	}
 }
 
@@ -78,11 +95,13 @@ func (s *Store) Data() model.Data {
 	defer s.mu.Unlock()
 	return model.Data{
 		Prefs:        s.data.Prefs,
-		Requests:     append([]model.Request(nil), s.data.Requests...),
+		Collections:  cloneCollections(s.data.Collections),
 		History:      append([]model.HistoryEntry(nil), s.data.History...),
 		Environments: append([]model.Environment(nil), s.data.Environments...),
 		Mocks:        append([]model.MockRule(nil), s.data.Mocks...),
 		Rules:        append([]model.ProxyRule(nil), s.data.Rules...),
+		Filters:      append([]model.SavedFilter(nil), s.data.Filters...),
+		Highlights:   append([]model.HighlightRule(nil), s.data.Highlights...),
 	}
 }
 
@@ -101,12 +120,25 @@ func (s *Store) SetPrefs(p model.Prefs) error {
 	return s.write()
 }
 
-// SetRequests replaces the saved collection and writes the file.
-func (s *Store) SetRequests(reqs []model.Request) error {
+// SetCollections replaces the saved collections and writes the file.
+func (s *Store) SetCollections(cols []model.Collection) error {
 	s.mu.Lock()
-	s.data.Requests = append([]model.Request(nil), reqs...)
+	s.data.Collections = cloneCollections(cols)
 	s.mu.Unlock()
 	return s.write()
+}
+
+// cloneCollections copies the collections and everything under them, so a
+// window that keeps editing its own copy changes nothing here.
+func cloneCollections(cols []model.Collection) []model.Collection {
+	if cols == nil {
+		return []model.Collection{}
+	}
+	out := make([]model.Collection, len(cols))
+	for i, c := range cols {
+		out[i] = c.Clone()
+	}
+	return out
 }
 
 // SetHistory replaces the recent list and writes the file.
@@ -140,6 +172,22 @@ func (s *Store) SetMocks(mocks []model.MockRule) error {
 func (s *Store) SetRules(rules []model.ProxyRule) error {
 	s.mu.Lock()
 	s.data.Rules = append([]model.ProxyRule(nil), rules...)
+	s.mu.Unlock()
+	return s.write()
+}
+
+// SetFilters replaces the saved capture filters and writes the file.
+func (s *Store) SetFilters(filters []model.SavedFilter) error {
+	s.mu.Lock()
+	s.data.Filters = append([]model.SavedFilter(nil), filters...)
+	s.mu.Unlock()
+	return s.write()
+}
+
+// SetHighlights replaces the highlight rules and writes the file.
+func (s *Store) SetHighlights(highlights []model.HighlightRule) error {
+	s.mu.Lock()
+	s.data.Highlights = append([]model.HighlightRule(nil), highlights...)
 	s.mu.Unlock()
 	return s.write()
 }

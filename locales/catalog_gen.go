@@ -4736,3 +4736,1347 @@ func NoticeSystemProxyFailed(error string) string {
 func (msgs Messages) NoticeSystemProxyFailed(error string) string {
 	return Catalog.Format(msgs.locale, "noticeSystemProxyFailed", map[string]any{"error": error})
 }
+
+// SidebarMyCollection says "My Collection"
+// in the language the app shows.
+func SidebarMyCollection() string { return In(i18n.Locale()).SidebarMyCollection() }
+
+// SidebarMyCollection says "My Collection"
+// in the language of msgs.
+func (msgs Messages) SidebarMyCollection() string {
+	return Catalog.Format(msgs.locale, "sidebarMyCollection", nil)
+}
+
+// SidebarNewCollection says "New Collection"
+// in the language the app shows.
+func SidebarNewCollection() string { return In(i18n.Locale()).SidebarNewCollection() }
+
+// SidebarNewCollection says "New Collection"
+// in the language of msgs.
+func (msgs Messages) SidebarNewCollection() string {
+	return Catalog.Format(msgs.locale, "sidebarNewCollection", nil)
+}
+
+// SidebarNewFolder says "New Folder"
+// in the language the app shows.
+func SidebarNewFolder() string { return In(i18n.Locale()).SidebarNewFolder() }
+
+// SidebarNewFolder says "New Folder"
+// in the language of msgs.
+func (msgs Messages) SidebarNewFolder() string {
+	return Catalog.Format(msgs.locale, "sidebarNewFolder", nil)
+}
+
+// SidebarNewFolderName says "New Folder"
+// in the language the app shows.
+func SidebarNewFolderName() string { return In(i18n.Locale()).SidebarNewFolderName() }
+
+// SidebarNewFolderName says "New Folder"
+// in the language of msgs.
+func (msgs Messages) SidebarNewFolderName() string {
+	return Catalog.Format(msgs.locale, "sidebarNewFolderName", nil)
+}
+
+// SidebarImportCollection says "Import Collection…"
+// in the language the app shows.
+func SidebarImportCollection() string { return In(i18n.Locale()).SidebarImportCollection() }
+
+// SidebarImportCollection says "Import Collection…"
+// in the language of msgs.
+func (msgs Messages) SidebarImportCollection() string {
+	return Catalog.Format(msgs.locale, "sidebarImportCollection", nil)
+}
+
+// SidebarMoveToFolder says "Move to Folder"
+// in the language the app shows.
+func SidebarMoveToFolder() string { return In(i18n.Locale()).SidebarMoveToFolder() }
+
+// SidebarMoveToFolder says "Move to Folder"
+// in the language of msgs.
+func (msgs Messages) SidebarMoveToFolder() string {
+	return Catalog.Format(msgs.locale, "sidebarMoveToFolder", nil)
+}
+
+// SidebarTopLevel says "Top Level"
+// in the language the app shows.
+func SidebarTopLevel() string { return In(i18n.Locale()).SidebarTopLevel() }
+
+// SidebarTopLevel says "Top Level"
+// in the language of msgs.
+func (msgs Messages) SidebarTopLevel() string {
+	return Catalog.Format(msgs.locale, "sidebarTopLevel", nil)
+}
+
+// NoticeCollectionCreated says "Collection created"
+// in the language the app shows.
+func NoticeCollectionCreated() string { return In(i18n.Locale()).NoticeCollectionCreated() }
+
+// NoticeCollectionCreated says "Collection created"
+// in the language of msgs.
+func (msgs Messages) NoticeCollectionCreated() string {
+	return Catalog.Format(msgs.locale, "noticeCollectionCreated", nil)
+}
+
+// NoticeCollectionDeleted says "Collection “{name}” deleted"
+// in the language the app shows.
+func NoticeCollectionDeleted(name string) string {
+	return In(i18n.Locale()).NoticeCollectionDeleted(name)
+}
+
+// NoticeCollectionDeleted says "Collection “{name}” deleted"
+// in the language of msgs.
+func (msgs Messages) NoticeCollectionDeleted(name string) string {
+	return Catalog.Format(msgs.locale, "noticeCollectionDeleted", map[string]any{"name": name})
+}
+
+// NoticeLastCollection says "The last collection cannot be deleted"
+// in the language the app shows.
+func NoticeLastCollection() string { return In(i18n.Locale()).NoticeLastCollection() }
+
+// NoticeLastCollection says "The last collection cannot be deleted"
+// in the language of msgs.
+func (msgs Messages) NoticeLastCollection() string {
+	return Catalog.Format(msgs.locale, "noticeLastCollection", nil)
+}
+
+// NoticeFolderDeleted says "Folder “{name}” deleted"
+// in the language the app shows.
+func NoticeFolderDeleted(name string) string { return In(i18n.Locale()).NoticeFolderDeleted(name) }
+
+// NoticeFolderDeleted says "Folder “{name}” deleted"
+// in the language of msgs.
+func (msgs Messages) NoticeFolderDeleted(name string) string {
+	return Catalog.Format(msgs.locale, "noticeFolderDeleted", map[string]any{"name": name})
+}
+
+// NoticeImported says "Imported {format}: {count} requests, {notes} notes"
+// in the language the app shows.
+func NoticeImported(format string, count int, notes int) string {
+	return In(i18n.Locale()).NoticeImported(format, count, notes)
+}
+
+// NoticeImported says "Imported {format}: {count} requests, {notes} notes"
+// in the language of msgs.
+func (msgs Messages) NoticeImported(format string, count int, notes int) string {
+	return Catalog.Format(msgs.locale, "noticeImported", map[string]any{"format": format, "count": count, "notes": notes})
+}
+
+// NoticeImportFailed says "The import failed: {error}"
+// in the language the app shows.
+func NoticeImportFailed(error string) string { return In(i18n.Locale()).NoticeImportFailed(error) }
+
+// NoticeImportFailed says "The import failed: {error}"
+// in the language of msgs.
+func (msgs Messages) NoticeImportFailed(error string) string {
+	return Catalog.Format(msgs.locale, "noticeImportFailed", map[string]any{"error": error})
+}
+
+// NoticeImportedEnvName says "{name} variables"
+// in the language the app shows.
+func NoticeImportedEnvName(name string) string { return In(i18n.Locale()).NoticeImportedEnvName(name) }
+
+// NoticeImportedEnvName says "{name} variables"
+// in the language of msgs.
+func (msgs Messages) NoticeImportedEnvName(name string) string {
+	return Catalog.Format(msgs.locale, "noticeImportedEnvName", map[string]any{"name": name})
+}
+
+// ImportDialogTitle says "Import Collection"
+// in the language the app shows.
+func ImportDialogTitle() string { return In(i18n.Locale()).ImportDialogTitle() }
+
+// ImportDialogTitle says "Import Collection"
+// in the language of msgs.
+func (msgs Messages) ImportDialogTitle() string {
+	return Catalog.Format(msgs.locale, "importDialogTitle", nil)
+}
+
+// ImportDialogCollections says "Collections"
+// in the language the app shows.
+func ImportDialogCollections() string { return In(i18n.Locale()).ImportDialogCollections() }
+
+// ImportDialogCollections says "Collections"
+// in the language of msgs.
+func (msgs Messages) ImportDialogCollections() string {
+	return Catalog.Format(msgs.locale, "importDialogCollections", nil)
+}
+
+// ImportDialogAllFiles says "All Files"
+// in the language the app shows.
+func ImportDialogAllFiles() string { return In(i18n.Locale()).ImportDialogAllFiles() }
+
+// ImportDialogAllFiles says "All Files"
+// in the language of msgs.
+func (msgs Messages) ImportDialogAllFiles() string {
+	return Catalog.Format(msgs.locale, "importDialogAllFiles", nil)
+}
+
+// NoticeFolderCreated says "Folder created: {name}"
+// in the language the app shows.
+func NoticeFolderCreated(name string) string { return In(i18n.Locale()).NoticeFolderCreated(name) }
+
+// NoticeFolderCreated says "Folder created: {name}"
+// in the language of msgs.
+func (msgs Messages) NoticeFolderCreated(name string) string {
+	return Catalog.Format(msgs.locale, "noticeFolderCreated", map[string]any{"name": name})
+}
+
+// SidebarRenameCollection says "Rename Collection"
+// in the language the app shows.
+func SidebarRenameCollection() string { return In(i18n.Locale()).SidebarRenameCollection() }
+
+// SidebarRenameCollection says "Rename Collection"
+// in the language of msgs.
+func (msgs Messages) SidebarRenameCollection() string {
+	return Catalog.Format(msgs.locale, "sidebarRenameCollection", nil)
+}
+
+// SidebarRenameFolder says "Rename Folder"
+// in the language the app shows.
+func SidebarRenameFolder() string { return In(i18n.Locale()).SidebarRenameFolder() }
+
+// SidebarRenameFolder says "Rename Folder"
+// in the language of msgs.
+func (msgs Messages) SidebarRenameFolder() string {
+	return Catalog.Format(msgs.locale, "sidebarRenameFolder", nil)
+}
+
+// SidebarToggleFolder says "Open or Close"
+// in the language the app shows.
+func SidebarToggleFolder() string { return In(i18n.Locale()).SidebarToggleFolder() }
+
+// SidebarToggleFolder says "Open or Close"
+// in the language of msgs.
+func (msgs Messages) SidebarToggleFolder() string {
+	return Catalog.Format(msgs.locale, "sidebarToggleFolder", nil)
+}
+
+// ComposerCopyAs says "Copy as…"
+// in the language the app shows.
+func ComposerCopyAs() string { return In(i18n.Locale()).ComposerCopyAs() }
+
+// ComposerCopyAs says "Copy as…"
+// in the language of msgs.
+func (msgs Messages) ComposerCopyAs() string {
+	return Catalog.Format(msgs.locale, "composerCopyAs", nil)
+}
+
+// ComposerSnippetCopied says "{language} copied"
+// in the language the app shows.
+func ComposerSnippetCopied(language string) string {
+	return In(i18n.Locale()).ComposerSnippetCopied(language)
+}
+
+// ComposerSnippetCopied says "{language} copied"
+// in the language of msgs.
+func (msgs Messages) ComposerSnippetCopied(language string) string {
+	return Catalog.Format(msgs.locale, "composerSnippetCopied", map[string]any{"language": language})
+}
+
+// InspectorImportHAR says "Import HAR…"
+// in the language the app shows.
+func InspectorImportHAR() string { return In(i18n.Locale()).InspectorImportHAR() }
+
+// InspectorImportHAR says "Import HAR…"
+// in the language of msgs.
+func (msgs Messages) InspectorImportHAR() string {
+	return Catalog.Format(msgs.locale, "inspectorImportHAR", nil)
+}
+
+// NoticeHARImported says "Imported {count} flows from the archive"
+// in the language the app shows.
+func NoticeHARImported(count int) string { return In(i18n.Locale()).NoticeHARImported(count) }
+
+// NoticeHARImported says "Imported {count} flows from the archive"
+// in the language of msgs.
+func (msgs Messages) NoticeHARImported(count int) string {
+	return Catalog.Format(msgs.locale, "noticeHARImported", map[string]any{"count": count})
+}
+
+// NoticeHARImportFailed says "The archive could not be opened: {error}"
+// in the language the app shows.
+func NoticeHARImportFailed(error string) string {
+	return In(i18n.Locale()).NoticeHARImportFailed(error)
+}
+
+// NoticeHARImportFailed says "The archive could not be opened: {error}"
+// in the language of msgs.
+func (msgs Messages) NoticeHARImportFailed(error string) string {
+	return Catalog.Format(msgs.locale, "noticeHARImportFailed", map[string]any{"error": error})
+}
+
+// InspectorCompare says "Compare with…"
+// in the language the app shows.
+func InspectorCompare() string { return In(i18n.Locale()).InspectorCompare() }
+
+// InspectorCompare says "Compare with…"
+// in the language of msgs.
+func (msgs Messages) InspectorCompare() string {
+	return Catalog.Format(msgs.locale, "inspectorCompare", nil)
+}
+
+// InspectorCompareHint says "Pin this flow, then pick another to see what differs"
+// in the language the app shows.
+func InspectorCompareHint() string { return In(i18n.Locale()).InspectorCompareHint() }
+
+// InspectorCompareHint says "Pin this flow, then pick another to see what differs"
+// in the language of msgs.
+func (msgs Messages) InspectorCompareHint() string {
+	return Catalog.Format(msgs.locale, "inspectorCompareHint", nil)
+}
+
+// InspectorComparePinned says "Flow pinned: pick another to compare"
+// in the language the app shows.
+func InspectorComparePinned() string { return In(i18n.Locale()).InspectorComparePinned() }
+
+// InspectorComparePinned says "Flow pinned: pick another to compare"
+// in the language of msgs.
+func (msgs Messages) InspectorComparePinned() string {
+	return Catalog.Format(msgs.locale, "inspectorComparePinned", nil)
+}
+
+// InspectorDiffTab says "Diff"
+// in the language the app shows.
+func InspectorDiffTab() string { return In(i18n.Locale()).InspectorDiffTab() }
+
+// InspectorDiffTab says "Diff"
+// in the language of msgs.
+func (msgs Messages) InspectorDiffTab() string {
+	return Catalog.Format(msgs.locale, "inspectorDiffTab", nil)
+}
+
+// InspectorDiffClear says "Stop Comparing"
+// in the language the app shows.
+func InspectorDiffClear() string { return In(i18n.Locale()).InspectorDiffClear() }
+
+// InspectorDiffClear says "Stop Comparing"
+// in the language of msgs.
+func (msgs Messages) InspectorDiffClear() string {
+	return Catalog.Format(msgs.locale, "inspectorDiffClear", nil)
+}
+
+// InspectorDiffAgainst says "Against flow {id}"
+// in the language the app shows.
+func InspectorDiffAgainst(id string) string { return In(i18n.Locale()).InspectorDiffAgainst(id) }
+
+// InspectorDiffAgainst says "Against flow {id}"
+// in the language of msgs.
+func (msgs Messages) InspectorDiffAgainst(id string) string {
+	return Catalog.Format(msgs.locale, "inspectorDiffAgainst", map[string]any{"id": id})
+}
+
+// InspectorDiffCounts says "+{added} −{removed}"
+// in the language the app shows.
+func InspectorDiffCounts(added int, removed int) string {
+	return In(i18n.Locale()).InspectorDiffCounts(added, removed)
+}
+
+// InspectorDiffCounts says "+{added} −{removed}"
+// in the language of msgs.
+func (msgs Messages) InspectorDiffCounts(added int, removed int) string {
+	return Catalog.Format(msgs.locale, "inspectorDiffCounts", map[string]any{"added": added, "removed": removed})
+}
+
+// InspectorDiffHeaders says "Headers"
+// in the language the app shows.
+func InspectorDiffHeaders() string { return In(i18n.Locale()).InspectorDiffHeaders() }
+
+// InspectorDiffHeaders says "Headers"
+// in the language of msgs.
+func (msgs Messages) InspectorDiffHeaders() string {
+	return Catalog.Format(msgs.locale, "inspectorDiffHeaders", nil)
+}
+
+// InspectorDiffNoChanges says "No differences"
+// in the language the app shows.
+func InspectorDiffNoChanges() string { return In(i18n.Locale()).InspectorDiffNoChanges() }
+
+// InspectorDiffNoChanges says "No differences"
+// in the language of msgs.
+func (msgs Messages) InspectorDiffNoChanges() string {
+	return Catalog.Format(msgs.locale, "inspectorDiffNoChanges", nil)
+}
+
+// InspectorDiffTruncated says "{count} more lines"
+// in the language the app shows.
+func InspectorDiffTruncated(count int) string { return In(i18n.Locale()).InspectorDiffTruncated(count) }
+
+// InspectorDiffTruncated says "{count} more lines"
+// in the language of msgs.
+func (msgs Messages) InspectorDiffTruncated(count int) string {
+	return Catalog.Format(msgs.locale, "inspectorDiffTruncated", map[string]any{"count": count})
+}
+
+// RuleRedirect says "Redirect"
+// in the language the app shows.
+func RuleRedirect() string { return In(i18n.Locale()).RuleRedirect() }
+
+// RuleRedirect says "Redirect"
+// in the language of msgs.
+func (msgs Messages) RuleRedirect() string {
+	return Catalog.Format(msgs.locale, "ruleRedirect", nil)
+}
+
+// RuleBlock says "Block"
+// in the language the app shows.
+func RuleBlock() string { return In(i18n.Locale()).RuleBlock() }
+
+// RuleBlock says "Block"
+// in the language of msgs.
+func (msgs Messages) RuleBlock() string {
+	return Catalog.Format(msgs.locale, "ruleBlock", nil)
+}
+
+// RuleRequestBody says "Rewrite request body"
+// in the language the app shows.
+func RuleRequestBody() string { return In(i18n.Locale()).RuleRequestBody() }
+
+// RuleRequestBody says "Rewrite request body"
+// in the language of msgs.
+func (msgs Messages) RuleRequestBody() string {
+	return Catalog.Format(msgs.locale, "ruleRequestBody", nil)
+}
+
+// RuleResponseBody says "Rewrite response body"
+// in the language the app shows.
+func RuleResponseBody() string { return In(i18n.Locale()).RuleResponseBody() }
+
+// RuleResponseBody says "Rewrite response body"
+// in the language of msgs.
+func (msgs Messages) RuleResponseBody() string {
+	return Catalog.Format(msgs.locale, "ruleResponseBody", nil)
+}
+
+// RuleMatch says "Find"
+// in the language the app shows.
+func RuleMatch() string { return In(i18n.Locale()).RuleMatch() }
+
+// RuleMatch says "Find"
+// in the language of msgs.
+func (msgs Messages) RuleMatch() string {
+	return Catalog.Format(msgs.locale, "ruleMatch", nil)
+}
+
+// RuleMatchHint says "Text or pattern to find"
+// in the language the app shows.
+func RuleMatchHint() string { return In(i18n.Locale()).RuleMatchHint() }
+
+// RuleMatchHint says "Text or pattern to find"
+// in the language of msgs.
+func (msgs Messages) RuleMatchHint() string {
+	return Catalog.Format(msgs.locale, "ruleMatchHint", nil)
+}
+
+// RuleReplace says "Replace with"
+// in the language the app shows.
+func RuleReplace() string { return In(i18n.Locale()).RuleReplace() }
+
+// RuleReplace says "Replace with"
+// in the language of msgs.
+func (msgs Messages) RuleReplace() string {
+	return Catalog.Format(msgs.locale, "ruleReplace", nil)
+}
+
+// RuleReplaceHint says "Left empty to remove it"
+// in the language the app shows.
+func RuleReplaceHint() string { return In(i18n.Locale()).RuleReplaceHint() }
+
+// RuleReplaceHint says "Left empty to remove it"
+// in the language of msgs.
+func (msgs Messages) RuleReplaceHint() string {
+	return Catalog.Format(msgs.locale, "ruleReplaceHint", nil)
+}
+
+// RuleRegex says "Regular expression"
+// in the language the app shows.
+func RuleRegex() string { return In(i18n.Locale()).RuleRegex() }
+
+// RuleRegex says "Regular expression"
+// in the language of msgs.
+func (msgs Messages) RuleRegex() string {
+	return Catalog.Format(msgs.locale, "ruleRegex", nil)
+}
+
+// RuleStatus says "Status"
+// in the language the app shows.
+func RuleStatus() string { return In(i18n.Locale()).RuleStatus() }
+
+// RuleStatus says "Status"
+// in the language of msgs.
+func (msgs Messages) RuleStatus() string {
+	return Catalog.Format(msgs.locale, "ruleStatus", nil)
+}
+
+// RuleNeedsMatch says "Enter the text to find"
+// in the language the app shows.
+func RuleNeedsMatch() string { return In(i18n.Locale()).RuleNeedsMatch() }
+
+// RuleNeedsMatch says "Enter the text to find"
+// in the language of msgs.
+func (msgs Messages) RuleNeedsMatch() string {
+	return Catalog.Format(msgs.locale, "ruleNeedsMatch", nil)
+}
+
+// RuleBadPattern says "That pattern cannot be used: {error}"
+// in the language the app shows.
+func RuleBadPattern(error string) string { return In(i18n.Locale()).RuleBadPattern(error) }
+
+// RuleBadPattern says "That pattern cannot be used: {error}"
+// in the language of msgs.
+func (msgs Messages) RuleBadPattern(error string) string {
+	return Catalog.Format(msgs.locale, "ruleBadPattern", map[string]any{"error": error})
+}
+
+// InspectorSavedFilters says "Saved Filters"
+// in the language the app shows.
+func InspectorSavedFilters() string { return In(i18n.Locale()).InspectorSavedFilters() }
+
+// InspectorSavedFilters says "Saved Filters"
+// in the language of msgs.
+func (msgs Messages) InspectorSavedFilters() string {
+	return Catalog.Format(msgs.locale, "inspectorSavedFilters", nil)
+}
+
+// InspectorSaveFilter says "Save Current Filter"
+// in the language the app shows.
+func InspectorSaveFilter() string { return In(i18n.Locale()).InspectorSaveFilter() }
+
+// InspectorSaveFilter says "Save Current Filter"
+// in the language of msgs.
+func (msgs Messages) InspectorSaveFilter() string {
+	return Catalog.Format(msgs.locale, "inspectorSaveFilter", nil)
+}
+
+// InspectorRemoveFilter says "Remove Filter"
+// in the language the app shows.
+func InspectorRemoveFilter() string { return In(i18n.Locale()).InspectorRemoveFilter() }
+
+// InspectorRemoveFilter says "Remove Filter"
+// in the language of msgs.
+func (msgs Messages) InspectorRemoveFilter() string {
+	return Catalog.Format(msgs.locale, "inspectorRemoveFilter", nil)
+}
+
+// InspectorHighlightHost says "Highlight {host}"
+// in the language the app shows.
+func InspectorHighlightHost(host string) string {
+	return In(i18n.Locale()).InspectorHighlightHost(host)
+}
+
+// InspectorHighlightHost says "Highlight {host}"
+// in the language of msgs.
+func (msgs Messages) InspectorHighlightHost(host string) string {
+	return Catalog.Format(msgs.locale, "inspectorHighlightHost", map[string]any{"host": host})
+}
+
+// InspectorClearHighlights says "Clear Highlights"
+// in the language the app shows.
+func InspectorClearHighlights() string { return In(i18n.Locale()).InspectorClearHighlights() }
+
+// InspectorClearHighlights says "Clear Highlights"
+// in the language of msgs.
+func (msgs Messages) InspectorClearHighlights() string {
+	return Catalog.Format(msgs.locale, "inspectorClearHighlights", nil)
+}
+
+// InspectorFilterEverything says "All traffic"
+// in the language the app shows.
+func InspectorFilterEverything() string { return In(i18n.Locale()).InspectorFilterEverything() }
+
+// InspectorFilterEverything says "All traffic"
+// in the language of msgs.
+func (msgs Messages) InspectorFilterEverything() string {
+	return Catalog.Format(msgs.locale, "inspectorFilterEverything", nil)
+}
+
+// NoticeFilterSaved says "Filter saved: {name}"
+// in the language the app shows.
+func NoticeFilterSaved(name string) string { return In(i18n.Locale()).NoticeFilterSaved(name) }
+
+// NoticeFilterSaved says "Filter saved: {name}"
+// in the language of msgs.
+func (msgs Messages) NoticeFilterSaved(name string) string {
+	return Catalog.Format(msgs.locale, "noticeFilterSaved", map[string]any{"name": name})
+}
+
+// NoticeFilterApplied says "Filter: {name}"
+// in the language the app shows.
+func NoticeFilterApplied(name string) string { return In(i18n.Locale()).NoticeFilterApplied(name) }
+
+// NoticeFilterApplied says "Filter: {name}"
+// in the language of msgs.
+func (msgs Messages) NoticeFilterApplied(name string) string {
+	return Catalog.Format(msgs.locale, "noticeFilterApplied", map[string]any{"name": name})
+}
+
+// NoticeFilterRemoved says "Filter removed: {name}"
+// in the language the app shows.
+func NoticeFilterRemoved(name string) string { return In(i18n.Locale()).NoticeFilterRemoved(name) }
+
+// NoticeFilterRemoved says "Filter removed: {name}"
+// in the language of msgs.
+func (msgs Messages) NoticeFilterRemoved(name string) string {
+	return Catalog.Format(msgs.locale, "noticeFilterRemoved", map[string]any{"name": name})
+}
+
+// NoticeFilterNeedsSomething says "Narrow the traffic first"
+// in the language the app shows.
+func NoticeFilterNeedsSomething() string { return In(i18n.Locale()).NoticeFilterNeedsSomething() }
+
+// NoticeFilterNeedsSomething says "Narrow the traffic first"
+// in the language of msgs.
+func (msgs Messages) NoticeFilterNeedsSomething() string {
+	return Catalog.Format(msgs.locale, "noticeFilterNeedsSomething", nil)
+}
+
+// NoticeHighlightAdded says "Highlighting {pattern}"
+// in the language the app shows.
+func NoticeHighlightAdded(pattern string) string {
+	return In(i18n.Locale()).NoticeHighlightAdded(pattern)
+}
+
+// NoticeHighlightAdded says "Highlighting {pattern}"
+// in the language of msgs.
+func (msgs Messages) NoticeHighlightAdded(pattern string) string {
+	return Catalog.Format(msgs.locale, "noticeHighlightAdded", map[string]any{"pattern": pattern})
+}
+
+// NoticeHighlightExists says "{pattern} is already highlighted"
+// in the language the app shows.
+func NoticeHighlightExists(pattern string) string {
+	return In(i18n.Locale()).NoticeHighlightExists(pattern)
+}
+
+// NoticeHighlightExists says "{pattern} is already highlighted"
+// in the language of msgs.
+func (msgs Messages) NoticeHighlightExists(pattern string) string {
+	return Catalog.Format(msgs.locale, "noticeHighlightExists", map[string]any{"pattern": pattern})
+}
+
+// NoticeHighlightsCleared says "Highlights cleared"
+// in the language the app shows.
+func NoticeHighlightsCleared() string { return In(i18n.Locale()).NoticeHighlightsCleared() }
+
+// NoticeHighlightsCleared says "Highlights cleared"
+// in the language of msgs.
+func (msgs Messages) NoticeHighlightsCleared() string {
+	return Catalog.Format(msgs.locale, "noticeHighlightsCleared", nil)
+}
+
+// ComposerAuthAPIKey says "API Key"
+// in the language the app shows.
+func ComposerAuthAPIKey() string { return In(i18n.Locale()).ComposerAuthAPIKey() }
+
+// ComposerAuthAPIKey says "API Key"
+// in the language of msgs.
+func (msgs Messages) ComposerAuthAPIKey() string {
+	return Catalog.Format(msgs.locale, "composerAuthAPIKey", nil)
+}
+
+// ComposerAPIKeyHint says "The key is sent under its own name, as a header or a query parameter."
+// in the language the app shows.
+func ComposerAPIKeyHint() string { return In(i18n.Locale()).ComposerAPIKeyHint() }
+
+// ComposerAPIKeyHint says "The key is sent under its own name, as a header or a query parameter."
+// in the language of msgs.
+func (msgs Messages) ComposerAPIKeyHint() string {
+	return Catalog.Format(msgs.locale, "composerAPIKeyHint", nil)
+}
+
+// ComposerAPIKeyName says "Name"
+// in the language the app shows.
+func ComposerAPIKeyName() string { return In(i18n.Locale()).ComposerAPIKeyName() }
+
+// ComposerAPIKeyName says "Name"
+// in the language of msgs.
+func (msgs Messages) ComposerAPIKeyName() string {
+	return Catalog.Format(msgs.locale, "composerAPIKeyName", nil)
+}
+
+// ComposerAPIKeyValue says "Value"
+// in the language the app shows.
+func ComposerAPIKeyValue() string { return In(i18n.Locale()).ComposerAPIKeyValue() }
+
+// ComposerAPIKeyValue says "Value"
+// in the language of msgs.
+func (msgs Messages) ComposerAPIKeyValue() string {
+	return Catalog.Format(msgs.locale, "composerAPIKeyValue", nil)
+}
+
+// ComposerAPIKeyIn says "Send as"
+// in the language the app shows.
+func ComposerAPIKeyIn() string { return In(i18n.Locale()).ComposerAPIKeyIn() }
+
+// ComposerAPIKeyIn says "Send as"
+// in the language of msgs.
+func (msgs Messages) ComposerAPIKeyIn() string {
+	return Catalog.Format(msgs.locale, "composerAPIKeyIn", nil)
+}
+
+// ComposerAPIKeyInHeader says "Header"
+// in the language the app shows.
+func ComposerAPIKeyInHeader() string { return In(i18n.Locale()).ComposerAPIKeyInHeader() }
+
+// ComposerAPIKeyInHeader says "Header"
+// in the language of msgs.
+func (msgs Messages) ComposerAPIKeyInHeader() string {
+	return Catalog.Format(msgs.locale, "composerAPIKeyInHeader", nil)
+}
+
+// ComposerAPIKeyInQuery says "Query"
+// in the language the app shows.
+func ComposerAPIKeyInQuery() string { return In(i18n.Locale()).ComposerAPIKeyInQuery() }
+
+// ComposerAPIKeyInQuery says "Query"
+// in the language of msgs.
+func (msgs Messages) ComposerAPIKeyInQuery() string {
+	return Catalog.Format(msgs.locale, "composerAPIKeyInQuery", nil)
+}
+
+// ComposerTabCookies says "Cookies"
+// in the language the app shows.
+func ComposerTabCookies() string { return In(i18n.Locale()).ComposerTabCookies() }
+
+// ComposerTabCookies says "Cookies"
+// in the language of msgs.
+func (msgs Messages) ComposerTabCookies() string {
+	return Catalog.Format(msgs.locale, "composerTabCookies", nil)
+}
+
+// ComposerCookiesHint says "Sent when the host and path match; set by your answers and by the capture."
+// in the language the app shows.
+func ComposerCookiesHint() string { return In(i18n.Locale()).ComposerCookiesHint() }
+
+// ComposerCookiesHint says "Sent when the host and path match; set by your answers and by the capture."
+// in the language of msgs.
+func (msgs Messages) ComposerCookiesHint() string {
+	return Catalog.Format(msgs.locale, "composerCookiesHint", nil)
+}
+
+// ComposerCookiesEmpty says "No cookies yet. They arrive with a response's Set-Cookie header, from the composer or from captured traffic."
+// in the language the app shows.
+func ComposerCookiesEmpty() string { return In(i18n.Locale()).ComposerCookiesEmpty() }
+
+// ComposerCookiesEmpty says "No cookies yet. They arrive with a response's Set-Cookie header, from the composer or from captured traffic."
+// in the language of msgs.
+func (msgs Messages) ComposerCookiesEmpty() string {
+	return Catalog.Format(msgs.locale, "composerCookiesEmpty", nil)
+}
+
+// ComposerCookiesClear says "Clear All"
+// in the language the app shows.
+func ComposerCookiesClear() string { return In(i18n.Locale()).ComposerCookiesClear() }
+
+// ComposerCookiesClear says "Clear All"
+// in the language of msgs.
+func (msgs Messages) ComposerCookiesClear() string {
+	return Catalog.Format(msgs.locale, "composerCookiesClear", nil)
+}
+
+// ComposerCookieSent says "SENT"
+// in the language the app shows.
+func ComposerCookieSent() string { return In(i18n.Locale()).ComposerCookieSent() }
+
+// ComposerCookieSent says "SENT"
+// in the language of msgs.
+func (msgs Messages) ComposerCookieSent() string {
+	return Catalog.Format(msgs.locale, "composerCookieSent", nil)
+}
+
+// ComposerCookieRemove says "Remove {name}"
+// in the language the app shows.
+func ComposerCookieRemove(name string) string { return In(i18n.Locale()).ComposerCookieRemove(name) }
+
+// ComposerCookieRemove says "Remove {name}"
+// in the language of msgs.
+func (msgs Messages) ComposerCookieRemove(name string) string {
+	return Catalog.Format(msgs.locale, "composerCookieRemove", map[string]any{"name": name})
+}
+
+// ComposerCookieWhere says "{domain}{path}"
+// in the language the app shows.
+func ComposerCookieWhere(domain string, path string) string {
+	return In(i18n.Locale()).ComposerCookieWhere(domain, path)
+}
+
+// ComposerCookieWhere says "{domain}{path}"
+// in the language of msgs.
+func (msgs Messages) ComposerCookieWhere(domain string, path string) string {
+	return Catalog.Format(msgs.locale, "composerCookieWhere", map[string]any{"domain": domain, "path": path})
+}
+
+// ComposerCookieExpires says "expires {date}"
+// in the language the app shows.
+func ComposerCookieExpires(date string) string { return In(i18n.Locale()).ComposerCookieExpires(date) }
+
+// ComposerCookieExpires says "expires {date}"
+// in the language of msgs.
+func (msgs Messages) ComposerCookieExpires(date string) string {
+	return Catalog.Format(msgs.locale, "composerCookieExpires", map[string]any{"date": date})
+}
+
+// NoticeCookiesCleared says "Cookies cleared"
+// in the language the app shows.
+func NoticeCookiesCleared() string { return In(i18n.Locale()).NoticeCookiesCleared() }
+
+// NoticeCookiesCleared says "Cookies cleared"
+// in the language of msgs.
+func (msgs Messages) NoticeCookiesCleared() string {
+	return Catalog.Format(msgs.locale, "noticeCookiesCleared", nil)
+}
+
+// RuleBreakpointRequest says "Pause request"
+// in the language the app shows.
+func RuleBreakpointRequest() string { return In(i18n.Locale()).RuleBreakpointRequest() }
+
+// RuleBreakpointRequest says "Pause request"
+// in the language of msgs.
+func (msgs Messages) RuleBreakpointRequest() string {
+	return Catalog.Format(msgs.locale, "ruleBreakpointRequest", nil)
+}
+
+// RuleBreakpointResponse says "Pause response"
+// in the language the app shows.
+func RuleBreakpointResponse() string { return In(i18n.Locale()).RuleBreakpointResponse() }
+
+// RuleBreakpointResponse says "Pause response"
+// in the language of msgs.
+func (msgs Messages) RuleBreakpointResponse() string {
+	return Catalog.Format(msgs.locale, "ruleBreakpointResponse", nil)
+}
+
+// BreakpointTitle says "Breakpoint"
+// in the language the app shows.
+func BreakpointTitle() string { return In(i18n.Locale()).BreakpointTitle() }
+
+// BreakpointTitle says "Breakpoint"
+// in the language of msgs.
+func (msgs Messages) BreakpointTitle() string {
+	return Catalog.Format(msgs.locale, "breakpointTitle", nil)
+}
+
+// BreakpointRequestSide says "REQUEST"
+// in the language the app shows.
+func BreakpointRequestSide() string { return In(i18n.Locale()).BreakpointRequestSide() }
+
+// BreakpointRequestSide says "REQUEST"
+// in the language of msgs.
+func (msgs Messages) BreakpointRequestSide() string {
+	return Catalog.Format(msgs.locale, "breakpointRequestSide", nil)
+}
+
+// BreakpointResponseSide says "RESPONSE"
+// in the language the app shows.
+func BreakpointResponseSide() string { return In(i18n.Locale()).BreakpointResponseSide() }
+
+// BreakpointResponseSide says "RESPONSE"
+// in the language of msgs.
+func (msgs Messages) BreakpointResponseSide() string {
+	return Catalog.Format(msgs.locale, "breakpointResponseSide", nil)
+}
+
+// BreakpointWaiting says "The exchange is paused and the client is waiting for your answer."
+// in the language the app shows.
+func BreakpointWaiting() string { return In(i18n.Locale()).BreakpointWaiting() }
+
+// BreakpointWaiting says "The exchange is paused and the client is waiting for your answer."
+// in the language of msgs.
+func (msgs Messages) BreakpointWaiting() string {
+	return Catalog.Format(msgs.locale, "breakpointWaiting", nil)
+}
+
+// BreakpointQueued says "{count} more waiting"
+// in the language the app shows.
+func BreakpointQueued(count int) string { return In(i18n.Locale()).BreakpointQueued(count) }
+
+// BreakpointQueued says "{count} more waiting"
+// in the language of msgs.
+func (msgs Messages) BreakpointQueued(count int) string {
+	return Catalog.Format(msgs.locale, "breakpointQueued", map[string]any{"count": count})
+}
+
+// BreakpointMethod says "Method"
+// in the language the app shows.
+func BreakpointMethod() string { return In(i18n.Locale()).BreakpointMethod() }
+
+// BreakpointMethod says "Method"
+// in the language of msgs.
+func (msgs Messages) BreakpointMethod() string {
+	return Catalog.Format(msgs.locale, "breakpointMethod", nil)
+}
+
+// BreakpointStatus says "Status"
+// in the language the app shows.
+func BreakpointStatus() string { return In(i18n.Locale()).BreakpointStatus() }
+
+// BreakpointStatus says "Status"
+// in the language of msgs.
+func (msgs Messages) BreakpointStatus() string {
+	return Catalog.Format(msgs.locale, "breakpointStatus", nil)
+}
+
+// BreakpointURL says "URL"
+// in the language the app shows.
+func BreakpointURL() string { return In(i18n.Locale()).BreakpointURL() }
+
+// BreakpointURL says "URL"
+// in the language of msgs.
+func (msgs Messages) BreakpointURL() string {
+	return Catalog.Format(msgs.locale, "breakpointURL", nil)
+}
+
+// BreakpointHeaders says "Headers"
+// in the language the app shows.
+func BreakpointHeaders() string { return In(i18n.Locale()).BreakpointHeaders() }
+
+// BreakpointHeaders says "Headers"
+// in the language of msgs.
+func (msgs Messages) BreakpointHeaders() string {
+	return Catalog.Format(msgs.locale, "breakpointHeaders", nil)
+}
+
+// BreakpointBody says "Body"
+// in the language the app shows.
+func BreakpointBody() string { return In(i18n.Locale()).BreakpointBody() }
+
+// BreakpointBody says "Body"
+// in the language of msgs.
+func (msgs Messages) BreakpointBody() string {
+	return Catalog.Format(msgs.locale, "breakpointBody", nil)
+}
+
+// BreakpointContinue says "Continue"
+// in the language the app shows.
+func BreakpointContinue() string { return In(i18n.Locale()).BreakpointContinue() }
+
+// BreakpointContinue says "Continue"
+// in the language of msgs.
+func (msgs Messages) BreakpointContinue() string {
+	return Catalog.Format(msgs.locale, "breakpointContinue", nil)
+}
+
+// BreakpointAbort says "Abort"
+// in the language the app shows.
+func BreakpointAbort() string { return In(i18n.Locale()).BreakpointAbort() }
+
+// BreakpointAbort says "Abort"
+// in the language of msgs.
+func (msgs Messages) BreakpointAbort() string {
+	return Catalog.Format(msgs.locale, "breakpointAbort", nil)
+}
+
+// BreakpointBadStatus says "A status has to be between 100 and 599"
+// in the language the app shows.
+func BreakpointBadStatus() string { return In(i18n.Locale()).BreakpointBadStatus() }
+
+// BreakpointBadStatus says "A status has to be between 100 and 599"
+// in the language of msgs.
+func (msgs Messages) BreakpointBadStatus() string {
+	return Catalog.Format(msgs.locale, "breakpointBadStatus", nil)
+}
+
+// Oauth2Grant says "Grant type"
+// in the language the app shows.
+func Oauth2Grant() string { return In(i18n.Locale()).Oauth2Grant() }
+
+// Oauth2Grant says "Grant type"
+// in the language of msgs.
+func (msgs Messages) Oauth2Grant() string {
+	return Catalog.Format(msgs.locale, "oauth2Grant", nil)
+}
+
+// Oauth2GrantClientCredentials says "Client credentials"
+// in the language the app shows.
+func Oauth2GrantClientCredentials() string { return In(i18n.Locale()).Oauth2GrantClientCredentials() }
+
+// Oauth2GrantClientCredentials says "Client credentials"
+// in the language of msgs.
+func (msgs Messages) Oauth2GrantClientCredentials() string {
+	return Catalog.Format(msgs.locale, "oauth2GrantClientCredentials", nil)
+}
+
+// Oauth2GrantAuthorizationCode says "Authorization code"
+// in the language the app shows.
+func Oauth2GrantAuthorizationCode() string { return In(i18n.Locale()).Oauth2GrantAuthorizationCode() }
+
+// Oauth2GrantAuthorizationCode says "Authorization code"
+// in the language of msgs.
+func (msgs Messages) Oauth2GrantAuthorizationCode() string {
+	return Catalog.Format(msgs.locale, "oauth2GrantAuthorizationCode", nil)
+}
+
+// Oauth2TokenURL says "Token URL"
+// in the language the app shows.
+func Oauth2TokenURL() string { return In(i18n.Locale()).Oauth2TokenURL() }
+
+// Oauth2TokenURL says "Token URL"
+// in the language of msgs.
+func (msgs Messages) Oauth2TokenURL() string {
+	return Catalog.Format(msgs.locale, "oauth2TokenURL", nil)
+}
+
+// Oauth2AuthURL says "Auth URL"
+// in the language the app shows.
+func Oauth2AuthURL() string { return In(i18n.Locale()).Oauth2AuthURL() }
+
+// Oauth2AuthURL says "Auth URL"
+// in the language of msgs.
+func (msgs Messages) Oauth2AuthURL() string {
+	return Catalog.Format(msgs.locale, "oauth2AuthURL", nil)
+}
+
+// Oauth2ClientID says "Client ID"
+// in the language the app shows.
+func Oauth2ClientID() string { return In(i18n.Locale()).Oauth2ClientID() }
+
+// Oauth2ClientID says "Client ID"
+// in the language of msgs.
+func (msgs Messages) Oauth2ClientID() string {
+	return Catalog.Format(msgs.locale, "oauth2ClientID", nil)
+}
+
+// Oauth2ClientSecret says "Client secret"
+// in the language the app shows.
+func Oauth2ClientSecret() string { return In(i18n.Locale()).Oauth2ClientSecret() }
+
+// Oauth2ClientSecret says "Client secret"
+// in the language of msgs.
+func (msgs Messages) Oauth2ClientSecret() string {
+	return Catalog.Format(msgs.locale, "oauth2ClientSecret", nil)
+}
+
+// Oauth2Scope says "Scope"
+// in the language the app shows.
+func Oauth2Scope() string { return In(i18n.Locale()).Oauth2Scope() }
+
+// Oauth2Scope says "Scope"
+// in the language of msgs.
+func (msgs Messages) Oauth2Scope() string {
+	return Catalog.Format(msgs.locale, "oauth2Scope", nil)
+}
+
+// Oauth2GetToken says "Get token"
+// in the language the app shows.
+func Oauth2GetToken() string { return In(i18n.Locale()).Oauth2GetToken() }
+
+// Oauth2GetToken says "Get token"
+// in the language of msgs.
+func (msgs Messages) Oauth2GetToken() string {
+	return Catalog.Format(msgs.locale, "oauth2GetToken", nil)
+}
+
+// Oauth2Cancel says "Cancel"
+// in the language the app shows.
+func Oauth2Cancel() string { return In(i18n.Locale()).Oauth2Cancel() }
+
+// Oauth2Cancel says "Cancel"
+// in the language of msgs.
+func (msgs Messages) Oauth2Cancel() string {
+	return Catalog.Format(msgs.locale, "oauth2Cancel", nil)
+}
+
+// Oauth2Working says "Getting a token…"
+// in the language the app shows.
+func Oauth2Working() string { return In(i18n.Locale()).Oauth2Working() }
+
+// Oauth2Working says "Getting a token…"
+// in the language of msgs.
+func (msgs Messages) Oauth2Working() string {
+	return Catalog.Format(msgs.locale, "oauth2Working", nil)
+}
+
+// Oauth2NeedTokenURL says "Enter a token URL to get an OAuth2 token"
+// in the language the app shows.
+func Oauth2NeedTokenURL() string { return In(i18n.Locale()).Oauth2NeedTokenURL() }
+
+// Oauth2NeedTokenURL says "Enter a token URL to get an OAuth2 token"
+// in the language of msgs.
+func (msgs Messages) Oauth2NeedTokenURL() string {
+	return Catalog.Format(msgs.locale, "oauth2NeedTokenURL", nil)
+}
+
+// Oauth2GotToken says "Token obtained. It will be sent as a Bearer token."
+// in the language the app shows.
+func Oauth2GotToken() string { return In(i18n.Locale()).Oauth2GotToken() }
+
+// Oauth2GotToken says "Token obtained. It will be sent as a Bearer token."
+// in the language of msgs.
+func (msgs Messages) Oauth2GotToken() string {
+	return Catalog.Format(msgs.locale, "oauth2GotToken", nil)
+}
+
+// Oauth2Failed says "Could not get a token: {reason}"
+// in the language the app shows.
+func Oauth2Failed(reason string) string { return In(i18n.Locale()).Oauth2Failed(reason) }
+
+// Oauth2Failed says "Could not get a token: {reason}"
+// in the language of msgs.
+func (msgs Messages) Oauth2Failed(reason string) string {
+	return Catalog.Format(msgs.locale, "oauth2Failed", map[string]any{"reason": reason})
+}
+
+// Oauth2TokenReady says "Token ready. The request will send it as Bearer."
+// in the language the app shows.
+func Oauth2TokenReady() string { return In(i18n.Locale()).Oauth2TokenReady() }
+
+// Oauth2TokenReady says "Token ready. The request will send it as Bearer."
+// in the language of msgs.
+func (msgs Messages) Oauth2TokenReady() string {
+	return Catalog.Format(msgs.locale, "oauth2TokenReady", nil)
+}
+
+// Oauth2Hint says "Client credentials exchanges your client ID and secret directly. Authorization code opens your browser and waits for …"
+// in the language the app shows.
+func Oauth2Hint() string { return In(i18n.Locale()).Oauth2Hint() }
+
+// Oauth2Hint says "Client credentials exchanges your client ID and secret directly. Authorization code opens your browser and waits for …"
+// in the language of msgs.
+func (msgs Messages) Oauth2Hint() string {
+	return Catalog.Format(msgs.locale, "oauth2Hint", nil)
+}
+
+// NoticeOAuth2Cleared says "OAuth2 tokens cleared"
+// in the language the app shows.
+func NoticeOAuth2Cleared() string { return In(i18n.Locale()).NoticeOAuth2Cleared() }
+
+// NoticeOAuth2Cleared says "OAuth2 tokens cleared"
+// in the language of msgs.
+func (msgs Messages) NoticeOAuth2Cleared() string {
+	return Catalog.Format(msgs.locale, "noticeOAuth2Cleared", nil)
+}
+
+// InspectorTabEventsCount says "{count} events"
+// in the language the app shows.
+func InspectorTabEventsCount(count int) string {
+	return In(i18n.Locale()).InspectorTabEventsCount(count)
+}
+
+// InspectorTabEventsCount says "{count} events"
+// in the language of msgs.
+func (msgs Messages) InspectorTabEventsCount(count int) string {
+	return Catalog.Format(msgs.locale, "inspectorTabEventsCount", map[string]any{"count": count})
+}
+
+// InspectorNoEvents says "No events in this stream"
+// in the language the app shows.
+func InspectorNoEvents() string { return In(i18n.Locale()).InspectorNoEvents() }
+
+// InspectorNoEvents says "No events in this stream"
+// in the language of msgs.
+func (msgs Messages) InspectorNoEvents() string {
+	return Catalog.Format(msgs.locale, "inspectorNoEvents", nil)
+}
+
+// InspectorSSEID says "id: {id}"
+// in the language the app shows.
+func InspectorSSEID(id string) string { return In(i18n.Locale()).InspectorSSEID(id) }
+
+// InspectorSSEID says "id: {id}"
+// in the language of msgs.
+func (msgs Messages) InspectorSSEID(id string) string {
+	return Catalog.Format(msgs.locale, "inspectorSSEID", map[string]any{"id": id})
+}
+
+// InspectorSSERetry says "retry: {ms}ms"
+// in the language the app shows.
+func InspectorSSERetry(ms string) string { return In(i18n.Locale()).InspectorSSERetry(ms) }
+
+// InspectorSSERetry says "retry: {ms}ms"
+// in the language of msgs.
+func (msgs Messages) InspectorSSERetry(ms string) string {
+	return Catalog.Format(msgs.locale, "inspectorSSERetry", map[string]any{"ms": ms})
+}
+
+// InspectorSSEComment says "comment: {text}"
+// in the language the app shows.
+func InspectorSSEComment(text string) string { return In(i18n.Locale()).InspectorSSEComment(text) }
+
+// InspectorSSEComment says "comment: {text}"
+// in the language of msgs.
+func (msgs Messages) InspectorSSEComment(text string) string {
+	return Catalog.Format(msgs.locale, "inspectorSSEComment", map[string]any{"text": text})
+}
+
+// InspectorWebSocketTab says "WebSocket"
+// in the language the app shows.
+func InspectorWebSocketTab() string { return In(i18n.Locale()).InspectorWebSocketTab() }
+
+// InspectorWebSocketTab says "WebSocket"
+// in the language of msgs.
+func (msgs Messages) InspectorWebSocketTab() string {
+	return Catalog.Format(msgs.locale, "inspectorWebSocketTab", nil)
+}
+
+// InspectorWSSent says "Sent"
+// in the language the app shows.
+func InspectorWSSent() string { return In(i18n.Locale()).InspectorWSSent() }
+
+// InspectorWSSent says "Sent"
+// in the language of msgs.
+func (msgs Messages) InspectorWSSent() string {
+	return Catalog.Format(msgs.locale, "inspectorWSSent", nil)
+}
+
+// InspectorWSReceived says "Received"
+// in the language the app shows.
+func InspectorWSReceived() string { return In(i18n.Locale()).InspectorWSReceived() }
+
+// InspectorWSReceived says "Received"
+// in the language of msgs.
+func (msgs Messages) InspectorWSReceived() string {
+	return Catalog.Format(msgs.locale, "inspectorWSReceived", nil)
+}
+
+// InspectorWSText says "Text"
+// in the language the app shows.
+func InspectorWSText() string { return In(i18n.Locale()).InspectorWSText() }
+
+// InspectorWSText says "Text"
+// in the language of msgs.
+func (msgs Messages) InspectorWSText() string {
+	return Catalog.Format(msgs.locale, "inspectorWSText", nil)
+}
+
+// InspectorWSBinary says "Binary"
+// in the language the app shows.
+func InspectorWSBinary() string { return In(i18n.Locale()).InspectorWSBinary() }
+
+// InspectorWSBinary says "Binary"
+// in the language of msgs.
+func (msgs Messages) InspectorWSBinary() string {
+	return Catalog.Format(msgs.locale, "inspectorWSBinary", nil)
+}
+
+// InspectorWSPing says "Ping"
+// in the language the app shows.
+func InspectorWSPing() string { return In(i18n.Locale()).InspectorWSPing() }
+
+// InspectorWSPing says "Ping"
+// in the language of msgs.
+func (msgs Messages) InspectorWSPing() string {
+	return Catalog.Format(msgs.locale, "inspectorWSPing", nil)
+}
+
+// InspectorWSPong says "Pong"
+// in the language the app shows.
+func InspectorWSPong() string { return In(i18n.Locale()).InspectorWSPong() }
+
+// InspectorWSPong says "Pong"
+// in the language of msgs.
+func (msgs Messages) InspectorWSPong() string {
+	return Catalog.Format(msgs.locale, "inspectorWSPong", nil)
+}
+
+// InspectorWSClose says "Close"
+// in the language the app shows.
+func InspectorWSClose() string { return In(i18n.Locale()).InspectorWSClose() }
+
+// InspectorWSClose says "Close"
+// in the language of msgs.
+func (msgs Messages) InspectorWSClose() string {
+	return Catalog.Format(msgs.locale, "inspectorWSClose", nil)
+}
+
+// InspectorWSNoMessages says "No frames were seen on this connection"
+// in the language the app shows.
+func InspectorWSNoMessages() string { return In(i18n.Locale()).InspectorWSNoMessages() }
+
+// InspectorWSNoMessages says "No frames were seen on this connection"
+// in the language of msgs.
+func (msgs Messages) InspectorWSNoMessages() string {
+	return Catalog.Format(msgs.locale, "inspectorWSNoMessages", nil)
+}
+
+// InspectorWSMessagesCount says "{count} frames"
+// in the language the app shows.
+func InspectorWSMessagesCount(count int) string {
+	return In(i18n.Locale()).InspectorWSMessagesCount(count)
+}
+
+// InspectorWSMessagesCount says "{count} frames"
+// in the language of msgs.
+func (msgs Messages) InspectorWSMessagesCount(count int) string {
+	return Catalog.Format(msgs.locale, "inspectorWSMessagesCount", map[string]any{"count": count})
+}
+
+// InspectorTabMessagesCount says "{count} messages"
+// in the language the app shows.
+func InspectorTabMessagesCount(count int) string {
+	return In(i18n.Locale()).InspectorTabMessagesCount(count)
+}
+
+// InspectorTabMessagesCount says "{count} messages"
+// in the language of msgs.
+func (msgs Messages) InspectorTabMessagesCount(count int) string {
+	return Catalog.Format(msgs.locale, "inspectorTabMessagesCount", map[string]any{"count": count})
+}
+
+// InspectorGRPCNoMessages says "No gRPC messages in this body"
+// in the language the app shows.
+func InspectorGRPCNoMessages() string { return In(i18n.Locale()).InspectorGRPCNoMessages() }
+
+// InspectorGRPCNoMessages says "No gRPC messages in this body"
+// in the language of msgs.
+func (msgs Messages) InspectorGRPCNoMessages() string {
+	return Catalog.Format(msgs.locale, "inspectorGRPCNoMessages", nil)
+}
+
+// InspectorGRPCField says "{number}:"
+// in the language the app shows.
+func InspectorGRPCField(number int) string { return In(i18n.Locale()).InspectorGRPCField(number) }
+
+// InspectorGRPCField says "{number}:"
+// in the language of msgs.
+func (msgs Messages) InspectorGRPCField(number int) string {
+	return Catalog.Format(msgs.locale, "inspectorGRPCField", map[string]any{"number": number})
+}
+
+// ComposerTabTests says "Tests"
+// in the language the app shows.
+func ComposerTabTests() string { return In(i18n.Locale()).ComposerTabTests() }
+
+// ComposerTabTests says "Tests"
+// in the language of msgs.
+func (msgs Messages) ComposerTabTests() string {
+	return Catalog.Format(msgs.locale, "composerTabTests", nil)
+}
+
+// TestHint says "One check per line. Blank lines and # comments are ignored. Targets: status, body, header <name>. Operators: equals, …"
+// in the language the app shows.
+func TestHint() string { return In(i18n.Locale()).TestHint() }
+
+// TestHint says "One check per line. Blank lines and # comments are ignored. Targets: status, body, header <name>. Operators: equals, …"
+// in the language of msgs.
+func (msgs Messages) TestHint() string {
+	return Catalog.Format(msgs.locale, "testHint", nil)
+}
+
+// TestRun says "Run tests"
+// in the language the app shows.
+func TestRun() string { return In(i18n.Locale()).TestRun() }
+
+// TestRun says "Run tests"
+// in the language of msgs.
+func (msgs Messages) TestRun() string {
+	return Catalog.Format(msgs.locale, "testRun", nil)
+}
+
+// TestRunning says "Running…"
+// in the language the app shows.
+func TestRunning() string { return In(i18n.Locale()).TestRunning() }
+
+// TestRunning says "Running…"
+// in the language of msgs.
+func (msgs Messages) TestRunning() string {
+	return Catalog.Format(msgs.locale, "testRunning", nil)
+}
+
+// TestEmpty says "No checks yet. Add a line like: status equals 200"
+// in the language the app shows.
+func TestEmpty() string { return In(i18n.Locale()).TestEmpty() }
+
+// TestEmpty says "No checks yet. Add a line like: status equals 200"
+// in the language of msgs.
+func (msgs Messages) TestEmpty() string {
+	return Catalog.Format(msgs.locale, "testEmpty", nil)
+}

@@ -1,8 +1,11 @@
 package main
 
 import (
+	"strings"
+
 	"github.com/egoist/mygo/ui"
 
+	"github.com/CarlOpenLab/omniflow/internal/httpx"
 	"github.com/CarlOpenLab/omniflow/internal/uitokens"
 	"github.com/CarlOpenLab/omniflow/locales"
 )
@@ -35,6 +38,7 @@ func (a *app) view(c *ui.Context) {
 		a.caDialog(c, pal)
 		a.envDialog(c, pal)
 		a.ruleDialog(c, pal)
+		a.breakpointDialog(c, pal)
 		a.deviceSetupDialog(c, pal)
 	})
 	a.windowControls(c)
@@ -225,9 +229,18 @@ func (a *app) requestMenu(c *ui.Context, pal *uitokens.Palette) {
 	saved := a.savedSel
 	var act func()
 	iconButton(c, pal, iconMore, locales.CommonMore(), 28).Menu(func(m *ui.Menu) {
-		if m.Item(locales.CommonCopyCurl()).Shortcut(ui.Cmd|ui.Shift, ui.KeyC).Chosen() {
-			act = func() { a.copyCurl(c) }
-		}
+		m.Submenu(locales.ComposerCopyAs(), func(sub *ui.Menu) {
+			for _, lang := range httpx.SnippetLanguages() {
+				lang := lang
+				item := sub.Item(lang.Name)
+				if lang.ID == "curl" {
+					item = item.Shortcut(ui.Cmd|ui.Shift, ui.KeyC)
+				}
+				if item.Disabled(strings.TrimSpace(a.req.URL) == "").Chosen() {
+					act = func() { a.copySnippet(lang) }
+				}
+			}
+		})
 		if m.Item(locales.CommonCopyURL()).Disabled(a.req.URL == "").Chosen() {
 			act = func() { a.copyText(c, locales.CommonURLCopied(), a.req.URL) }
 		}

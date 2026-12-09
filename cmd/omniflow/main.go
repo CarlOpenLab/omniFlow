@@ -7,6 +7,7 @@ package main
 
 import (
 	"log"
+	"os"
 
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/plugins/updater"
@@ -18,6 +19,12 @@ func main() {
 	// The name decides the user-data directory, where the collection, the
 	// history and the capture certificate live.
 	mygo.App.SetName("OmniFlow")
+
+	// Command-line subcommands run without the GUI. They share the same
+	// store and HTTP client as the window, but never open one.
+	if runCLI(os.Args[1:]) {
+		return
+	}
 
 	// Auto-update: the app checks its own release feed and offers new
 	// versions with their release notes. The native plugin draws that window
@@ -34,6 +41,7 @@ func main() {
 		a.win = mygo.NewWindow(a.windowOptions(ui.View(a.view)))
 		a.win.OnClosed(func() {
 			a.persistOnClose()
+			a.stopControl()
 			a.stopSetupServer()
 			a.restoreSystemProxy()
 			if a.prx != nil {
@@ -41,6 +49,7 @@ func main() {
 			}
 			mygo.App.Quit()
 		})
+		a.startControl()
 		a.installMenu()
 		// The app's own menu labels are built here, not by MyGo, so they
 		// are made again in the new language when the app shows another.
