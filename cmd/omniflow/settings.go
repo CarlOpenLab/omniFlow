@@ -270,6 +270,7 @@ func (a *app) settingsAppearancePage(c *ui.Context, pal *uitokens.Palette) {
 
 func (a *app) settingsCapturePage(c *ui.Context, pal *uitokens.Palette) {
 	before := a.prefs
+	autoProxyBefore := a.autoProxy
 	settingsGroup(c, pal, func() {
 		ui.Form(c, func() {
 			ui.Field(c, locales.SettingsProxyPort(), func() {
@@ -321,36 +322,34 @@ func (a *app) settingsCapturePage(c *ui.Context, pal *uitokens.Palette) {
 				&a.prefs.StopAtRedirects, "switch:redirects")
 			a.settingsSwitchField(c, pal, locales.SettingsSkipTLS(),
 				&a.prefs.SkipTLSVerify, "switch:tls")
-			a.settingsSwitchField(c, pal, locales.SettingsAutostart(),
-				&a.prefs.ProxyAutostart, "switch:autostart")
 			a.settingsSwitchField(c, pal, locales.SettingsDecrypt(), &a.mitm, "switch:decrypt")
+			ui.Field(c, locales.SettingsSystemProxy(), func() {
+				ui.Row(c).Gap(8).Children(func() {
+					ui.Spacer(c)
+					ui.Switch(c.Key("switch:system-proxy"), &a.autoProxy)
+				})
+				ui.Text(c, locales.SettingsSystemProxyHint()).FontSize(10).
+					TextColor(pal.TextFaint)
+			})
 			lan := a.lanAccess
 			a.settingsSwitchField(c, pal, locales.SettingsLANAccess(), &lan,
 				fmt.Sprintf("switch:lan:%t", a.lanAccess))
 			if lan != a.lanAccess {
 				a.setLANAccess(lan)
 			}
-			if a.sysProxySupported {
-				sp := a.sysProxyOn
-				a.settingsSwitchField(c, pal, locales.SettingsSystemProxy(), &sp,
-					fmt.Sprintf("switch:sysproxy:%t", a.sysProxyOn))
-				if sp != a.sysProxyOn {
-					a.setSystemProxy(sp)
-				}
-			}
 		})
 	})
-	settingsNote(c, pal, locales.SettingsLANAccessNote())
-	if a.sysProxySupported {
-		settingsNote(c, pal, locales.SettingsSystemProxyHint(a.proxyPort))
-	} else {
-		settingsNote(c, pal, locales.SettingsSystemProxyUnsupported())
+	if a.autoProxy != autoProxyBefore {
+		a.setAutoProxy(a.autoProxy)
 	}
+	settingsNote(c, pal, locales.SettingsLANAccessNote())
 	if a.mitm != a.prefs.DecryptHTTPS {
 		a.prefs.DecryptHTTPS = a.mitm
 		if a.prx != nil {
 			a.prx.SetMITM(a.mitm)
 		}
+		// The system HTTPS proxy follows decryption: off, HTTPS goes direct.
+		a.syncSystemProxy()
 	}
 	if a.prefs != before {
 		a.savePrefs()
@@ -619,7 +618,7 @@ func (a *app) caDialog(c *ui.Context, pal *uitokens.Palette) {
 		trustRow := ui.Row(c).Height(24).Gap(8)
 		trustRow.Children(func() {
 			col, text := pal.TextFaint, locales.CaTrustUnknown()
-			if !trustSupported() {
+			if !trustCheckSupported() {
 				col, text = pal.TextFaint, locales.CaTrustUnavailable()
 			} else {
 				switch a.caTrust {
@@ -642,7 +641,7 @@ func (a *app) caDialog(c *ui.Context, pal *uitokens.Palette) {
 					a.trustCA()
 				}
 			}
-			if trustSupported() && a.caTrust != trustChecking {
+			if trustCheckSupported() && a.caTrust != trustChecking {
 				if ui.Button(c.Key("ca-recheck"), locales.CaCheckAgain()).Clicked() {
 					a.checkTrust()
 				}

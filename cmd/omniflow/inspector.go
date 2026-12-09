@@ -393,42 +393,47 @@ func (a *app) captureEmpty(c *ui.Context, pal *uitokens.Palette) {
 	})
 }
 
+// flowDetailPane is the chosen exchange on the left and the mock rules the
+// capture made on the right: a response and the replacement that answers for
+// it, side by side.
 func (a *app) flowDetailPane(c *ui.Context, pal *uitokens.Palette) {
-	f := a.selectedFlow()
-	if f == nil {
-		ui.Box(c).Fill().Children(func() {
-			emptyState(c, pal, iconGlobe, locales.InspectorSelectFlow(), locales.InspectorSelectFlowHint())
+	ui.Row(c).Fill().MinHeight(0).AlignItems(ui.Stretch).Children(func() {
+		ui.Column(c).Grow(1).MinWidth(0).MinHeight(0).Children(func() {
+			f := a.selectedFlow()
+			if f == nil {
+				ui.Box(c).Fill().Children(func() {
+					emptyState(c, pal, iconGlobe, locales.InspectorSelectFlow(), locales.InspectorSelectFlowHint())
+				})
+				return
+			}
+			tabs := []string{locales.InspectorTabRequest(), locales.InspectorTabResponse()}
+			// A WebSocket upgrade gets its own tab: the frames in both directions.
+			wsTab := -1
+			if f.WS {
+				wsTab = len(tabs)
+				tabs = append(tabs, locales.InspectorWebSocketTab())
+			}
+			diffTab := -1
+			if a.compareID != 0 && a.compareID != f.ID {
+				diffTab = len(tabs)
+				tabs = append(tabs, locales.InspectorDiffTab())
+			}
+			if a.detailTab >= len(tabs) {
+				a.detailTab = 1
+			}
+			a.flowDetailHeader(c, pal, f)
+			lineTabs(c, pal, &a.detailTab, tabs)
+			if diffTab >= 0 && a.detailTab == diffTab {
+				a.diffPane(c, pal, f)
+				return
+			}
+			if wsTab >= 0 && a.detailTab == wsTab {
+				a.wsMessagePane(c, pal, f)
+				return
+			}
+			a.flowDetailBody(c, pal, f)
 		})
-		return
-	}
-	tabs := []string{locales.InspectorTabRequest(), locales.InspectorTabResponse()}
-	// A WebSocket upgrade gets its own tab: the frames in both directions.
-	wsTab := -1
-	if f.WS {
-		wsTab = len(tabs)
-		tabs = append(tabs, locales.InspectorWebSocketTab())
-	}
-	diffTab := -1
-	if a.compareID != 0 && a.compareID != f.ID {
-		diffTab = len(tabs)
-		tabs = append(tabs, locales.InspectorDiffTab())
-	}
-	if a.detailTab >= len(tabs) {
-		a.detailTab = 1
-	}
-	col := ui.Column(c).Fill().MinHeight(0)
-	col.Children(func() {
-		a.flowDetailHeader(c, pal, f)
-		lineTabs(c, pal, &a.detailTab, tabs)
-		if diffTab >= 0 && a.detailTab == diffTab {
-			a.diffPane(c, pal, f)
-			return
-		}
-		if wsTab >= 0 && a.detailTab == wsTab {
-			a.wsMessagePane(c, pal, f)
-			return
-		}
-		a.flowDetailBody(c, pal, f)
+		a.mockRulesPanel(c, pal)
 	})
 }
 

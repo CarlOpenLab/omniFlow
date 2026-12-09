@@ -519,8 +519,9 @@
   "settingsTimeoutLabel": "Timeout in seconds",
   "settingsStopRedirects": "Stop at redirects",
   "settingsSkipTLS": "Skip certificate verification",
-  "settingsAutostart": "Start the proxy when OmniFlow opens",
   "settingsDecrypt": "Decrypt HTTPS with the Root CA",
+  "settingsSystemProxy": "Set the system proxy automatically",
+  "settingsSystemProxyHint": "Browsers and apps that follow the system proxy are captured. Firefox uses its own proxy settings.",
   "settingsManage": "Manage…",
   "settingsData": "Data",
   "settingsKeepHistory": "Keep request history",
@@ -807,6 +808,16 @@
     }
   },
   "noticeProxyStopped": "Proxy stopped",
+  "noticeSystemProxyFailed": "Could not set the system proxy: {error}",
+  "@noticeSystemProxyFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "the backup could not be read"
+      }
+    }
+  },
+  "noticeSystemProxyCorrupt": "The system proxy backup is damaged. Check the proxy settings in System Settings.",
   "noticeSessionCleared": "Session cleared",
   "noticeNoTraffic": "There is no traffic to export",
   "noticeHARPrepareFailed": "The capture could not be prepared: {error}",
@@ -912,6 +923,24 @@
   "settingsMockReveal": "Show the mock file",
   "settingsMockDelete": "Delete this mock",
   "settingsMocksFolder": "Show Mocks Folder",
+  "mockEditTitle": "Edit Mock Response",
+  "mockEditStatus": "Status",
+  "mockEditContentType": "Content Type",
+  "mockEditBody": "Response Body",
+  "mockEditStatusLabel": "Mock status",
+  "mockEditContentTypeLabel": "Mock content type",
+  "mockEditBodyLabel": "Mock response body",
+  "mockEditInvalidStatus": "Status must be a number from 100 to 599.",
+  "mockEditBinary": "This response is binary. Show the file to edit it.",
+  "mockEditTooLarge": "This response is too large to edit here.",
+  "mockEditReadFailed": "The mock file could not be read: {error}",
+  "@mockEditReadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "noticeFlowSaved": "Saved “{name}” to the collection",
   "@noticeFlowSaved": {
     "placeholders": {
@@ -1092,33 +1121,6 @@
   },
   "noticeCAUntrustFailed": "The certificate's trust could not be removed: {error}",
   "@noticeCAUntrustFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsSystemProxy": "System proxy",
-  "settingsSystemProxyHint": "Points this system's HTTP proxy at 127.0.0.1:{port}. OmniFlow restores it when the switch is turned off or the app quits.",
-  "@settingsSystemProxyHint": {
-    "placeholders": {
-      "port": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsSystemProxyUnsupported": "The system proxy switch is available on Windows. Set the proxy in the system's network settings here.",
-  "noticeSystemProxyOn": "System proxy on · 127.0.0.1:{port}",
-  "@noticeSystemProxyOn": {
-    "placeholders": {
-      "port": {
-        "type": "String"
-      }
-    }
-  },
-  "noticeSystemProxyOff": "System proxy restored",
-  "noticeSystemProxyFailed": "The system proxy could not be changed: {error}",
-  "@noticeSystemProxyFailed": {
     "placeholders": {
       "error": {
         "type": "String"

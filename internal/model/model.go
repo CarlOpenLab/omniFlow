@@ -273,16 +273,26 @@ type HistoryEntry struct {
 // MockRule answers a matching request from a file instead of the network.
 // Path is the URL's path only, so a mock keeps working while the query
 // changes. Status and ContentType are the captured response's.
+// Header is one header line a mocked response keeps from the capture.
+type Header struct {
+	Key   string `json:"key"`
+	Value string `json:"value"`
+}
+
 type MockRule struct {
-	ID          string    `json:"id"`
-	Enabled     bool      `json:"enabled"`
-	Name        string    `json:"name"`
-	Method      string    `json:"method"`
-	Host        string    `json:"host"`
-	Path        string    `json:"path"`
-	Status      int       `json:"status"`
-	ContentType string    `json:"contentType,omitempty"`
-	File        string    `json:"file"`
+	ID          string `json:"id"`
+	Enabled     bool   `json:"enabled"`
+	Name        string `json:"name"`
+	Method      string `json:"method"`
+	Host        string `json:"host"`
+	Path        string `json:"path"`
+	Status      int    `json:"status"`
+	ContentType string `json:"contentType,omitempty"`
+	File        string `json:"file"`
+	// RespHeaders are the response headers the captured flow had, replayed
+	// with the file: browsers need the server's CORS headers even when the
+	// body comes from disk.
+	RespHeaders []Header  `json:"respHeaders,omitempty"`
 	CreatedAt   time.Time `json:"createdAt"`
 }
 
@@ -377,11 +387,14 @@ type Prefs struct {
 	ProxyPort string `json:"proxyPort"` // loopback port
 	// Language is the language the app shows: "", "en" or "zh-Hans";
 	// "" follows the system's preferred languages.
-	Language       string `json:"language,omitempty"`
-	ProxyAutostart bool   `json:"proxyAutostart"`
-	DecryptHTTPS   bool   `json:"decryptHTTPS"`
-	FollowFlows    bool   `json:"followFlows"`
-	KeepHistory    bool   `json:"keepHistory"`
+	Language string `json:"language,omitempty"`
+	// DisableAutoProxy turns off OmniFlow setting the machine's system proxy
+	// while capture runs. The zero value means the proxy is managed, so a
+	// file written before this setting existed behaves as the default.
+	DisableAutoProxy bool `json:"disableAutoProxy,omitempty"`
+	DecryptHTTPS     bool `json:"decryptHTTPS"`
+	FollowFlows      bool `json:"followFlows"`
+	KeepHistory      bool `json:"keepHistory"`
 	// LANAccess lets a device on the local network use the proxy, and starts
 	// the setup page that installs its certificate.
 	LANAccess bool `json:"lanAccess,omitempty"`
@@ -424,12 +437,11 @@ func (p Prefs) Timeout() time.Duration {
 // proxy on 9090 with HTTPS decryption ready to start.
 func DefaultPrefs() Prefs {
 	return Prefs{
-		Theme:          "",
-		ProxyPort:      "9090",
-		ProxyAutostart: true,
-		DecryptHTTPS:   true,
-		FollowFlows:    true,
-		KeepHistory:    true,
+		Theme:        "",
+		ProxyPort:    "9090",
+		DecryptHTTPS: true,
+		FollowFlows:  true,
+		KeepHistory:  true,
 	}
 }
 

@@ -4,6 +4,21 @@ Notable changes per release. The release workflow lifts the section matching the
 pushed tag straight into the GitHub release notes, so keep the headings exactly
 `## <version>`.
 
+## 0.2.2
+
+**Mock responses are edited beside the capture, and capture waits for you to start it.** The Inspector now lists its mock rules in a panel beside the captured exchange; clicking a rule edits its status, content type and response body in the same window, and Mock This Response opens that editor at once. A mocked response replays the headers it was captured with, so CORS and the server's other response headers survive the replaced body. Opening OmniFlow no longer starts capture: the Inspector opens paused and the proxy starts only when you press Start Capture; the old "start the proxy when OmniFlow opens" setting is gone.
+— Mock 响应可以直接在抓包旁边编辑，抓包也改为由你手动启动：Inspector 右侧新增「Mock 规则」列表，点击规则即可在同一窗口编辑状态码、Content-Type 与响应体，右键「Mock 此响应」会直接打开这个编辑器。Mock 响应会回放抓取时保存的响应头，替换正文后 CORS 等服务器约定仍然保留。打开 OmniFlow 不再自动开始抓包：Inspector 以暂停状态打开，只有点击「开始抓包」才会启动代理；原「打开 OmniFlow 时启动代理」设置已移除。
+
+## 0.2.1
+
+**Windows HTTPS capture works, and the proxy always gives the machine back.** The Windows trust check now asks the certificate store the way it expects, so installing the Root CA makes HTTPS capture start at once and removing its trust stops it at once, on every platform. Restoring the previous proxy now tries every network service and value even when one fails, each system command has its own five-second limit, and a failed takeover is rolled back with a fresh deadline instead of the one that just expired. On Linux the certificate dialog shows the live trust state and Check Again again. This release also carries the work that reached main after 0.2.0: Map Remote and header rules, response mocking, Slow 3G/Fast 3G/4G throttling, saving a captured exchange to the collection, body search in the traffic filter, a device setup page that installs the Root CA on a phone, one-click CA trust on Windows and macOS, LAN access, and window controls drawn on Windows and Linux.
+— Windows 的 HTTPS 抓包恢复可用，系统代理也总能还给机器：Windows 的证书信任查询现在按 CryptoAPI 要求的方式传参，安装根证书后 HTTPS 抓包立即开始，移除信任后立即停止，所有平台一致。还原原有代理时会逐条尝试每个网络服务与设置值，单条失败不再中断其余；每条系统命令有独立的 5 秒上限，接管失败后的回滚使用新的超时，而不是刚过期的那个。Linux 的证书对话框恢复了实时信任状态与「重新检查」。本版同时包含 0.2.0 之后进入 main 的工作：Map Remote 与请求头规则、响应 Mock、慢速 3G/快速 3G/4G 限速、把抓到的交换存入集合、流量过滤器的正文搜索、给手机安装根证书的设备接入页、Windows 与 macOS 的一键信任根证书、局域网访问，以及 Windows 与 Linux 上自绘的窗口控件。
+
+## 0.2.0
+
+**Capture takes the machine's system proxy by itself.** Starting the proxy now points the system's HTTP and HTTPS proxies at OmniFlow on macOS, Windows and GNOME, so browsers and apps that follow the system proxy are captured without configuring anything. The settings in force before capture are saved to a backup file and restored when capture stops, when the app quits, and after a crash on the next launch; a second launch hands over to the running instance rather than touching the proxy. HTTPS is only routed through the proxy once the Root CA is known to be trusted — otherwise capture stays on HTTP, and the app checks again when you install it. Settings → Capture has a switch to turn this off, and says that Firefox keeps its own proxy settings.
+— 抓包会自动接管系统代理：启动代理时，macOS、Windows 与 GNOME 的系统 HTTP/HTTPS 代理会指向 OmniFlow，跟随系统代理的浏览器和应用无需任何配置就会被抓取。抓包前的代理设置会存入备份文件，在停止抓包、退出应用以及崩溃后下次启动时还原；再次启动应用会交给已在运行的实例，不会改动代理。只有在确认根证书已被信任后才代理 HTTPS，否则只抓 HTTP；安装证书后应用会重新检查。设置 → 抓包页新增开关可关闭自动接管，并提示 Firefox 使用自己的代理设置。
+
 ## 0.1.2
 
 **Settings is a window of pages, and OmniFlow can update itself.** Settings is now a 760×560 dialog with Appearance, Capture, Data, Updates and About down the left and the chosen page on a card of its own at the right, each page scrolling separately instead of every section stacked in one column. The new Updates page shows the version and the last check, switches automatic checks and automatic downloads, and offers **Check for Updates…**; a development build or a package-managed install says why it cannot update itself. Releases now carry signed update archives, so an installed app can move to this version and later ones in place.

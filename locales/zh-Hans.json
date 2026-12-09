@@ -245,8 +245,9 @@
   "settingsTimeoutLabel": "超时秒数",
   "settingsStopRedirects": "在重定向处停止",
   "settingsSkipTLS": "跳过证书校验",
-  "settingsAutostart": "打开 OmniFlow 时启动代理",
   "settingsDecrypt": "使用根证书解密 HTTPS",
+  "settingsSystemProxy": "自动配置系统代理",
+  "settingsSystemProxyHint": "跟随系统代理的浏览器和应用会自动被抓取；Firefox 使用自己的代理设置。",
   "settingsManage": "管理…",
   "settingsData": "数据",
   "settingsKeepHistory": "保留请求历史",
@@ -533,6 +534,16 @@
     }
   },
   "noticeProxyStopped": "代理已停止",
+  "noticeSystemProxyFailed": "无法设置系统代理：{error}",
+  "@noticeSystemProxyFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "the backup could not be read"
+      }
+    }
+  },
+  "noticeSystemProxyCorrupt": "系统代理的备份已损坏。请检查系统设置里的代理配置。",
   "noticeSessionCleared": "已清空抓包会话",
   "noticeNoTraffic": "没有可导出的流量",
   "noticeHARPrepareFailed": "无法准备抓包导出：{error}",
@@ -626,6 +637,17 @@
   "settingsMockReveal": "显示 Mock 文件",
   "settingsMockDelete": "删除此 Mock",
   "settingsMocksFolder": "打开 Mock 文件夹",
+  "mockEditTitle": "编辑 Mock 响应",
+  "mockEditStatus": "状态",
+  "mockEditContentType": "内容类型",
+  "mockEditBody": "响应体",
+  "mockEditStatusLabel": "Mock 状态",
+  "mockEditContentTypeLabel": "Mock 内容类型",
+  "mockEditBodyLabel": "Mock 响应体",
+  "mockEditInvalidStatus": "状态码必须是 100 到 599 之间的数字。",
+  "mockEditBinary": "该响应的正文是二进制，请打开文件编辑。",
+  "mockEditTooLarge": "该响应的正文太大，无法在这里编辑。",
+  "mockEditReadFailed": "无法读取 Mock 文件：{error}",
   "noticeFlowSaved": "已将“{name}”保存到集合",
   "noticeMockCreated": "已用本地文件 Mock“{name}”",
   "noticeMockUpdated": "已更新“{name}”的 Mock",
@@ -700,12 +722,6 @@
   "noticeCAUntrusted": "已移除根证书信任",
   "noticeCATrustFailed": "无法信任证书：{error}",
   "noticeCAUntrustFailed": "无法移除证书信任：{error}",
-  "settingsSystemProxy": "系统代理",
-  "settingsSystemProxyHint": "把本系统的 HTTP 代理指向 127.0.0.1:{port}。关闭开关或退出应用时，OmniFlow 会恢复原来的设置。",
-  "settingsSystemProxyUnsupported": "系统代理开关目前支持 Windows。其他平台请在系统的网络设置中配置代理。",
-  "noticeSystemProxyOn": "系统代理已开启 · 127.0.0.1:{port}",
-  "noticeSystemProxyOff": "系统代理已恢复",
-  "noticeSystemProxyFailed": "无法修改系统代理：{error}",
   "sidebarMyCollection": "我的集合",
   "sidebarNewCollection": "新建集合",
   "sidebarNewFolder": "新建文件夹",

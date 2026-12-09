@@ -6,6 +6,7 @@ import (
 	"image/color"
 	"image/png"
 	"os"
+	"path/filepath"
 	"testing"
 	"time"
 
@@ -112,6 +113,26 @@ func TestSnapshots(t *testing.T) {
 	tester.SetDark(true)
 	saveSnapshot(t, tester, out+"/omniflow-inspector-dark.png")
 	tester.SetDark(false)
+
+	// The Inspector's mock rules panel, and the dialog that edits a mock's
+	// response where it lives.
+	mockFile := filepath.Join(t.TempDir(), "users.json")
+	if err := os.WriteFile(mockFile, []byte("{\n  \"users\": []\n}"), 0o644); err != nil {
+		t.Fatalf("write mock file: %v", err)
+	}
+	a.mocks = []model.MockRule{{
+		ID: "mock_demo", Enabled: true, Name: "GET api.github.com/repos/egoist/mygo",
+		Method: "GET", Host: "api.github.com", Path: "/repos/egoist/mygo",
+		Status: 200, ContentType: "application/json", File: mockFile,
+		CreatedAt: time.Now(),
+	}}
+	tester.Frame()
+	saveSnapshot(t, tester, out+"/omniflow-inspector-mocks.png")
+	a.openMockEditor(a.mocks[0])
+	tester.Frame()
+	saveSnapshot(t, tester, out+"/omniflow-mock-editor.png")
+	a.mockOpen, a.mockEditID, a.mockBody = false, "", nil
+	a.mocks = nil
 
 	a.mode = modeComposer
 	a.settingsOpen = true
@@ -274,6 +295,20 @@ func TestSnapshots(t *testing.T) {
 	tester.Frame()
 	saveSnapshot(t, tester, out+"/omniflow-inspector-zh.png")
 
+	a.mocks = []model.MockRule{{
+		ID: "mock_demo", Enabled: true, Name: "GET api.github.com/repos/egoist/mygo",
+		Method: "GET", Host: "api.github.com", Path: "/repos/egoist/mygo",
+		Status: 200, ContentType: "application/json", File: mockFile,
+		CreatedAt: time.Now(),
+	}}
+	tester.Frame()
+	saveSnapshot(t, tester, out+"/omniflow-inspector-mocks-zh.png")
+	a.openMockEditor(a.mocks[0])
+	tester.Frame()
+	saveSnapshot(t, tester, out+"/omniflow-mock-editor-zh.png")
+	a.mockOpen, a.mockEditID, a.mockBody = false, "", nil
+	a.mocks = nil
+
 	a.settingsOpen = true
 	tester.Frame()
 	saveSnapshot(t, tester, out+"/omniflow-settings-zh.png")
@@ -293,6 +328,31 @@ func TestSnapshots(t *testing.T) {
 	tester.Frame()
 	saveSnapshot(t, tester, out+"/omniflow-environments-zh.png")
 	a.envOpen = false
+}
+
+// TestSnapshotLaunchState renders what the window shows when it opens: capture
+// paused, and a Capture settings page that no longer offers to start the
+// proxy with the app. Run with OMNIFLOW_SNAPSHOT=1 to write the pictures.
+func TestSnapshotLaunchState(t *testing.T) {
+	if os.Getenv("OMNIFLOW_SNAPSHOT") == "" {
+		t.Skip("set OMNIFLOW_SNAPSHOT=1 to write snapshots")
+	}
+	out := os.Getenv("OMNIFLOW_SNAPSHOT_DIR")
+	if out == "" {
+		out = "/tmp"
+	}
+	a := newTestApp(t)
+	a.mode = modeInspector
+	tester := ui.NewTester(a.view, 1280, 820)
+	tester.SetTitleBar(ui.TitleBar{Height: 52, Left: 78})
+	tester.SetVibrancy(false)
+	tester.Frame()
+	saveSnapshot(t, tester, out+"/omniflow-launch-paused.png")
+
+	a.settingsOpen = true
+	tester.Frame()
+	clickSettingsPage(t, tester, settingsPaneCapture)
+	saveSnapshot(t, tester, out+"/omniflow-settings-capture.png")
 }
 
 // TestStressLayers renders the window over a magenta ground with the card at

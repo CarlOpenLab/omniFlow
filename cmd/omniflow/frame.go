@@ -115,7 +115,7 @@ func (a *app) windowButtons(c *ui.Context, pal *uitokens.Palette, frame windowFr
 			}
 		})
 
-		windowButton(c, pal, "window-close", iconX,
+		windowButton(c, pal, "window-close", iconWindowClose,
 			locales.WindowClose(), true, false, frame.Close)
 	})
 }

@@ -2525,16 +2525,6 @@ func (msgs Messages) SettingsSkipTLS() string {
 	return Catalog.Format(msgs.locale, "settingsSkipTLS", nil)
 }
 
-// SettingsAutostart says "Start the proxy when OmniFlow opens"
-// in the language the app shows.
-func SettingsAutostart() string { return In(i18n.Locale()).SettingsAutostart() }
-
-// SettingsAutostart says "Start the proxy when OmniFlow opens"
-// in the language of msgs.
-func (msgs Messages) SettingsAutostart() string {
-	return Catalog.Format(msgs.locale, "settingsAutostart", nil)
-}
-
 // SettingsDecrypt says "Decrypt HTTPS with the Root CA"
 // in the language the app shows.
 func SettingsDecrypt() string { return In(i18n.Locale()).SettingsDecrypt() }
@@ -2543,6 +2533,26 @@ func SettingsDecrypt() string { return In(i18n.Locale()).SettingsDecrypt() }
 // in the language of msgs.
 func (msgs Messages) SettingsDecrypt() string {
 	return Catalog.Format(msgs.locale, "settingsDecrypt", nil)
+}
+
+// SettingsSystemProxy says "Set the system proxy automatically"
+// in the language the app shows.
+func SettingsSystemProxy() string { return In(i18n.Locale()).SettingsSystemProxy() }
+
+// SettingsSystemProxy says "Set the system proxy automatically"
+// in the language of msgs.
+func (msgs Messages) SettingsSystemProxy() string {
+	return Catalog.Format(msgs.locale, "settingsSystemProxy", nil)
+}
+
+// SettingsSystemProxyHint says "Browsers and apps that follow the system proxy are captured. Firefox uses its own proxy settings."
+// in the language the app shows.
+func SettingsSystemProxyHint() string { return In(i18n.Locale()).SettingsSystemProxyHint() }
+
+// SettingsSystemProxyHint says "Browsers and apps that follow the system proxy are captured. Firefox uses its own proxy settings."
+// in the language of msgs.
+func (msgs Messages) SettingsSystemProxyHint() string {
+	return Catalog.Format(msgs.locale, "settingsSystemProxyHint", nil)
 }
 
 // SettingsManage says "Manage…"
@@ -3453,6 +3463,28 @@ func (msgs Messages) NoticeProxyStopped() string {
 	return Catalog.Format(msgs.locale, "noticeProxyStopped", nil)
 }
 
+// NoticeSystemProxyFailed says "Could not set the system proxy: {error}"
+// in the language the app shows.
+func NoticeSystemProxyFailed(error string) string {
+	return In(i18n.Locale()).NoticeSystemProxyFailed(error)
+}
+
+// NoticeSystemProxyFailed says "Could not set the system proxy: {error}"
+// in the language of msgs.
+func (msgs Messages) NoticeSystemProxyFailed(error string) string {
+	return Catalog.Format(msgs.locale, "noticeSystemProxyFailed", map[string]any{"error": error})
+}
+
+// NoticeSystemProxyCorrupt says "The system proxy backup is damaged. Check the proxy settings in System Settings."
+// in the language the app shows.
+func NoticeSystemProxyCorrupt() string { return In(i18n.Locale()).NoticeSystemProxyCorrupt() }
+
+// NoticeSystemProxyCorrupt says "The system proxy backup is damaged. Check the proxy settings in System Settings."
+// in the language of msgs.
+func (msgs Messages) NoticeSystemProxyCorrupt() string {
+	return Catalog.Format(msgs.locale, "noticeSystemProxyCorrupt", nil)
+}
+
 // NoticeSessionCleared says "Session cleared"
 // in the language the app shows.
 func NoticeSessionCleared() string { return In(i18n.Locale()).NoticeSessionCleared() }
@@ -3923,6 +3955,116 @@ func SettingsMocksFolder() string { return In(i18n.Locale()).SettingsMocksFolder
 // in the language of msgs.
 func (msgs Messages) SettingsMocksFolder() string {
 	return Catalog.Format(msgs.locale, "settingsMocksFolder", nil)
+}
+
+// MockEditTitle says "Edit Mock Response"
+// in the language the app shows.
+func MockEditTitle() string { return In(i18n.Locale()).MockEditTitle() }
+
+// MockEditTitle says "Edit Mock Response"
+// in the language of msgs.
+func (msgs Messages) MockEditTitle() string {
+	return Catalog.Format(msgs.locale, "mockEditTitle", nil)
+}
+
+// MockEditStatus says "Status"
+// in the language the app shows.
+func MockEditStatus() string { return In(i18n.Locale()).MockEditStatus() }
+
+// MockEditStatus says "Status"
+// in the language of msgs.
+func (msgs Messages) MockEditStatus() string {
+	return Catalog.Format(msgs.locale, "mockEditStatus", nil)
+}
+
+// MockEditContentType says "Content Type"
+// in the language the app shows.
+func MockEditContentType() string { return In(i18n.Locale()).MockEditContentType() }
+
+// MockEditContentType says "Content Type"
+// in the language of msgs.
+func (msgs Messages) MockEditContentType() string {
+	return Catalog.Format(msgs.locale, "mockEditContentType", nil)
+}
+
+// MockEditBody says "Response Body"
+// in the language the app shows.
+func MockEditBody() string { return In(i18n.Locale()).MockEditBody() }
+
+// MockEditBody says "Response Body"
+// in the language of msgs.
+func (msgs Messages) MockEditBody() string {
+	return Catalog.Format(msgs.locale, "mockEditBody", nil)
+}
+
+// MockEditStatusLabel says "Mock status"
+// in the language the app shows.
+func MockEditStatusLabel() string { return In(i18n.Locale()).MockEditStatusLabel() }
+
+// MockEditStatusLabel says "Mock status"
+// in the language of msgs.
+func (msgs Messages) MockEditStatusLabel() string {
+	return Catalog.Format(msgs.locale, "mockEditStatusLabel", nil)
+}
+
+// MockEditContentTypeLabel says "Mock content type"
+// in the language the app shows.
+func MockEditContentTypeLabel() string { return In(i18n.Locale()).MockEditContentTypeLabel() }
+
+// MockEditContentTypeLabel says "Mock content type"
+// in the language of msgs.
+func (msgs Messages) MockEditContentTypeLabel() string {
+	return Catalog.Format(msgs.locale, "mockEditContentTypeLabel", nil)
+}
+
+// MockEditBodyLabel says "Mock response body"
+// in the language the app shows.
+func MockEditBodyLabel() string { return In(i18n.Locale()).MockEditBodyLabel() }
+
+// MockEditBodyLabel says "Mock response body"
+// in the language of msgs.
+func (msgs Messages) MockEditBodyLabel() string {
+	return Catalog.Format(msgs.locale, "mockEditBodyLabel", nil)
+}
+
+// MockEditInvalidStatus says "Status must be a number from 100 to 599."
+// in the language the app shows.
+func MockEditInvalidStatus() string { return In(i18n.Locale()).MockEditInvalidStatus() }
+
+// MockEditInvalidStatus says "Status must be a number from 100 to 599."
+// in the language of msgs.
+func (msgs Messages) MockEditInvalidStatus() string {
+	return Catalog.Format(msgs.locale, "mockEditInvalidStatus", nil)
+}
+
+// MockEditBinary says "This response is binary. Show the file to edit it."
+// in the language the app shows.
+func MockEditBinary() string { return In(i18n.Locale()).MockEditBinary() }
+
+// MockEditBinary says "This response is binary. Show the file to edit it."
+// in the language of msgs.
+func (msgs Messages) MockEditBinary() string {
+	return Catalog.Format(msgs.locale, "mockEditBinary", nil)
+}
+
+// MockEditTooLarge says "This response is too large to edit here."
+// in the language the app shows.
+func MockEditTooLarge() string { return In(i18n.Locale()).MockEditTooLarge() }
+
+// MockEditTooLarge says "This response is too large to edit here."
+// in the language of msgs.
+func (msgs Messages) MockEditTooLarge() string {
+	return Catalog.Format(msgs.locale, "mockEditTooLarge", nil)
+}
+
+// MockEditReadFailed says "The mock file could not be read: {error}"
+// in the language the app shows.
+func MockEditReadFailed(error string) string { return In(i18n.Locale()).MockEditReadFailed(error) }
+
+// MockEditReadFailed says "The mock file could not be read: {error}"
+// in the language of msgs.
+func (msgs Messages) MockEditReadFailed(error string) string {
+	return Catalog.Format(msgs.locale, "mockEditReadFailed", map[string]any{"error": error})
 }
 
 // NoticeFlowSaved says "Saved “{name}” to the collection"
@@ -4669,72 +4811,6 @@ func NoticeCAUntrustFailed(error string) string {
 // in the language of msgs.
 func (msgs Messages) NoticeCAUntrustFailed(error string) string {
 	return Catalog.Format(msgs.locale, "noticeCAUntrustFailed", map[string]any{"error": error})
-}
-
-// SettingsSystemProxy says "System proxy"
-// in the language the app shows.
-func SettingsSystemProxy() string { return In(i18n.Locale()).SettingsSystemProxy() }
-
-// SettingsSystemProxy says "System proxy"
-// in the language of msgs.
-func (msgs Messages) SettingsSystemProxy() string {
-	return Catalog.Format(msgs.locale, "settingsSystemProxy", nil)
-}
-
-// SettingsSystemProxyHint says "Points this system's HTTP proxy at 127.0.0.1:{port}. OmniFlow restores it when the switch is turned off or the app qu…"
-// in the language the app shows.
-func SettingsSystemProxyHint(port string) string {
-	return In(i18n.Locale()).SettingsSystemProxyHint(port)
-}
-
-// SettingsSystemProxyHint says "Points this system's HTTP proxy at 127.0.0.1:{port}. OmniFlow restores it when the switch is turned off or the app qu…"
-// in the language of msgs.
-func (msgs Messages) SettingsSystemProxyHint(port string) string {
-	return Catalog.Format(msgs.locale, "settingsSystemProxyHint", map[string]any{"port": port})
-}
-
-// SettingsSystemProxyUnsupported says "The system proxy switch is available on Windows. Set the proxy in the system's network settings here."
-// in the language the app shows.
-func SettingsSystemProxyUnsupported() string {
-	return In(i18n.Locale()).SettingsSystemProxyUnsupported()
-}
-
-// SettingsSystemProxyUnsupported says "The system proxy switch is available on Windows. Set the proxy in the system's network settings here."
-// in the language of msgs.
-func (msgs Messages) SettingsSystemProxyUnsupported() string {
-	return Catalog.Format(msgs.locale, "settingsSystemProxyUnsupported", nil)
-}
-
-// NoticeSystemProxyOn says "System proxy on · 127.0.0.1:{port}"
-// in the language the app shows.
-func NoticeSystemProxyOn(port string) string { return In(i18n.Locale()).NoticeSystemProxyOn(port) }
-
-// NoticeSystemProxyOn says "System proxy on · 127.0.0.1:{port}"
-// in the language of msgs.
-func (msgs Messages) NoticeSystemProxyOn(port string) string {
-	return Catalog.Format(msgs.locale, "noticeSystemProxyOn", map[string]any{"port": port})
-}
-
-// NoticeSystemProxyOff says "System proxy restored"
-// in the language the app shows.
-func NoticeSystemProxyOff() string { return In(i18n.Locale()).NoticeSystemProxyOff() }
-
-// NoticeSystemProxyOff says "System proxy restored"
-// in the language of msgs.
-func (msgs Messages) NoticeSystemProxyOff() string {
-	return Catalog.Format(msgs.locale, "noticeSystemProxyOff", nil)
-}
-
-// NoticeSystemProxyFailed says "The system proxy could not be changed: {error}"
-// in the language the app shows.
-func NoticeSystemProxyFailed(error string) string {
-	return In(i18n.Locale()).NoticeSystemProxyFailed(error)
-}
-
-// NoticeSystemProxyFailed says "The system proxy could not be changed: {error}"
-// in the language of msgs.
-func (msgs Messages) NoticeSystemProxyFailed(error string) string {
-	return Catalog.Format(msgs.locale, "noticeSystemProxyFailed", map[string]any{"error": error})
 }
 
 // SidebarMyCollection says "My Collection"

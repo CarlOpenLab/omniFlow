@@ -39,6 +39,7 @@ func (a *app) view(c *ui.Context) {
 		a.envDialog(c, pal)
 		a.ruleDialog(c, pal)
 		a.breakpointDialog(c, pal)
+		a.mockDialog(c, pal)
 		a.deviceSetupDialog(c, pal)
 	})
 	a.windowControls(c)
